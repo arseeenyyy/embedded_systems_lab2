@@ -1,0 +1,3 @@
+../Src/calculator.c:6:6:show_error	8	static
+../Src/calculator.c:14:6:write_number	40	static
+../Src/calculator.c:41:6:run	56	static

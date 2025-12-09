@@ -1,0 +1,6 @@
+default=com.st.stm32cube.ide.mcu.gnu.managedbuild.toolchain.base.gnu-tools-for-stm32.13.3.rel1
+eclipse.preferences.version=1
+local.format=1
+local/0/location=/usr/bin
+local/0/name=arm
+local/0/prefix=arm-none-eabi-

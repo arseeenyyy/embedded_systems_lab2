@@ -1,0 +1,44 @@
+#ifndef CALCULATOR_H
+#define CALCULATOR_H
+
+#include <stdint.h>
+
+enum Mode {
+    FIRST_OPERAND,
+    FUNCTION,
+    SECOND_OPERAND,
+    RESULT_DISPLAY  // Для отображения результата деления с остатком
+};
+
+enum Key {
+    ZERO = 0,
+    ONE,
+    TWO,
+    THREE,
+    FOUR,
+    FIVE,
+    SIX,
+    SEVEN,
+    EIGHT,
+    NINE,
+    EQ,          // =
+    FUN,         // F (смена операции)
+    NOT_PRESSED
+};
+
+enum Operation {
+    PLUS = 0,    // +
+    MINUS,       // -
+    MUL,         // *
+    DIV,         // / (деление с остатком)
+    DIV_INT,     // // (только целая часть)
+    MOD          // % (только остаток)
+};
+
+// Функции
+void calculator_run(void);
+void calculator_clear(void);
+void display_number(int64_t num);
+void display_division_result(int64_t quotient, int64_t remainder);
+
+#endif

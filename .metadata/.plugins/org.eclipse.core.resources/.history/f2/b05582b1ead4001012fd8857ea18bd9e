@@ -1,0 +1,41 @@
+#ifndef CALCULATOR_H
+#define CALCULATOR_H
+
+#include <stdint.h>
+
+enum Mode {
+    FIRST_OPERAND,
+    FUNCTION,
+    SECOND_OPERAND,
+    RESULT
+};
+
+enum Key {
+    ZERO = 0,
+    ONE,
+    TWO,
+    THREE,
+    FOUR,
+    FIVE,
+    SIX,
+    SEVEN,
+    EIGHT,
+    NINE,
+    EQ,          // =
+    SIGN,        // ± (смена знака/операции)
+    NOT_PRESSED
+};
+
+enum Operation {
+    PLUS = 0,    // +
+    MINUS,       // -
+    MUL,         // *
+    DIV,         // / (деление с остатком)
+    DIV_MOD      // // (показ и целой части и остатка)
+};
+
+// Функции
+void calculator_run(void);
+void calculator_clear(void);
+
+#endif

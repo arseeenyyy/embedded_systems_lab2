@@ -1,0 +1,309 @@
+#include "calculator.h"
+#include "oled.h"
+#include "kb.h"
+#include "string.h"
+
+// Глобальные переменные
+static int64_t a = 0, b = 0;
+static uint8_t lenA = 0, lenB = 0;
+static enum Mode mode = FIRST_OPERAND;
+static enum Operation operation = PLUS;
+static uint8_t show_full_division = 0;  // 0=только результат, 1=целая+остаток
+static int8_t sign_a = 1, sign_b = 1;   // Знаки чисел
+
+// ================= ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =================
+
+// Преобразование числа в строку
+static void int_to_str(int64_t num, char* buf) {
+    if (num == 0) {
+        buf[0] = '0';
+        buf[1] = '\0';
+        return;
+    }
+
+    uint8_t i = 0;
+    uint8_t is_negative = 0;
+
+    if (num < 0) {
+        is_negative = 1;
+        num = -num;
+    }
+
+    // Заполняем в обратном порядке
+    while (num > 0) {
+        buf[i++] = (num % 10) + '0';
+        num /= 10;
+        if (i >= 19) break; // Ограничение
+    }
+
+    if (is_negative) {
+        buf[i++] = '-';
+    }
+
+    buf[i] = '\0';
+
+    // Разворачиваем строку
+    for (uint8_t j = 0; j < i / 2; j++) {
+        char temp = buf[j];
+        buf[j] = buf[i - j - 1];
+        buf[i - j - 1] = temp;
+    }
+}
+
+// Вывод числа
+static void display_number(int64_t num) {
+    char buffer[20];
+    int_to_str(num, buffer);
+    oled_WriteString(buffer, Font_7x10, White);
+}
+
+// Очистка экрана и калькулятора
+static void clear_calculator(void) {
+    oled_Reset();
+    a = 0; b = 0;
+    lenA = 0; lenB = 0;
+    mode = FIRST_OPERAND;
+    operation = PLUS;
+    sign_a = 1; sign_b = 1;
+    show_full_division = 0;
+}
+
+// Получение символа операции
+static char get_op_char(enum Operation op) {
+    switch(op) {
+        case PLUS:   return '+';
+        case MINUS:  return '-';
+        case MUL:    return '*';
+        case DIV:    return '/';
+        case DIV_MOD: return '|';  // Для отображения двойного деления
+        default:     return '?';
+    }
+}
+
+// Выполнение операции
+static void perform_calculation(void) {
+    int64_t result = 0;
+    int64_t remainder = 0;
+
+    // Применяем знаки
+    int64_t real_a = a * sign_a;
+    int64_t real_b = b * sign_b;
+
+    switch(operation) {
+        case PLUS:
+            result = real_a + real_b;
+            break;
+
+        case MINUS:
+            result = real_a - real_b;
+            break;
+
+        case MUL:
+            result = real_a * real_b;
+            break;
+
+        case DIV:
+            if (real_b == 0) {
+                result = 0;
+                remainder = 0;
+            } else {
+                result = real_a / real_b;
+                remainder = real_a % real_b;
+            }
+            break;
+
+        case DIV_MOD:
+            if (real_b == 0) {
+                result = 0;
+                remainder = 0;
+            } else {
+                result = real_a / real_b;
+                remainder = real_a % real_b;
+            }
+            show_full_division = 1;
+            break;
+    }
+
+    // Вывод результата
+    oled_Reset();
+    oled_SetCursor(0, 0);
+
+    if (operation == DIV_MOD && show_full_division) {
+        // Показать и целую часть и остаток
+        char buf[20];
+
+        // Целая часть
+        oled_WriteString("Q=", Font_7x10, White);
+        int_to_str(result, buf);
+        oled_WriteString(buf, Font_7x10, White);
+
+        // Остаток
+        oled_SetCursor(0, 12);
+        oled_WriteString("R=", Font_7x10, White);
+        int_to_str(remainder, buf);
+        oled_WriteString(buf, Font_7x10, White);
+
+        show_full_division = 0;
+    } else {
+        // Обычный результат
+        display_number(result);
+
+        // Если было деление с остатком
+        if (operation == DIV && remainder != 0) {
+            oled_SetCursor(0, 12);
+            oled_WriteString("R=", Font_7x10, White);
+            char buf[20];
+            int_to_str(remainder, buf);
+            oled_WriteString(buf, Font_7x10, White);
+        }
+    }
+
+    // Обновляем a для цепочки вычислений
+    a = (result < 0) ? -result : result;
+    sign_a = (result < 0) ? -1 : 1;
+    lenA = 0; // Сбрасываем длину для следующего числа
+
+    b = 0;
+    sign_b = 1;
+    lenB = 0;
+
+    mode = FUNCTION; // Возвращаемся к выбору операции
+    oled_SetCursor(0, (operation == DIV_MOD || (operation == DIV && remainder != 0)) ? 24 : 12);
+    oled_WriteChar(get_op_char(operation), Font_7x10, White);
+}
+
+// ================= ОСНОВНАЯ ФУНКЦИЯ =================
+
+void calculator_run(void) {
+    oled_Reset();
+    oled_WriteString("Calc v2.0", Font_11x18, White);
+    oled_UpdateScreen();
+    HAL_Delay(1000);
+
+    enum Key newKey = NOT_PRESSED;
+    uint8_t rows[4] = {ROW4, ROW3, ROW2, ROW1};
+    uint8_t checkedRow;
+
+    clear_calculator();
+
+    while (1) {
+        // Сканирование клавиатуры
+        for (int i = 0; i < 4; i++) {
+            checkedRow = Check_Row(rows[i]);
+
+            switch (i) {
+                case 0: // Row4: 0, =, ±
+                    if (checkedRow & 0x01) newKey = ZERO;
+                    else if (checkedRow & 0x02) newKey = EQ;
+                    else if (checkedRow & 0x04) newKey = SIGN;
+                    break;
+
+                case 1: // Row3: 3, 2, 1
+                    if (checkedRow & 0x01) newKey = THREE;
+                    else if (checkedRow & 0x02) newKey = TWO;
+                    else if (checkedRow & 0x04) newKey = ONE;
+                    break;
+
+                case 2: // Row2: 6, 5, 4
+                    if (checkedRow & 0x01) newKey = SIX;
+                    else if (checkedRow & 0x02) newKey = FIVE;
+                    else if (checkedRow & 0x04) newKey = FOUR;
+                    break;
+
+                case 3: // Row1: 9, 8, 7
+                    if (checkedRow & 0x01) newKey = NINE;
+                    else if (checkedRow & 0x02) newKey = EIGHT;
+                    else if (checkedRow & 0x04) newKey = SEVEN;
+                    break;
+            }
+
+            if (newKey != NOT_PRESSED) break;
+        }
+
+        // Обработка нажатия
+        if (newKey != NOT_PRESSED) {
+            switch (mode) {
+                case FIRST_OPERAND:
+                    if (newKey == SIGN) {
+                        // Смена знака первого числа
+                        sign_a = -sign_a;
+                        oled_Reset();
+                        if (sign_a < 0 && a > 0) {
+                            oled_WriteChar('-', Font_7x10, White);
+                        }
+                        display_number(a);
+                    }
+                    else if (newKey == EQ) {
+                        // Ничего не делаем в этом режиме
+                    }
+                    else if (newKey >= ZERO && newKey <= NINE) {
+                        // Ввод цифры
+                        if (lenA < 10) {
+                            a = a * 10 + newKey;
+                            lenA++;
+                            oled_WriteChar(newKey + '0', Font_7x10, White);
+                        }
+                    }
+                    break;
+
+                case FUNCTION:
+                    if (newKey == SIGN) {
+                        // Смена операции: + → - → * → / → | → +
+                        operation = (operation + 1) % 5;
+                        oled_SetCursor(0, 10);
+                        oled_WriteChar(get_op_char(operation), Font_7x10, White);
+                    }
+                    else if (newKey == EQ) {
+                        // Выполнение унарной операции (только с одним числом)
+                        perform_calculation();
+                    }
+                    else if (newKey >= ZERO && newKey <= NINE) {
+                        // Начинаем ввод второго числа
+                        mode = SECOND_OPERAND;
+                        b = newKey;
+                        lenB = 1;
+                        oled_SetCursor(0, 20);
+                        oled_WriteChar(newKey + '0', Font_7x10, White);
+                    }
+                    break;
+
+                case SECOND_OPERAND:
+                    if (newKey == SIGN) {
+                        // Смена знака второго числа
+                        sign_b = -sign_b;
+                        oled_SetCursor(0, 20);
+                        oled_ResetArea(0, 20, 128, 10); // Очищаем область второго числа
+                        if (sign_b < 0 && b > 0) {
+                            oled_WriteChar('-', Font_7x10, White);
+                        }
+                        display_number(b);
+                    }
+                    else if (newKey == EQ || newKey == SIGN) {
+                        // Выполнение операции при нажатии = или ±
+                        perform_calculation();
+                    }
+                    else if (newKey >= ZERO && newKey <= NINE) {
+                        // Продолжение ввода второго числа
+                        if (lenB < 10) {
+                            b = b * 10 + newKey;
+                            lenB++;
+                            oled_WriteChar(newKey + '0', Font_7x10, White);
+                        }
+                    }
+                    break;
+
+                case RESULT:
+                    // После показа результата любая кнопка очищает
+                    clear_calculator();
+                    mode = FIRST_OPERAND;
+                    break;
+            }
+
+            oled_UpdateScreen();
+            HAL_Delay(150); // Антидребезг
+        }
+
+        newKey = NOT_PRESSED;
+        HAL_Delay(50); // Частота опроса
+    }
+}
