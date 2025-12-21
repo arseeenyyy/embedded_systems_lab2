@@ -1,5 +1,4 @@
 #include "calculator.h"
-#include "inttypes.h"
 #include "oled.h"
 #include "kb.h"
 
@@ -12,29 +11,173 @@ void show_error(void) {
 }
 
 void write_number(int64_t number) {
-    char charsFromA[18] = { 0 };
-    uint16_t index = 0;
-    uint16_t isMinus = 0;
+    char chars[18] = {0};
+    uint16_t idx = 0;
+    uint16_t is_minus = 0;
+
     if (number < 0) {
-        isMinus = 1;
-        number = number * -1;
+        is_minus = 1;
+        number = -number;
     }
+
     while (number > 0) {
-        charsFromA[index] = number % 10 + '0';
-        number = number / 10;
-        index++;
+        chars[idx] = (number % 10) + '0';
+        number /= 10;
+        idx++;
     }
-    if (index == 0) {
-        index = 1;
-        charsFromA[0] = '0';
+
+    if (idx == 0) {
+        idx = 1;
+        chars[0] = '0';
     }
-    if (isMinus == 1) {
-        charsFromA[index] = '-';
-        index++;
+
+    if (is_minus) {
+        chars[idx] = '-';
+        idx++;
     }
-    while (index > 0) {
-        index--;
-        oled_WriteChar(charsFromA[index], Font_7x10, White);
+
+    while (idx > 0) {
+        idx--;
+        oled_WriteChar(chars[idx], Font_7x10, White);
+    }
+}
+
+Key get_pressed_key(void) {
+    uint8_t rows[4] = {ROW4, ROW3, ROW2, ROW1};
+
+    for (int i = 0; i < 4; i++) {
+        uint8_t col = Check_Row(rows[i]);
+
+        if (col == 0x00) continue;
+
+        switch (i) {
+            case 0:
+                if (col == 0x01) return FUN;
+                if (col == 0x02) return EQ;
+                if (col == 0x04) return ZERO;
+                break;
+            case 1:
+                if (col == 0x01) return THREE;
+                if (col == 0x02) return TWO;
+                if (col == 0x04) return ONE;
+                break;
+            case 2:
+                if (col == 0x01) return SIX;
+                if (col == 0x02) return FIVE;
+                if (col == 0x04) return FOUR;
+                break;
+            case 3:
+                if (col == 0x01) return NINE;
+                if (col == 0x02) return EIGHT;
+                if (col == 0x04) return SEVEN;
+                break;
+        }
+    }
+
+    return NOT_PRESSED;
+}
+
+void do_unary_op(Operation op, int64_t *a) {
+    switch (op) {
+        case PLUS: break;
+        case MINUS: *a = -(*a); break;
+        case MUL: *a = (*a) * (*a); break;
+        case DIV: *a = (*a != 0) ? 1 : 0; break;
+        case MOD: *a = 0; break;
+    }
+}
+
+void do_binary_op(Operation op, int64_t *a, int64_t b) {
+    switch (op) {
+        case PLUS: *a += b; break;
+        case MINUS: *a -= b; break;
+        case MUL: *a *= b; break;
+        case DIV: *a = *a / b; break;
+        case MOD: *a = *a % b; break;
+    }
+}
+
+void show_op(Operation op) {
+    oled_SetCursor(0, 10);
+    switch (op) {
+        case PLUS: oled_WriteChar('+', Font_7x10, White); break;
+        case MINUS: oled_WriteChar('-', Font_7x10, White); break;
+        case MUL: oled_WriteChar('*', Font_7x10, White); break;
+        case DIV: oled_WriteChar('/', Font_7x10, White); break;
+        case MOD: oled_WriteChar('%', Font_7x10, White); break;
+    }
+}
+
+void handle_first(Key key, int64_t *a, uint8_t *lenA, Operation *op, Mode *mode) {
+    if (*lenA == 0) oled_Reset();
+
+    switch (key) {
+        case EQ: break;
+        case FUN:
+            if (*lenA == 0) {
+                oled_SetCursor(0, 0);
+                oled_WriteChar('0', Font_7x10, White);
+            }
+            *op = PLUS;
+            *mode = FUNCTION;
+            oled_SetCursor(0, 10);
+            oled_WriteChar('+', Font_7x10, White);
+            break;
+        default:
+            (*lenA)++;
+            *a = (*a * 10) + key;
+            oled_WriteChar(key + '0', Font_7x10, White);
+            break;
+    }
+}
+
+void handle_func(Key key, int64_t *a, int64_t *b, uint8_t *lenB, Operation *op, Mode *mode) {
+    switch (key) {
+        case EQ:
+            do_unary_op(*op, a);
+            oled_Reset();
+            write_number(*a);
+            *op = PLUS;
+            *mode = FUNCTION;
+            oled_SetCursor(0, 10);
+            oled_WriteChar('+', Font_7x10, White);
+            break;
+        case FUN:
+            *op = (*op + 1) % 5;
+            show_op(*op);
+            break;
+        default:
+            *lenB = 1;
+            *b = key;
+            *mode = SECOND;
+            oled_SetCursor(0, 20);
+            oled_WriteChar(key + '0', Font_7x10, White);
+            break;
+    }
+}
+
+void handle_second(Key key, int64_t *a, int64_t *b, uint8_t *lenA, uint8_t *lenB,
+                   Operation *op, Mode *mode) {
+    if (key == EQ || key == FUN) {
+        if ((*op == DIV || *op == MOD) && *b == 0) {
+            show_error();
+            *a = 0; *b = 0; *lenA = 0; *lenB = 0; *op = PLUS; *mode = FIRST;
+            return;
+        }
+
+        do_binary_op(*op, a, *b);
+        oled_Reset();
+        write_number(*a);
+        *op = PLUS;
+        *mode = FUNCTION;
+        oled_SetCursor(0, 10);
+        oled_WriteChar('+', Font_7x10, White);
+        *b = 0;
+        *lenB = 0;
+    } else {
+        (*lenB)++;
+        *b = (*b * 10) + key;
+        oled_WriteChar(key + '0', Font_7x10, White);
     }
 }
 
@@ -44,229 +187,31 @@ void run(void) {
     oled_UpdateScreen();
     HAL_Delay(2000);
 
-    int64_t a = 0, b = 0, lenA = 0, lenB = 0;
-    uint8_t rows[4] = {ROW4, ROW3, ROW2, ROW1}, checkedRow;
-    enum Key newKey = NOT_PRESSED;
-    enum Mode mode = FIRST;
-    enum Operation operation = PLUS;
-    char charsFromA[18];
+    int64_t a = 0, b = 0;
+    uint8_t lenA = 0, lenB = 0;
+    Mode mode = FIRST;
+    Operation operation = PLUS;
+    Key newKey = NOT_PRESSED;
 
     while (1) {
-        for (int i = 0; i < 4; i++) {
-            checkedRow = Check_Row(rows[i]);
-            switch (i) {
-            case 0:
-                switch (checkedRow) {
-                case 0x01:
-                    newKey = FUN;
-                    break;
-
-                case 0x02:
-                    newKey = EQ;
-                    break;
-
-                case 0x04:
-                    newKey = ZERO;
-                    break;
-                }
-                break;
-
-            case 1:
-                switch (checkedRow) {
-                case 0x01:
-                    newKey = THREE;
-                    break;
-
-                case 0x02:
-                    newKey = TWO;
-                    break;
-
-                case 0x04:
-                    newKey = ONE;
-                    break;
-                }
-                break;
-
-            case 2:
-                switch (checkedRow) {
-                case 0x01:
-                    newKey = SIX;
-                    break;
-
-                case 0x02:
-                    newKey = FIVE;
-                    break;
-
-                case 0x04:
-                    newKey = FOUR;
-                    break;
-                }
-                break;
-
-            case 3:
-                switch (checkedRow) {
-                case 0x01:
-                    newKey = NINE;
-                    break;
-
-                case 0x02:
-                    newKey = EIGHT;
-                    break;
-
-                case 0x04:
-                    newKey = SEVEN;
-                    break;
-                }
-                break;
-            }
-        }
+        newKey = get_pressed_key();
 
         if (newKey != NOT_PRESSED) {
             switch (mode) {
-            case FIRST:
-                if (lenA == 0) {
-                    oled_Reset();
-                }
-                switch (newKey) {
-                case EQ:
+                case FIRST:
+                    handle_first(newKey, &a, &lenA, &operation, &mode);
                     break;
-                case FUN:
-                    if (lenA == 0) {
-                        oled_SetCursor(0, 0);
-                        oled_WriteChar('0', Font_7x10, White);
-                    }
-                    operation = PLUS;
-                    mode = FUNCTION;
-                    oled_SetCursor(0, 10);
-                    oled_WriteChar('+', Font_7x10, White);
+                case FUNCTION:
+                    handle_func(newKey, &a, &b, &lenB, &operation, &mode);
                     break;
-                default:
-                    lenA++;
-                    a *= 10;
-                    a += newKey;
-                    oled_WriteChar(newKey + '0', Font_7x10, White);
+                case SECOND:
+                    handle_second(newKey, &a, &b, &lenA, &lenB, &operation, &mode);
                     break;
-                }
-                break;
-
-            case FUNCTION:
-                switch (newKey) {
-                case EQ:
-                    switch (operation) {
-                    case PLUS:
-                        break;
-                    case MINUS:
-                        a = -a;
-                        break;
-                    case MUL:
-                        a = a * a;
-                        break;
-                    case DIV:
-                        a = (a != 0) ? 1 : 0;
-                        break;
-                    case MOD:
-                        a = 0;
-                        break;
-                    }
-                    oled_Reset();
-                    write_number(a);
-                    operation = PLUS;
-                    mode = FUNCTION;
-                    oled_SetCursor(0, 10);
-                    oled_WriteChar('+', Font_7x10, White);
-                    break;
-
-                case FUN:
-                    operation = (operation + 1) % 5;
-                    oled_SetCursor(0, 10);
-                    switch (operation) {
-                    case PLUS:
-                        oled_WriteChar('+', Font_7x10, White);
-                        break;
-                    case MINUS:
-                        oled_WriteChar('-', Font_7x10, White);
-                        break;
-                    case MUL:
-                        oled_WriteChar('*', Font_7x10, White);
-                        break;
-                    case DIV:
-                        oled_WriteChar('/', Font_7x10, White);
-                        break;
-                    case MOD:
-                        oled_WriteChar('%', Font_7x10, White);
-                        break;
-                    }
-                    break;
-
-                default:
-                    lenB = 1;
-                    b = newKey;
-                    mode = SECOND;
-                    oled_SetCursor(0, 20);
-                    oled_WriteChar('0' + newKey, Font_7x10, White);
-                    break;
-                }
-                break;
-
-            case SECOND:
-                switch (newKey) {
-                case EQ:
-                case FUN:
-                    if ((operation == DIV || operation == MOD) && b == 0) {
-                        show_error();
-
-                        oled_Reset();
-                        a = 0;
-                        b = 0;
-                        lenA = 0;
-                        lenB = 0;
-                        operation = PLUS;
-                        mode = FIRST;
-                        break;
-                    }
-
-                    switch (operation) {
-                    case PLUS:
-                        a += b;
-                        break;
-                    case MINUS:
-                        a -= b;
-                        break;
-                    case MUL:
-                        a *= b;
-                        break;
-                    case DIV:
-                        a = a / b;
-                        break;
-                    case MOD:
-                        a = a % b;
-                        break;
-                    }
-
-                    oled_Reset();
-                    write_number(a);
-                    operation = PLUS;
-                    mode = FUNCTION;
-                    oled_SetCursor(0, 10);
-                    oled_WriteChar('+', Font_7x10, White);
-
-                    b = 0;
-                    lenB = 0;
-                    break;
-
-                default:
-                    lenB++;
-                    b *= 10;
-                    b += newKey;
-                    oled_WriteChar(newKey + '0', Font_7x10, White);
-                    break;
-                }
-                break;
             }
             oled_UpdateScreen();
         }
 
         newKey = NOT_PRESSED;
-        HAL_Delay(500);
+        HAL_Delay(50);
     }
 }

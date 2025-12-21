@@ -5,17 +5,17 @@ Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
   0 .isr_vector   00000188  08000000  08000000  00001000  2**0
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  1 .text         000028ec  08000188  08000188  00001188  2**2
+  1 .text         000029d4  08000188  08000188  00001188  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .rodata       000028a4  08002a74  08002a74  00003a74  2**2
+  2 .rodata       000028a4  08002b5c  08002b5c  00003b5c  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  3 .ARM          00000008  08005318  08005318  00006318  2**2
+  3 .ARM          00000008  08005400  08005400  00006400  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  4 .init_array   00000004  08005320  08005320  00006320  2**2
+  4 .init_array   00000004  08005408  08005408  00006408  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  5 .fini_array   00000004  08005324  08005324  00006324  2**2
+  5 .fini_array   00000004  0800540c  0800540c  0000640c  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  6 .data         00000024  20000000  08005328  00007000  2**2
+  6 .data         00000024  20000000  08005410  00007000  2**2
                   CONTENTS, ALLOC, LOAD, DATA
   7 .ccmram       00000000  10000000  10000000  00007024  2**0
                   CONTENTS
@@ -25,27 +25,27 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  10 .ARM.attributes 00000030  00000000  00000000  00007024  2**0
                   CONTENTS, READONLY
- 11 .debug_info   0000ccdf  00000000  00000000  00007054  2**0
+ 11 .debug_info   0000d018  00000000  00000000  00007054  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 12 .debug_abbrev 00002491  00000000  00000000  00013d33  2**0
+ 12 .debug_abbrev 000024ce  00000000  00000000  0001406c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_loclists 00005b83  00000000  00000000  000161c4  2**0
+ 13 .debug_loclists 00005c78  00000000  00000000  0001653a  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 000009f0  00000000  00000000  0001bd48  2**3
+ 14 .debug_aranges 00000a28  00000000  00000000  0001c1b8  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 00000785  00000000  00000000  0001c738  2**0
+ 15 .debug_rnglists 000007dc  00000000  00000000  0001cbe0  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  000218ce  00000000  00000000  0001cebd  2**0
+ 16 .debug_macro  00021100  00000000  00000000  0001d3bc  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00010e30  00000000  00000000  0003e78b  2**0
+ 17 .debug_line   00010f48  00000000  00000000  0003e4bc  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    000c4523  00000000  00000000  0004f5bb  2**0
+ 18 .debug_str    000c351f  00000000  00000000  0004f404  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  00113ade  2**0
+ 19 .comment      00000043  00000000  00000000  00112923  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00001aa8  00000000  00000000  00113b24  2**2
+ 20 .debug_frame  00001b54  00000000  00000000  00112968  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 00000065  00000000  00000000  001155cc  2**0
+ 21 .debug_line_str 00000065  00000000  00000000  001144bc  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -64,7 +64,7 @@ Disassembly of section .text:
  800019e:	bd10      	pop	{r4, pc}
  80001a0:	20000024 	.word	0x20000024
  80001a4:	00000000 	.word	0x00000000
- 80001a8:	08002a5c 	.word	0x08002a5c
+ 80001a8:	08002b44 	.word	0x08002b44
 
 080001ac <frame_dummy>:
  80001ac:	b508      	push	{r3, lr}
@@ -76,7 +76,7 @@ Disassembly of section .text:
  80001ba:	bd08      	pop	{r3, pc}
  80001bc:	00000000 	.word	0x00000000
  80001c0:	20000028 	.word	0x20000028
- 80001c4:	08002a5c 	.word	0x08002a5c
+ 80001c4:	08002b44 	.word	0x08002b44
 
 080001c8 <strlen>:
  80001c8:	4603      	mov	r3, r0
@@ -516,7 +516,7 @@ __weak HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
  800060e:	2000      	movs	r0, #0
  8000610:	f7ff ffc8 	bl	80005a4 <HAL_InitTick>
   HAL_MspInit();
- 8000614:	f002 f92c 	bl	8002870 <HAL_MspInit>
+ 8000614:	f002 f9a0 	bl	8002958 <HAL_MspInit>
 }
  8000618:	2000      	movs	r0, #0
  800061a:	bd08      	pop	{r3, pc}
@@ -1814,7 +1814,7 @@ static HAL_StatusTypeDef I2C_IsAcknowledgeFailed(I2C_HandleTypeDef *hi2c)
     hi2c->Lock = HAL_UNLOCKED;
  8000eaa:	f880 303c 	strb.w	r3, [r0, #60]	@ 0x3c
     HAL_I2C_MspInit(hi2c);
- 8000eae:	f001 fa21 	bl	80022f4 <HAL_I2C_MspInit>
+ 8000eae:	f001 fa95 	bl	80023dc <HAL_I2C_MspInit>
  8000eb2:	e782      	b.n	8000dba <HAL_I2C_Init+0x12>
   if (I2C_MIN_PCLK_FREQ(pclk1, hi2c->Init.ClockSpeed) == 1U)
  8000eb4:	4b29      	ldr	r3, [pc, #164]	@ (8000f5c <HAL_I2C_Init+0x1b4>)
@@ -3448,7 +3448,7 @@ __weak uint32_t HAL_RCC_GetSysClockFreq(void)
  800198a:	e7f6      	b.n	800197a <HAL_RCC_ClockConfig+0x13a>
  800198c:	40023c00 	.word	0x40023c00
  8001990:	40023800 	.word	0x40023800
- 8001994:	08005288 	.word	0x08005288
+ 8001994:	08005370 	.word	0x08005370
  8001998:	20000020 	.word	0x20000020
  800199c:	20000004 	.word	0x20000004
 
@@ -3486,7 +3486,7 @@ uint32_t HAL_RCC_GetPCLK1Freq(void)
  80019c0:	bd08      	pop	{r3, pc}
  80019c2:	bf00      	nop
  80019c4:	40023800 	.word	0x40023800
- 80019c8:	08005298 	.word	0x08005298
+ 80019c8:	08005380 	.word	0x08005380
 
 080019cc <HAL_RCC_GetPCLK2Freq>:
   * @note   Each time PCLK2 changes, this function must be called to update the
@@ -3509,7 +3509,7 @@ uint32_t HAL_RCC_GetPCLK2Freq(void)
  80019e0:	bd08      	pop	{r3, pc}
  80019e2:	bf00      	nop
  80019e4:	40023800 	.word	0x40023800
- 80019e8:	08005298 	.word	0x08005298
+ 80019e8:	08005380 	.word	0x08005380
 
 080019ec <UART_SetConfig>:
   * @param  huart  Pointer to a UART_HandleTypeDef structure that contains
@@ -3839,7 +3839,7 @@ static void UART_SetConfig(UART_HandleTypeDef *huart)
     huart->Lock = HAL_UNLOCKED;
  8001c78:	f880 3038 	strb.w	r3, [r0, #56]	@ 0x38
     HAL_UART_MspInit(huart);
- 8001c7c:	f000 fe60 	bl	8002940 <HAL_UART_MspInit>
+ 8001c7c:	f000 fed4 	bl	8002a28 <HAL_UART_MspInit>
  8001c80:	e7d8      	b.n	8001c34 <HAL_UART_Init+0xc>
     return HAL_ERROR;
  8001c82:	2001      	movs	r0, #1
@@ -3975,65 +3975,66 @@ static void UART_SetConfig(UART_HandleTypeDef *huart)
 
 08001d68 <show_error>:
 #include "calculator.h"
-#include "inttypes.h"
 #include "oled.h"
 #include "kb.h"
 
 void show_error(void) {
  8001d68:	b508      	push	{r3, lr}
     oled_Reset();
- 8001d6a:	f000 fbdb 	bl	8002524 <oled_Reset>
+ 8001d6a:	f000 fc4f 	bl	800260c <oled_Reset>
     oled_SetCursor(40, 20);
  8001d6e:	2114      	movs	r1, #20
  8001d70:	2028      	movs	r0, #40	@ 0x28
- 8001d72:	f000 fd3b 	bl	80027ec <oled_SetCursor>
+ 8001d72:	f000 fdaf 	bl	80028d4 <oled_SetCursor>
     oled_WriteString("ERR", Font_11x18, White);
  8001d76:	4a06      	ldr	r2, [pc, #24]	@ (8001d90 <show_error+0x28>)
  8001d78:	2301      	movs	r3, #1
  8001d7a:	ca06      	ldmia	r2, {r1, r2}
  8001d7c:	4805      	ldr	r0, [pc, #20]	@ (8001d94 <show_error+0x2c>)
- 8001d7e:	f000 fd1d 	bl	80027bc <oled_WriteString>
+ 8001d7e:	f000 fd91 	bl	80028a4 <oled_WriteString>
     oled_UpdateScreen();
- 8001d82:	f000 fc01 	bl	8002588 <oled_UpdateScreen>
+ 8001d82:	f000 fc75 	bl	8002670 <oled_UpdateScreen>
     HAL_Delay(1000);
  8001d86:	f44f 707a 	mov.w	r0, #1000	@ 0x3e8
  8001d8a:	f7fe fc5b 	bl	8000644 <HAL_Delay>
 }
  8001d8e:	bd08      	pop	{r3, pc}
  8001d90:	20000010 	.word	0x20000010
- 8001d94:	080052a0 	.word	0x080052a0
+ 8001d94:	08005388 	.word	0x08005388
 
 08001d98 <write_number>:
 
 void write_number(int64_t number) {
  8001d98:	b570      	push	{r4, r5, r6, lr}
  8001d9a:	b086      	sub	sp, #24
-    char charsFromA[18] = { 0 };
+    char chars[18] = {0};
  8001d9c:	2300      	movs	r3, #0
  8001d9e:	9301      	str	r3, [sp, #4]
  8001da0:	9302      	str	r3, [sp, #8]
  8001da2:	9303      	str	r3, [sp, #12]
  8001da4:	9304      	str	r3, [sp, #16]
  8001da6:	f8ad 3014 	strh.w	r3, [sp, #20]
-    uint16_t index = 0;
-    uint16_t isMinus = 0;
+    uint16_t idx = 0;
+    uint16_t is_minus = 0;
+
     if (number < 0) {
  8001daa:	2900      	cmp	r1, #0
  8001dac:	db02      	blt.n	8001db4 <write_number+0x1c>
-    uint16_t isMinus = 0;
+    uint16_t is_minus = 0;
  8001dae:	2200      	movs	r2, #0
  8001db0:	2400      	movs	r4, #0
  8001db2:	e06f      	b.n	8001e94 <write_number+0xfc>
-        isMinus = 1;
-        number = number * -1;
+        is_minus = 1;
+        number = -number;
  8001db4:	4240      	negs	r0, r0
  8001db6:	eb61 0141 	sbc.w	r1, r1, r1, lsl #1
-        isMinus = 1;
+        is_minus = 1;
  8001dba:	2201      	movs	r2, #1
  8001dbc:	e7f8      	b.n	8001db0 <write_number+0x18>
     }
+
     while (number > 0) {
-        charsFromA[index] = number % 10 + '0';
+        chars[idx] = (number % 10) + '0';
  8001dbe:	ea4f 7ce1 	mov.w	ip, r1, asr #31
  8001dc2:	f00c 0603 	and.w	r6, ip, #3
  8001dc6:	f020 4370 	bic.w	r3, r0, #4026531840	@ 0xf0000000
@@ -4068,7 +4069,7 @@ void write_number(int64_t number) {
  8001e28:	f104 0518 	add.w	r5, r4, #24
  8001e2c:	446d      	add	r5, sp
  8001e2e:	f805 3c14 	strb.w	r3, [r5, #-20]
-        number = number / 10;
+        number /= 10;
  8001e32:	ea4f 7ce1 	mov.w	ip, r1, asr #31
  8001e36:	f00c 0603 	and.w	r6, ip, #3
  8001e3a:	f020 4370 	bic.w	r3, r0, #4026531840	@ 0xf0000000
@@ -4098,7 +4099,7 @@ void write_number(int64_t number) {
  8001e88:	0849      	lsrs	r1, r1, #1
  8001e8a:	ea41 70c3 	orr.w	r0, r1, r3, lsl #31
  8001e8e:	1059      	asrs	r1, r3, #1
-        index++;
+        idx++;
  8001e90:	3401      	adds	r4, #1
  8001e92:	b2a4      	uxth	r4, r4
     while (number > 0) {
@@ -4106,40 +4107,43 @@ void write_number(int64_t number) {
  8001e96:	f171 0300 	sbcs.w	r3, r1, #0
  8001e9a:	da90      	bge.n	8001dbe <write_number+0x26>
     }
-    if (index == 0) {
+
+    if (idx == 0) {
  8001e9c:	b91c      	cbnz	r4, 8001ea6 <write_number+0x10e>
-        index = 1;
-        charsFromA[0] = '0';
+        idx = 1;
+        chars[0] = '0';
  8001e9e:	2330      	movs	r3, #48	@ 0x30
  8001ea0:	f88d 3004 	strb.w	r3, [sp, #4]
-        index = 1;
+        idx = 1;
  8001ea4:	2401      	movs	r4, #1
     }
-    if (isMinus == 1) {
+
+    if (is_minus) {
  8001ea6:	b1aa      	cbz	r2, 8001ed4 <write_number+0x13c>
-        charsFromA[index] = '-';
+        chars[idx] = '-';
  8001ea8:	f104 0318 	add.w	r3, r4, #24
  8001eac:	446b      	add	r3, sp
  8001eae:	222d      	movs	r2, #45	@ 0x2d
  8001eb0:	f803 2c14 	strb.w	r2, [r3, #-20]
-        index++;
+        idx++;
  8001eb4:	3401      	adds	r4, #1
  8001eb6:	b2a4      	uxth	r4, r4
  8001eb8:	e00c      	b.n	8001ed4 <write_number+0x13c>
     }
-    while (index > 0) {
-        index--;
+
+    while (idx > 0) {
+        idx--;
  8001eba:	3c01      	subs	r4, #1
  8001ebc:	b2a4      	uxth	r4, r4
-        oled_WriteChar(charsFromA[index], Font_7x10, White);
+        oled_WriteChar(chars[idx], Font_7x10, White);
  8001ebe:	4a08      	ldr	r2, [pc, #32]	@ (8001ee0 <write_number+0x148>)
  8001ec0:	f104 0318 	add.w	r3, r4, #24
  8001ec4:	eb0d 0003 	add.w	r0, sp, r3
  8001ec8:	2301      	movs	r3, #1
  8001eca:	ca06      	ldmia	r2, {r1, r2}
  8001ecc:	f810 0c14 	ldrb.w	r0, [r0, #-20]
- 8001ed0:	f000 fc1a 	bl	8002708 <oled_WriteChar>
-    while (index > 0) {
+ 8001ed0:	f000 fc8e 	bl	80027f0 <oled_WriteChar>
+    while (idx > 0) {
  8001ed4:	2c00      	cmp	r4, #0
  8001ed6:	d1f0      	bne.n	8001eba <write_number+0x122>
     }
@@ -4149,2032 +4153,2161 @@ void write_number(int64_t number) {
  8001edc:	cccccccd 	.word	0xcccccccd
  8001ee0:	20000018 	.word	0x20000018
 
-08001ee4 <run>:
+08001ee4 <get_pressed_key>:
 
-void run(void) {
- 8001ee4:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
- 8001ee8:	b085      	sub	sp, #20
-    oled_Reset();
- 8001eea:	f000 fb1b 	bl	8002524 <oled_Reset>
-    oled_WriteString("Rubtsov&Petrov MK2", Font_7x10, White);
- 8001eee:	4aa6      	ldr	r2, [pc, #664]	@ (8002188 <run+0x2a4>)
- 8001ef0:	2301      	movs	r3, #1
- 8001ef2:	ca06      	ldmia	r2, {r1, r2}
- 8001ef4:	48a5      	ldr	r0, [pc, #660]	@ (800218c <run+0x2a8>)
- 8001ef6:	f000 fc61 	bl	80027bc <oled_WriteString>
-    oled_UpdateScreen();
- 8001efa:	f000 fb45 	bl	8002588 <oled_UpdateScreen>
-    HAL_Delay(2000);
- 8001efe:	f44f 60fa 	mov.w	r0, #2000	@ 0x7d0
- 8001f02:	f7fe fb9f 	bl	8000644 <HAL_Delay>
+Key get_pressed_key(void) {
+ 8001ee4:	b510      	push	{r4, lr}
+ 8001ee6:	b082      	sub	sp, #8
+    uint8_t rows[4] = {ROW4, ROW3, ROW2, ROW1};
+ 8001ee8:	4b27      	ldr	r3, [pc, #156]	@ (8001f88 <get_pressed_key+0xa4>)
+ 8001eea:	9301      	str	r3, [sp, #4]
 
-    int64_t a = 0, b = 0, lenA = 0, lenB = 0;
-    uint8_t rows[4] = {ROW4, ROW3, ROW2, ROW1}, checkedRow;
- 8001f06:	4ba2      	ldr	r3, [pc, #648]	@ (8002190 <run+0x2ac>)
- 8001f08:	9303      	str	r3, [sp, #12]
-    enum Key newKey = NOT_PRESSED;
-    enum Mode mode = FIRST;
-    enum Operation operation = PLUS;
- 8001f0a:	2700      	movs	r7, #0
-    enum Mode mode = FIRST;
- 8001f0c:	463e      	mov	r6, r7
-    int64_t a = 0, b = 0, lenA = 0, lenB = 0;
- 8001f0e:	9701      	str	r7, [sp, #4]
- 8001f10:	46bb      	mov	fp, r7
- 8001f12:	46ba      	mov	sl, r7
- 8001f14:	9700      	str	r7, [sp, #0]
- 8001f16:	46b8      	mov	r8, r7
- 8001f18:	46b9      	mov	r9, r7
- 8001f1a:	e15c      	b.n	80021d6 <run+0x2f2>
-    while (1) {
-        for (int i = 0; i < 4; i++) {
-            checkedRow = Check_Row(rows[i]);
-            switch (i) {
+    for (int i = 0; i < 4; i++) {
+ 8001eec:	2400      	movs	r4, #0
+ 8001eee:	e006      	b.n	8001efe <get_pressed_key+0x1a>
+
+        if (col == 0x00) continue;
+
+        switch (i) {
             case 0:
-                switch (checkedRow) {
- 8001f1c:	2802      	cmp	r0, #2
- 8001f1e:	d033      	beq.n	8001f88 <run+0xa4>
- 8001f20:	2804      	cmp	r0, #4
- 8001f22:	d033      	beq.n	8001f8c <run+0xa8>
- 8001f24:	2801      	cmp	r0, #1
- 8001f26:	d100      	bne.n	8001f2a <run+0x46>
-                case 0x01:
-                    newKey = FUN;
- 8001f28:	250b      	movs	r5, #11
-        for (int i = 0; i < 4; i++) {
- 8001f2a:	3401      	adds	r4, #1
- 8001f2c:	2c03      	cmp	r4, #3
- 8001f2e:	dc3b      	bgt.n	8001fa8 <run+0xc4>
-            checkedRow = Check_Row(rows[i]);
- 8001f30:	f104 0310 	add.w	r3, r4, #16
- 8001f34:	446b      	add	r3, sp
- 8001f36:	f813 0c04 	ldrb.w	r0, [r3, #-4]
- 8001f3a:	f000 fa3d 	bl	80023b8 <Check_Row>
-            switch (i) {
- 8001f3e:	2c03      	cmp	r4, #3
- 8001f40:	d8f3      	bhi.n	8001f2a <run+0x46>
- 8001f42:	a301      	add	r3, pc, #4	@ (adr r3, 8001f48 <run+0x64>)
- 8001f44:	f853 f024 	ldr.w	pc, [r3, r4, lsl #2]
- 8001f48:	08001f1d 	.word	0x08001f1d
- 8001f4c:	08001f59 	.word	0x08001f59
- 8001f50:	08001f69 	.word	0x08001f69
- 8001f54:	08001f79 	.word	0x08001f79
-                    break;
-                }
+                if (col == 0x01) return FUN;
+ 8001ef0:	2801      	cmp	r0, #1
+ 8001ef2:	d038      	beq.n	8001f66 <get_pressed_key+0x82>
+                if (col == 0x02) return EQ;
+ 8001ef4:	2802      	cmp	r0, #2
+ 8001ef6:	d038      	beq.n	8001f6a <get_pressed_key+0x86>
+                if (col == 0x04) return ZERO;
+ 8001ef8:	2804      	cmp	r0, #4
+ 8001efa:	d038      	beq.n	8001f6e <get_pressed_key+0x8a>
+    for (int i = 0; i < 4; i++) {
+ 8001efc:	3401      	adds	r4, #1
+ 8001efe:	2c03      	cmp	r4, #3
+ 8001f00:	dc2d      	bgt.n	8001f5e <get_pressed_key+0x7a>
+        uint8_t col = Check_Row(rows[i]);
+ 8001f02:	f104 0308 	add.w	r3, r4, #8
+ 8001f06:	446b      	add	r3, sp
+ 8001f08:	f813 0c04 	ldrb.w	r0, [r3, #-4]
+ 8001f0c:	f000 fac8 	bl	80024a0 <Check_Row>
+        if (col == 0x00) continue;
+ 8001f10:	4603      	mov	r3, r0
+ 8001f12:	2800      	cmp	r0, #0
+ 8001f14:	d0f2      	beq.n	8001efc <get_pressed_key+0x18>
+        switch (i) {
+ 8001f16:	2c03      	cmp	r4, #3
+ 8001f18:	d8f0      	bhi.n	8001efc <get_pressed_key+0x18>
+ 8001f1a:	a201      	add	r2, pc, #4	@ (adr r2, 8001f20 <get_pressed_key+0x3c>)
+ 8001f1c:	f852 f024 	ldr.w	pc, [r2, r4, lsl #2]
+ 8001f20:	08001ef1 	.word	0x08001ef1
+ 8001f24:	08001f31 	.word	0x08001f31
+ 8001f28:	08001f41 	.word	0x08001f41
+ 8001f2c:	08001f4f 	.word	0x08001f4f
                 break;
-
             case 1:
-                switch (checkedRow) {
- 8001f58:	2802      	cmp	r0, #2
- 8001f5a:	d019      	beq.n	8001f90 <run+0xac>
- 8001f5c:	2804      	cmp	r0, #4
- 8001f5e:	d019      	beq.n	8001f94 <run+0xb0>
- 8001f60:	2801      	cmp	r0, #1
- 8001f62:	d1e2      	bne.n	8001f2a <run+0x46>
-                case 0x01:
-                    newKey = THREE;
- 8001f64:	2503      	movs	r5, #3
- 8001f66:	e7e0      	b.n	8001f2a <run+0x46>
-                    break;
-                }
+                if (col == 0x01) return THREE;
+ 8001f30:	2801      	cmp	r0, #1
+ 8001f32:	d01e      	beq.n	8001f72 <get_pressed_key+0x8e>
+                if (col == 0x02) return TWO;
+ 8001f34:	2802      	cmp	r0, #2
+ 8001f36:	d013      	beq.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x04) return ONE;
+ 8001f38:	2804      	cmp	r0, #4
+ 8001f3a:	d1df      	bne.n	8001efc <get_pressed_key+0x18>
+ 8001f3c:	2301      	movs	r3, #1
+ 8001f3e:	e00f      	b.n	8001f60 <get_pressed_key+0x7c>
                 break;
-
             case 2:
-                switch (checkedRow) {
- 8001f68:	2802      	cmp	r0, #2
- 8001f6a:	d015      	beq.n	8001f98 <run+0xb4>
- 8001f6c:	2804      	cmp	r0, #4
- 8001f6e:	d015      	beq.n	8001f9c <run+0xb8>
- 8001f70:	2801      	cmp	r0, #1
- 8001f72:	d1da      	bne.n	8001f2a <run+0x46>
-                case 0x01:
-                    newKey = SIX;
- 8001f74:	2506      	movs	r5, #6
- 8001f76:	e7d8      	b.n	8001f2a <run+0x46>
-                    break;
-                }
+                if (col == 0x01) return SIX;
+ 8001f40:	2801      	cmp	r0, #1
+ 8001f42:	d018      	beq.n	8001f76 <get_pressed_key+0x92>
+                if (col == 0x02) return FIVE;
+ 8001f44:	2802      	cmp	r0, #2
+ 8001f46:	d018      	beq.n	8001f7a <get_pressed_key+0x96>
+                if (col == 0x04) return FOUR;
+ 8001f48:	2804      	cmp	r0, #4
+ 8001f4a:	d1d7      	bne.n	8001efc <get_pressed_key+0x18>
+ 8001f4c:	e008      	b.n	8001f60 <get_pressed_key+0x7c>
                 break;
-
             case 3:
-                switch (checkedRow) {
- 8001f78:	2802      	cmp	r0, #2
- 8001f7a:	d011      	beq.n	8001fa0 <run+0xbc>
- 8001f7c:	2804      	cmp	r0, #4
- 8001f7e:	d011      	beq.n	8001fa4 <run+0xc0>
- 8001f80:	2801      	cmp	r0, #1
- 8001f82:	d1d2      	bne.n	8001f2a <run+0x46>
-                case 0x01:
-                    newKey = NINE;
- 8001f84:	2509      	movs	r5, #9
- 8001f86:	e7d0      	b.n	8001f2a <run+0x46>
-                    newKey = EQ;
- 8001f88:	250a      	movs	r5, #10
- 8001f8a:	e7ce      	b.n	8001f2a <run+0x46>
-                    newKey = ZERO;
- 8001f8c:	2500      	movs	r5, #0
- 8001f8e:	e7cc      	b.n	8001f2a <run+0x46>
-                    newKey = TWO;
- 8001f90:	4605      	mov	r5, r0
- 8001f92:	e7ca      	b.n	8001f2a <run+0x46>
-                    newKey = ONE;
- 8001f94:	2501      	movs	r5, #1
- 8001f96:	e7c8      	b.n	8001f2a <run+0x46>
-                    newKey = FIVE;
- 8001f98:	2505      	movs	r5, #5
- 8001f9a:	e7c6      	b.n	8001f2a <run+0x46>
-                    newKey = FOUR;
- 8001f9c:	4605      	mov	r5, r0
- 8001f9e:	e7c4      	b.n	8001f2a <run+0x46>
-                    break;
-
-                case 0x02:
-                    newKey = EIGHT;
- 8001fa0:	2508      	movs	r5, #8
- 8001fa2:	e7c2      	b.n	8001f2a <run+0x46>
-                    break;
-
-                case 0x04:
-                    newKey = SEVEN;
- 8001fa4:	2507      	movs	r5, #7
- 8001fa6:	e7c0      	b.n	8001f2a <run+0x46>
-                }
+                if (col == 0x01) return NINE;
+ 8001f4e:	2801      	cmp	r0, #1
+ 8001f50:	d015      	beq.n	8001f7e <get_pressed_key+0x9a>
+                if (col == 0x02) return EIGHT;
+ 8001f52:	2802      	cmp	r0, #2
+ 8001f54:	d015      	beq.n	8001f82 <get_pressed_key+0x9e>
+                if (col == 0x04) return SEVEN;
+ 8001f56:	2804      	cmp	r0, #4
+ 8001f58:	d1d0      	bne.n	8001efc <get_pressed_key+0x18>
+ 8001f5a:	2307      	movs	r3, #7
+ 8001f5c:	e000      	b.n	8001f60 <get_pressed_key+0x7c>
                 break;
+        }
+    }
+
+    return NOT_PRESSED;
+ 8001f5e:	230c      	movs	r3, #12
+}
+ 8001f60:	4618      	mov	r0, r3
+ 8001f62:	b002      	add	sp, #8
+ 8001f64:	bd10      	pop	{r4, pc}
+                if (col == 0x01) return FUN;
+ 8001f66:	230b      	movs	r3, #11
+ 8001f68:	e7fa      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x02) return EQ;
+ 8001f6a:	230a      	movs	r3, #10
+ 8001f6c:	e7f8      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x04) return ZERO;
+ 8001f6e:	2300      	movs	r3, #0
+ 8001f70:	e7f6      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x01) return THREE;
+ 8001f72:	2303      	movs	r3, #3
+ 8001f74:	e7f4      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x01) return SIX;
+ 8001f76:	2306      	movs	r3, #6
+ 8001f78:	e7f2      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x02) return FIVE;
+ 8001f7a:	2305      	movs	r3, #5
+ 8001f7c:	e7f0      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x01) return NINE;
+ 8001f7e:	2309      	movs	r3, #9
+ 8001f80:	e7ee      	b.n	8001f60 <get_pressed_key+0x7c>
+                if (col == 0x02) return EIGHT;
+ 8001f82:	2308      	movs	r3, #8
+ 8001f84:	e7ec      	b.n	8001f60 <get_pressed_key+0x7c>
+ 8001f86:	bf00      	nop
+ 8001f88:	fefdfbf7 	.word	0xfefdfbf7
+
+08001f8c <do_unary_op>:
+
+void do_unary_op(Operation op, int64_t *a) {
+    switch (op) {
+ 8001f8c:	3801      	subs	r0, #1
+ 8001f8e:	2803      	cmp	r0, #3
+ 8001f90:	d824      	bhi.n	8001fdc <do_unary_op+0x50>
+ 8001f92:	e8df f000 	tbb	[pc, r0]
+ 8001f96:	0a02      	.short	0x0a02
+ 8001f98:	1f15      	.short	0x1f15
+        case PLUS: break;
+        case MINUS: *a = -(*a); break;
+ 8001f9a:	680b      	ldr	r3, [r1, #0]
+ 8001f9c:	684a      	ldr	r2, [r1, #4]
+ 8001f9e:	425b      	negs	r3, r3
+ 8001fa0:	eb62 0242 	sbc.w	r2, r2, r2, lsl #1
+ 8001fa4:	600b      	str	r3, [r1, #0]
+ 8001fa6:	604a      	str	r2, [r1, #4]
+ 8001fa8:	4770      	bx	lr
+        case MUL: *a = (*a) * (*a); break;
+ 8001faa:	680b      	ldr	r3, [r1, #0]
+ 8001fac:	684a      	ldr	r2, [r1, #4]
+ 8001fae:	fb03 f002 	mul.w	r0, r3, r2
+ 8001fb2:	fba3 3203 	umull	r3, r2, r3, r3
+ 8001fb6:	eb02 0240 	add.w	r2, r2, r0, lsl #1
+ 8001fba:	600b      	str	r3, [r1, #0]
+ 8001fbc:	604a      	str	r2, [r1, #4]
+ 8001fbe:	4770      	bx	lr
+        case DIV: *a = (*a != 0) ? 1 : 0; break;
+ 8001fc0:	680b      	ldr	r3, [r1, #0]
+ 8001fc2:	684a      	ldr	r2, [r1, #4]
+ 8001fc4:	4313      	orrs	r3, r2
+ 8001fc6:	bf14      	ite	ne
+ 8001fc8:	2301      	movne	r3, #1
+ 8001fca:	2300      	moveq	r3, #0
+ 8001fcc:	600b      	str	r3, [r1, #0]
+ 8001fce:	2300      	movs	r3, #0
+ 8001fd0:	604b      	str	r3, [r1, #4]
+ 8001fd2:	4770      	bx	lr
+        case MOD: *a = 0; break;
+ 8001fd4:	2200      	movs	r2, #0
+ 8001fd6:	2300      	movs	r3, #0
+ 8001fd8:	e9c1 2300 	strd	r2, r3, [r1]
+    }
+}
+ 8001fdc:	4770      	bx	lr
+
+08001fde <do_binary_op>:
+
+void do_binary_op(Operation op, int64_t *a, int64_t b) {
+ 8001fde:	b510      	push	{r4, lr}
+ 8001fe0:	460c      	mov	r4, r1
+    switch (op) {
+ 8001fe2:	2804      	cmp	r0, #4
+ 8001fe4:	d80b      	bhi.n	8001ffe <do_binary_op+0x20>
+ 8001fe6:	e8df f000 	tbb	[pc, r0]
+ 8001fea:	0b03      	.short	0x0b03
+ 8001fec:	1f13      	.short	0x1f13
+ 8001fee:	26          	.byte	0x26
+ 8001fef:	00          	.byte	0x00
+        case PLUS: *a += b; break;
+ 8001ff0:	6821      	ldr	r1, [r4, #0]
+ 8001ff2:	6860      	ldr	r0, [r4, #4]
+ 8001ff4:	1889      	adds	r1, r1, r2
+ 8001ff6:	eb40 0003 	adc.w	r0, r0, r3
+ 8001ffa:	6021      	str	r1, [r4, #0]
+ 8001ffc:	6060      	str	r0, [r4, #4]
+        case MINUS: *a -= b; break;
+        case MUL: *a *= b; break;
+        case DIV: *a = *a / b; break;
+        case MOD: *a = *a % b; break;
+    }
+}
+ 8001ffe:	bd10      	pop	{r4, pc}
+        case MINUS: *a -= b; break;
+ 8002000:	6821      	ldr	r1, [r4, #0]
+ 8002002:	6860      	ldr	r0, [r4, #4]
+ 8002004:	1a89      	subs	r1, r1, r2
+ 8002006:	eb60 0003 	sbc.w	r0, r0, r3
+ 800200a:	6021      	str	r1, [r4, #0]
+ 800200c:	6060      	str	r0, [r4, #4]
+ 800200e:	e7f6      	b.n	8001ffe <do_binary_op+0x20>
+        case MUL: *a *= b; break;
+ 8002010:	6821      	ldr	r1, [r4, #0]
+ 8002012:	6860      	ldr	r0, [r4, #4]
+ 8002014:	fb01 f303 	mul.w	r3, r1, r3
+ 8002018:	fb02 3300 	mla	r3, r2, r0, r3
+ 800201c:	fba1 1202 	umull	r1, r2, r1, r2
+ 8002020:	4413      	add	r3, r2
+ 8002022:	6021      	str	r1, [r4, #0]
+ 8002024:	6063      	str	r3, [r4, #4]
+ 8002026:	e7ea      	b.n	8001ffe <do_binary_op+0x20>
+        case DIV: *a = *a / b; break;
+ 8002028:	e9d4 0100 	ldrd	r0, r1, [r4]
+ 800202c:	f7fe f8d4 	bl	80001d8 <__aeabi_ldivmod>
+ 8002030:	e9c4 0100 	strd	r0, r1, [r4]
+ 8002034:	e7e3      	b.n	8001ffe <do_binary_op+0x20>
+        case MOD: *a = *a % b; break;
+ 8002036:	e9d4 0100 	ldrd	r0, r1, [r4]
+ 800203a:	f7fe f8cd 	bl	80001d8 <__aeabi_ldivmod>
+ 800203e:	e9c4 2300 	strd	r2, r3, [r4]
+}
+ 8002042:	e7dc      	b.n	8001ffe <do_binary_op+0x20>
+
+08002044 <show_op>:
+
+void show_op(Operation op) {
+ 8002044:	b510      	push	{r4, lr}
+ 8002046:	4604      	mov	r4, r0
+    oled_SetCursor(0, 10);
+ 8002048:	210a      	movs	r1, #10
+ 800204a:	2000      	movs	r0, #0
+ 800204c:	f000 fc42 	bl	80028d4 <oled_SetCursor>
+    switch (op) {
+ 8002050:	2c04      	cmp	r4, #4
+ 8002052:	d80a      	bhi.n	800206a <show_op+0x26>
+ 8002054:	e8df f004 	tbb	[pc, r4]
+ 8002058:	18110a03 	.word	0x18110a03
+ 800205c:	1f          	.byte	0x1f
+ 800205d:	00          	.byte	0x00
+        case PLUS: oled_WriteChar('+', Font_7x10, White); break;
+ 800205e:	4a11      	ldr	r2, [pc, #68]	@ (80020a4 <show_op+0x60>)
+ 8002060:	2301      	movs	r3, #1
+ 8002062:	ca06      	ldmia	r2, {r1, r2}
+ 8002064:	202b      	movs	r0, #43	@ 0x2b
+ 8002066:	f000 fbc3 	bl	80027f0 <oled_WriteChar>
+        case MINUS: oled_WriteChar('-', Font_7x10, White); break;
+        case MUL: oled_WriteChar('*', Font_7x10, White); break;
+        case DIV: oled_WriteChar('/', Font_7x10, White); break;
+        case MOD: oled_WriteChar('%', Font_7x10, White); break;
+    }
+}
+ 800206a:	bd10      	pop	{r4, pc}
+        case MINUS: oled_WriteChar('-', Font_7x10, White); break;
+ 800206c:	4a0d      	ldr	r2, [pc, #52]	@ (80020a4 <show_op+0x60>)
+ 800206e:	2301      	movs	r3, #1
+ 8002070:	ca06      	ldmia	r2, {r1, r2}
+ 8002072:	202d      	movs	r0, #45	@ 0x2d
+ 8002074:	f000 fbbc 	bl	80027f0 <oled_WriteChar>
+ 8002078:	e7f7      	b.n	800206a <show_op+0x26>
+        case MUL: oled_WriteChar('*', Font_7x10, White); break;
+ 800207a:	4a0a      	ldr	r2, [pc, #40]	@ (80020a4 <show_op+0x60>)
+ 800207c:	2301      	movs	r3, #1
+ 800207e:	ca06      	ldmia	r2, {r1, r2}
+ 8002080:	202a      	movs	r0, #42	@ 0x2a
+ 8002082:	f000 fbb5 	bl	80027f0 <oled_WriteChar>
+ 8002086:	e7f0      	b.n	800206a <show_op+0x26>
+        case DIV: oled_WriteChar('/', Font_7x10, White); break;
+ 8002088:	4a06      	ldr	r2, [pc, #24]	@ (80020a4 <show_op+0x60>)
+ 800208a:	2301      	movs	r3, #1
+ 800208c:	ca06      	ldmia	r2, {r1, r2}
+ 800208e:	202f      	movs	r0, #47	@ 0x2f
+ 8002090:	f000 fbae 	bl	80027f0 <oled_WriteChar>
+ 8002094:	e7e9      	b.n	800206a <show_op+0x26>
+        case MOD: oled_WriteChar('%', Font_7x10, White); break;
+ 8002096:	4a03      	ldr	r2, [pc, #12]	@ (80020a4 <show_op+0x60>)
+ 8002098:	2301      	movs	r3, #1
+ 800209a:	ca06      	ldmia	r2, {r1, r2}
+ 800209c:	2025      	movs	r0, #37	@ 0x25
+ 800209e:	f000 fba7 	bl	80027f0 <oled_WriteChar>
+}
+ 80020a2:	e7e2      	b.n	800206a <show_op+0x26>
+ 80020a4:	20000018 	.word	0x20000018
+
+080020a8 <handle_first>:
+
+void handle_first(Key key, int64_t *a, uint8_t *lenA, Operation *op, Mode *mode) {
+ 80020a8:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80020aa:	4604      	mov	r4, r0
+ 80020ac:	460e      	mov	r6, r1
+ 80020ae:	4615      	mov	r5, r2
+ 80020b0:	461f      	mov	r7, r3
+    if (*lenA == 0) oled_Reset();
+ 80020b2:	7813      	ldrb	r3, [r2, #0]
+ 80020b4:	b1a3      	cbz	r3, 80020e0 <handle_first+0x38>
+
+    switch (key) {
+ 80020b6:	2c0a      	cmp	r4, #10
+ 80020b8:	d011      	beq.n	80020de <handle_first+0x36>
+ 80020ba:	2c0b      	cmp	r4, #11
+ 80020bc:	d11e      	bne.n	80020fc <handle_first+0x54>
+        case EQ: break;
+        case FUN:
+            if (*lenA == 0) {
+ 80020be:	782b      	ldrb	r3, [r5, #0]
+ 80020c0:	b18b      	cbz	r3, 80020e6 <handle_first+0x3e>
+                oled_SetCursor(0, 0);
+                oled_WriteChar('0', Font_7x10, White);
             }
+            *op = PLUS;
+ 80020c2:	2000      	movs	r0, #0
+ 80020c4:	7038      	strb	r0, [r7, #0]
+            *mode = FUNCTION;
+ 80020c6:	2401      	movs	r4, #1
+ 80020c8:	9b06      	ldr	r3, [sp, #24]
+ 80020ca:	701c      	strb	r4, [r3, #0]
+            oled_SetCursor(0, 10);
+ 80020cc:	210a      	movs	r1, #10
+ 80020ce:	f000 fc01 	bl	80028d4 <oled_SetCursor>
+            oled_WriteChar('+', Font_7x10, White);
+ 80020d2:	4a18      	ldr	r2, [pc, #96]	@ (8002134 <handle_first+0x8c>)
+ 80020d4:	4623      	mov	r3, r4
+ 80020d6:	ca06      	ldmia	r2, {r1, r2}
+ 80020d8:	202b      	movs	r0, #43	@ 0x2b
+ 80020da:	f000 fb89 	bl	80027f0 <oled_WriteChar>
+            (*lenA)++;
+            *a = (*a * 10) + key;
+            oled_WriteChar(key + '0', Font_7x10, White);
+            break;
+    }
+}
+ 80020de:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+    if (*lenA == 0) oled_Reset();
+ 80020e0:	f000 fa94 	bl	800260c <oled_Reset>
+ 80020e4:	e7e7      	b.n	80020b6 <handle_first+0xe>
+                oled_SetCursor(0, 0);
+ 80020e6:	2100      	movs	r1, #0
+ 80020e8:	4608      	mov	r0, r1
+ 80020ea:	f000 fbf3 	bl	80028d4 <oled_SetCursor>
+                oled_WriteChar('0', Font_7x10, White);
+ 80020ee:	4a11      	ldr	r2, [pc, #68]	@ (8002134 <handle_first+0x8c>)
+ 80020f0:	2301      	movs	r3, #1
+ 80020f2:	ca06      	ldmia	r2, {r1, r2}
+ 80020f4:	2030      	movs	r0, #48	@ 0x30
+ 80020f6:	f000 fb7b 	bl	80027f0 <oled_WriteChar>
+ 80020fa:	e7e2      	b.n	80020c2 <handle_first+0x1a>
+            (*lenA)++;
+ 80020fc:	782b      	ldrb	r3, [r5, #0]
+ 80020fe:	3301      	adds	r3, #1
+ 8002100:	702b      	strb	r3, [r5, #0]
+            *a = (*a * 10) + key;
+ 8002102:	6831      	ldr	r1, [r6, #0]
+ 8002104:	6872      	ldr	r2, [r6, #4]
+ 8002106:	0090      	lsls	r0, r2, #2
+ 8002108:	ea40 7091 	orr.w	r0, r0, r1, lsr #30
+ 800210c:	008b      	lsls	r3, r1, #2
+ 800210e:	185b      	adds	r3, r3, r1
+ 8002110:	eb42 0200 	adc.w	r2, r2, r0
+ 8002114:	18db      	adds	r3, r3, r3
+ 8002116:	4152      	adcs	r2, r2
+ 8002118:	18e3      	adds	r3, r4, r3
+ 800211a:	f142 0200 	adc.w	r2, r2, #0
+ 800211e:	6033      	str	r3, [r6, #0]
+ 8002120:	6072      	str	r2, [r6, #4]
+            oled_WriteChar(key + '0', Font_7x10, White);
+ 8002122:	4a04      	ldr	r2, [pc, #16]	@ (8002134 <handle_first+0x8c>)
+ 8002124:	f104 0030 	add.w	r0, r4, #48	@ 0x30
+ 8002128:	2301      	movs	r3, #1
+ 800212a:	ca06      	ldmia	r2, {r1, r2}
+ 800212c:	b2c0      	uxtb	r0, r0
+ 800212e:	f000 fb5f 	bl	80027f0 <oled_WriteChar>
+}
+ 8002132:	e7d4      	b.n	80020de <handle_first+0x36>
+ 8002134:	20000018 	.word	0x20000018
+
+08002138 <handle_func>:
+
+void handle_func(Key key, int64_t *a, int64_t *b, uint8_t *lenB, Operation *op, Mode *mode) {
+ 8002138:	b570      	push	{r4, r5, r6, lr}
+ 800213a:	9e04      	ldr	r6, [sp, #16]
+    switch (key) {
+ 800213c:	280a      	cmp	r0, #10
+ 800213e:	d016      	beq.n	800216e <handle_func+0x36>
+ 8002140:	4604      	mov	r4, r0
+ 8002142:	280b      	cmp	r0, #11
+ 8002144:	d02c      	beq.n	80021a0 <handle_func+0x68>
+        case FUN:
+            *op = (*op + 1) % 5;
+            show_op(*op);
+            break;
+        default:
+            *lenB = 1;
+ 8002146:	2501      	movs	r5, #1
+ 8002148:	701d      	strb	r5, [r3, #0]
+            *b = key;
+ 800214a:	2000      	movs	r0, #0
+ 800214c:	6014      	str	r4, [r2, #0]
+ 800214e:	6050      	str	r0, [r2, #4]
+            *mode = SECOND;
+ 8002150:	2302      	movs	r3, #2
+ 8002152:	9a05      	ldr	r2, [sp, #20]
+ 8002154:	7013      	strb	r3, [r2, #0]
+            oled_SetCursor(0, 20);
+ 8002156:	2114      	movs	r1, #20
+ 8002158:	f000 fbbc 	bl	80028d4 <oled_SetCursor>
+            oled_WriteChar(key + '0', Font_7x10, White);
+ 800215c:	4a17      	ldr	r2, [pc, #92]	@ (80021bc <handle_func+0x84>)
+ 800215e:	f104 0030 	add.w	r0, r4, #48	@ 0x30
+ 8002162:	462b      	mov	r3, r5
+ 8002164:	ca06      	ldmia	r2, {r1, r2}
+ 8002166:	b2c0      	uxtb	r0, r0
+ 8002168:	f000 fb42 	bl	80027f0 <oled_WriteChar>
+            break;
+    }
+}
+ 800216c:	e017      	b.n	800219e <handle_func+0x66>
+ 800216e:	460d      	mov	r5, r1
+            do_unary_op(*op, a);
+ 8002170:	7830      	ldrb	r0, [r6, #0]
+ 8002172:	f7ff ff0b 	bl	8001f8c <do_unary_op>
+            oled_Reset();
+ 8002176:	f000 fa49 	bl	800260c <oled_Reset>
+            write_number(*a);
+ 800217a:	e9d5 0100 	ldrd	r0, r1, [r5]
+ 800217e:	f7ff fe0b 	bl	8001d98 <write_number>
+            *op = PLUS;
+ 8002182:	2000      	movs	r0, #0
+ 8002184:	7030      	strb	r0, [r6, #0]
+            *mode = FUNCTION;
+ 8002186:	2401      	movs	r4, #1
+ 8002188:	9b05      	ldr	r3, [sp, #20]
+ 800218a:	701c      	strb	r4, [r3, #0]
+            oled_SetCursor(0, 10);
+ 800218c:	210a      	movs	r1, #10
+ 800218e:	f000 fba1 	bl	80028d4 <oled_SetCursor>
+            oled_WriteChar('+', Font_7x10, White);
+ 8002192:	4a0a      	ldr	r2, [pc, #40]	@ (80021bc <handle_func+0x84>)
+ 8002194:	4623      	mov	r3, r4
+ 8002196:	ca06      	ldmia	r2, {r1, r2}
+ 8002198:	202b      	movs	r0, #43	@ 0x2b
+ 800219a:	f000 fb29 	bl	80027f0 <oled_WriteChar>
+}
+ 800219e:	bd70      	pop	{r4, r5, r6, pc}
+            *op = (*op + 1) % 5;
+ 80021a0:	7830      	ldrb	r0, [r6, #0]
+ 80021a2:	3001      	adds	r0, #1
+ 80021a4:	4b06      	ldr	r3, [pc, #24]	@ (80021c0 <handle_func+0x88>)
+ 80021a6:	fb83 2300 	smull	r2, r3, r3, r0
+ 80021aa:	105b      	asrs	r3, r3, #1
+ 80021ac:	eb03 0383 	add.w	r3, r3, r3, lsl #2
+ 80021b0:	1ac0      	subs	r0, r0, r3
+ 80021b2:	b2c0      	uxtb	r0, r0
+ 80021b4:	7030      	strb	r0, [r6, #0]
+            show_op(*op);
+ 80021b6:	f7ff ff45 	bl	8002044 <show_op>
+            break;
+ 80021ba:	e7f0      	b.n	800219e <handle_func+0x66>
+ 80021bc:	20000018 	.word	0x20000018
+ 80021c0:	66666667 	.word	0x66666667
+
+080021c4 <handle_second>:
+
+void handle_second(Key key, int64_t *a, int64_t *b, uint8_t *lenA, uint8_t *lenB,
+                   Operation *op, Mode *mode) {
+ 80021c4:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+ 80021c8:	4614      	mov	r4, r2
+ 80021ca:	9f06      	ldr	r7, [sp, #24]
+ 80021cc:	9e07      	ldr	r6, [sp, #28]
+    if (key == EQ || key == FUN) {
+ 80021ce:	f1a0 020a 	sub.w	r2, r0, #10
+ 80021d2:	b2d2      	uxtb	r2, r2
+ 80021d4:	2a01      	cmp	r2, #1
+ 80021d6:	d83b      	bhi.n	8002250 <handle_second+0x8c>
+ 80021d8:	460d      	mov	r5, r1
+ 80021da:	4698      	mov	r8, r3
+        if ((*op == DIV || *op == MOD) && *b == 0) {
+ 80021dc:	7830      	ldrb	r0, [r6, #0]
+ 80021de:	1ec3      	subs	r3, r0, #3
+ 80021e0:	b2db      	uxtb	r3, r3
+ 80021e2:	2b01      	cmp	r3, #1
+ 80021e4:	d803      	bhi.n	80021ee <handle_second+0x2a>
+ 80021e6:	6823      	ldr	r3, [r4, #0]
+ 80021e8:	6862      	ldr	r2, [r4, #4]
+ 80021ea:	4313      	orrs	r3, r2
+ 80021ec:	d020      	beq.n	8002230 <handle_second+0x6c>
+            show_error();
+            *a = 0; *b = 0; *lenA = 0; *lenB = 0; *op = PLUS; *mode = FIRST;
+            return;
         }
 
-        if (newKey != NOT_PRESSED) {
- 8001fa8:	2d0c      	cmp	r5, #12
- 8001faa:	f000 8110 	beq.w	80021ce <run+0x2ea>
+        do_binary_op(*op, a, *b);
+ 80021ee:	e9d4 2300 	ldrd	r2, r3, [r4]
+ 80021f2:	4629      	mov	r1, r5
+ 80021f4:	f7ff fef3 	bl	8001fde <do_binary_op>
+        oled_Reset();
+ 80021f8:	f000 fa08 	bl	800260c <oled_Reset>
+        write_number(*a);
+ 80021fc:	e9d5 0100 	ldrd	r0, r1, [r5]
+ 8002200:	f7ff fdca 	bl	8001d98 <write_number>
+        *op = PLUS;
+ 8002204:	2500      	movs	r5, #0
+ 8002206:	7035      	strb	r5, [r6, #0]
+        *mode = FUNCTION;
+ 8002208:	2601      	movs	r6, #1
+ 800220a:	9b08      	ldr	r3, [sp, #32]
+ 800220c:	701e      	strb	r6, [r3, #0]
+        oled_SetCursor(0, 10);
+ 800220e:	210a      	movs	r1, #10
+ 8002210:	4628      	mov	r0, r5
+ 8002212:	f000 fb5f 	bl	80028d4 <oled_SetCursor>
+        oled_WriteChar('+', Font_7x10, White);
+ 8002216:	4a1c      	ldr	r2, [pc, #112]	@ (8002288 <handle_second+0xc4>)
+ 8002218:	4633      	mov	r3, r6
+ 800221a:	ca06      	ldmia	r2, {r1, r2}
+ 800221c:	202b      	movs	r0, #43	@ 0x2b
+ 800221e:	f000 fae7 	bl	80027f0 <oled_WriteChar>
+        *b = 0;
+ 8002222:	2200      	movs	r2, #0
+ 8002224:	2300      	movs	r3, #0
+ 8002226:	e9c4 2300 	strd	r2, r3, [r4]
+        *lenB = 0;
+ 800222a:	703d      	strb	r5, [r7, #0]
+    } else {
+        (*lenB)++;
+        *b = (*b * 10) + key;
+        oled_WriteChar(key + '0', Font_7x10, White);
+    }
+}
+ 800222c:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+            show_error();
+ 8002230:	f7ff fd9a 	bl	8001d68 <show_error>
+            *a = 0; *b = 0; *lenA = 0; *lenB = 0; *op = PLUS; *mode = FIRST;
+ 8002234:	2200      	movs	r2, #0
+ 8002236:	2300      	movs	r3, #0
+ 8002238:	e9c5 2300 	strd	r2, r3, [r5]
+ 800223c:	e9c4 2300 	strd	r2, r3, [r4]
+ 8002240:	2300      	movs	r3, #0
+ 8002242:	f888 3000 	strb.w	r3, [r8]
+ 8002246:	703b      	strb	r3, [r7, #0]
+ 8002248:	7033      	strb	r3, [r6, #0]
+ 800224a:	9a08      	ldr	r2, [sp, #32]
+ 800224c:	7013      	strb	r3, [r2, #0]
+            return;
+ 800224e:	e7ed      	b.n	800222c <handle_second+0x68>
+        (*lenB)++;
+ 8002250:	783b      	ldrb	r3, [r7, #0]
+ 8002252:	3301      	adds	r3, #1
+ 8002254:	703b      	strb	r3, [r7, #0]
+        *b = (*b * 10) + key;
+ 8002256:	6821      	ldr	r1, [r4, #0]
+ 8002258:	6862      	ldr	r2, [r4, #4]
+ 800225a:	0095      	lsls	r5, r2, #2
+ 800225c:	ea45 7591 	orr.w	r5, r5, r1, lsr #30
+ 8002260:	008b      	lsls	r3, r1, #2
+ 8002262:	185b      	adds	r3, r3, r1
+ 8002264:	eb42 0205 	adc.w	r2, r2, r5
+ 8002268:	18db      	adds	r3, r3, r3
+ 800226a:	4152      	adcs	r2, r2
+ 800226c:	18c3      	adds	r3, r0, r3
+ 800226e:	f142 0200 	adc.w	r2, r2, #0
+ 8002272:	6023      	str	r3, [r4, #0]
+ 8002274:	6062      	str	r2, [r4, #4]
+        oled_WriteChar(key + '0', Font_7x10, White);
+ 8002276:	4a04      	ldr	r2, [pc, #16]	@ (8002288 <handle_second+0xc4>)
+ 8002278:	3030      	adds	r0, #48	@ 0x30
+ 800227a:	2301      	movs	r3, #1
+ 800227c:	ca06      	ldmia	r2, {r1, r2}
+ 800227e:	b2c0      	uxtb	r0, r0
+ 8002280:	f000 fab6 	bl	80027f0 <oled_WriteChar>
+ 8002284:	e7d2      	b.n	800222c <handle_second+0x68>
+ 8002286:	bf00      	nop
+ 8002288:	20000018 	.word	0x20000018
+
+0800228c <run>:
+
+void run(void) {
+ 800228c:	b500      	push	{lr}
+ 800228e:	b08b      	sub	sp, #44	@ 0x2c
+    oled_Reset();
+ 8002290:	f000 f9bc 	bl	800260c <oled_Reset>
+    oled_WriteString("Rubtsov&Petrov MK2", Font_7x10, White);
+ 8002294:	4a28      	ldr	r2, [pc, #160]	@ (8002338 <run+0xac>)
+ 8002296:	2301      	movs	r3, #1
+ 8002298:	ca06      	ldmia	r2, {r1, r2}
+ 800229a:	4828      	ldr	r0, [pc, #160]	@ (800233c <run+0xb0>)
+ 800229c:	f000 fb02 	bl	80028a4 <oled_WriteString>
+    oled_UpdateScreen();
+ 80022a0:	f000 f9e6 	bl	8002670 <oled_UpdateScreen>
+    HAL_Delay(2000);
+ 80022a4:	f44f 60fa 	mov.w	r0, #2000	@ 0x7d0
+ 80022a8:	f7fe f9cc 	bl	8000644 <HAL_Delay>
+
+    int64_t a = 0, b = 0;
+ 80022ac:	2200      	movs	r2, #0
+ 80022ae:	2300      	movs	r3, #0
+ 80022b0:	e9cd 2308 	strd	r2, r3, [sp, #32]
+ 80022b4:	e9cd 2306 	strd	r2, r3, [sp, #24]
+    uint8_t lenA = 0, lenB = 0;
+ 80022b8:	2300      	movs	r3, #0
+ 80022ba:	f88d 3017 	strb.w	r3, [sp, #23]
+ 80022be:	f88d 3016 	strb.w	r3, [sp, #22]
+    Mode mode = FIRST;
+ 80022c2:	f88d 3015 	strb.w	r3, [sp, #21]
+    Operation operation = PLUS;
+ 80022c6:	f88d 3014 	strb.w	r3, [sp, #20]
+    Key newKey = NOT_PRESSED;
+ 80022ca:	e00f      	b.n	80022ec <run+0x60>
             switch (mode) {
- 8001fae:	2e01      	cmp	r6, #1
- 8001fb0:	d04b      	beq.n	800204a <run+0x166>
- 8001fb2:	2e02      	cmp	r6, #2
- 8001fb4:	f000 80c8 	beq.w	8002148 <run+0x264>
- 8001fb8:	2e00      	cmp	r6, #0
- 8001fba:	f040 8106 	bne.w	80021ca <run+0x2e6>
-            case FIRST:
-                if (lenA == 0) {
- 8001fbe:	9b01      	ldr	r3, [sp, #4]
- 8001fc0:	ea53 030b 	orrs.w	r3, r3, fp
- 8001fc4:	d015      	beq.n	8001ff2 <run+0x10e>
-                    oled_Reset();
-                }
-                switch (newKey) {
- 8001fc6:	2d0a      	cmp	r5, #10
- 8001fc8:	f000 80ff 	beq.w	80021ca <run+0x2e6>
- 8001fcc:	2d0b      	cmp	r5, #11
- 8001fce:	d11e      	bne.n	800200e <run+0x12a>
-                case EQ:
+                case FIRST:
+                    handle_first(newKey, &a, &lenA, &operation, &mode);
                     break;
-                case FUN:
-                    if (lenA == 0) {
- 8001fd0:	9b01      	ldr	r3, [sp, #4]
- 8001fd2:	ea53 030b 	orrs.w	r3, r3, fp
- 8001fd6:	d00f      	beq.n	8001ff8 <run+0x114>
-                        oled_SetCursor(0, 0);
-                        oled_WriteChar('0', Font_7x10, White);
-                    }
-                    operation = PLUS;
-                    mode = FUNCTION;
-                    oled_SetCursor(0, 10);
- 8001fd8:	210a      	movs	r1, #10
- 8001fda:	2000      	movs	r0, #0
- 8001fdc:	f000 fc06 	bl	80027ec <oled_SetCursor>
-                    oled_WriteChar('+', Font_7x10, White);
- 8001fe0:	4a69      	ldr	r2, [pc, #420]	@ (8002188 <run+0x2a4>)
- 8001fe2:	2301      	movs	r3, #1
- 8001fe4:	ca06      	ldmia	r2, {r1, r2}
- 8001fe6:	202b      	movs	r0, #43	@ 0x2b
- 8001fe8:	f000 fb8e 	bl	8002708 <oled_WriteChar>
-                    operation = PLUS;
- 8001fec:	4637      	mov	r7, r6
-                    mode = FUNCTION;
- 8001fee:	2601      	movs	r6, #1
+                case FUNCTION:
+                    handle_func(newKey, &a, &b, &lenB, &operation, &mode);
+ 80022cc:	f10d 0315 	add.w	r3, sp, #21
+ 80022d0:	9301      	str	r3, [sp, #4]
+ 80022d2:	ab05      	add	r3, sp, #20
+ 80022d4:	9300      	str	r3, [sp, #0]
+ 80022d6:	f10d 0316 	add.w	r3, sp, #22
+ 80022da:	aa06      	add	r2, sp, #24
+ 80022dc:	a908      	add	r1, sp, #32
+ 80022de:	f7ff ff2b 	bl	8002138 <handle_func>
                     break;
- 8001ff0:	e0eb      	b.n	80021ca <run+0x2e6>
-                    oled_Reset();
- 8001ff2:	f000 fa97 	bl	8002524 <oled_Reset>
- 8001ff6:	e7e6      	b.n	8001fc6 <run+0xe2>
-                        oled_SetCursor(0, 0);
- 8001ff8:	2100      	movs	r1, #0
- 8001ffa:	4608      	mov	r0, r1
- 8001ffc:	f000 fbf6 	bl	80027ec <oled_SetCursor>
-                        oled_WriteChar('0', Font_7x10, White);
- 8002000:	4a61      	ldr	r2, [pc, #388]	@ (8002188 <run+0x2a4>)
- 8002002:	2301      	movs	r3, #1
- 8002004:	ca06      	ldmia	r2, {r1, r2}
- 8002006:	2030      	movs	r0, #48	@ 0x30
- 8002008:	f000 fb7e 	bl	8002708 <oled_WriteChar>
- 800200c:	e7e4      	b.n	8001fd8 <run+0xf4>
-                default:
-                    lenA++;
- 800200e:	9b01      	ldr	r3, [sp, #4]
- 8002010:	3301      	adds	r3, #1
- 8002012:	9301      	str	r3, [sp, #4]
- 8002014:	f14b 0b00 	adc.w	fp, fp, #0
-                    a *= 10;
- 8002018:	ea4f 0289 	mov.w	r2, r9, lsl #2
- 800201c:	ea42 7298 	orr.w	r2, r2, r8, lsr #30
- 8002020:	ea4f 0388 	mov.w	r3, r8, lsl #2
- 8002024:	eb13 0308 	adds.w	r3, r3, r8
- 8002028:	eb49 0202 	adc.w	r2, r9, r2
- 800202c:	18db      	adds	r3, r3, r3
- 800202e:	4152      	adcs	r2, r2
-                    a += newKey;
- 8002030:	eb15 0803 	adds.w	r8, r5, r3
- 8002034:	f142 0900 	adc.w	r9, r2, #0
-                    oled_WriteChar(newKey + '0', Font_7x10, White);
- 8002038:	4a53      	ldr	r2, [pc, #332]	@ (8002188 <run+0x2a4>)
- 800203a:	f105 0030 	add.w	r0, r5, #48	@ 0x30
- 800203e:	2301      	movs	r3, #1
- 8002040:	ca06      	ldmia	r2, {r1, r2}
- 8002042:	b2c0      	uxtb	r0, r0
- 8002044:	f000 fb60 	bl	8002708 <oled_WriteChar>
+                case SECOND:
+                    handle_second(newKey, &a, &b, &lenA, &lenB, &operation, &mode);
                     break;
- 8002048:	e0bf      	b.n	80021ca <run+0x2e6>
-                }
-                break;
-
-            case FUNCTION:
-                switch (newKey) {
- 800204a:	2d0a      	cmp	r5, #10
- 800204c:	d011      	beq.n	8002072 <run+0x18e>
- 800204e:	2d0b      	cmp	r5, #11
- 8002050:	d041      	beq.n	80020d6 <run+0x1f2>
-                    }
-                    break;
-
-                default:
-                    lenB = 1;
-                    b = newKey;
- 8002052:	2000      	movs	r0, #0
- 8002054:	46aa      	mov	sl, r5
- 8002056:	9000      	str	r0, [sp, #0]
-                    mode = SECOND;
-                    oled_SetCursor(0, 20);
- 8002058:	2114      	movs	r1, #20
- 800205a:	f000 fbc7 	bl	80027ec <oled_SetCursor>
-                    oled_WriteChar('0' + newKey, Font_7x10, White);
- 800205e:	4a4a      	ldr	r2, [pc, #296]	@ (8002188 <run+0x2a4>)
- 8002060:	f105 0030 	add.w	r0, r5, #48	@ 0x30
- 8002064:	2301      	movs	r3, #1
- 8002066:	ca06      	ldmia	r2, {r1, r2}
- 8002068:	b2c0      	uxtb	r0, r0
- 800206a:	f000 fb4d 	bl	8002708 <oled_WriteChar>
-                    mode = SECOND;
- 800206e:	2602      	movs	r6, #2
-                    break;
- 8002070:	e0ab      	b.n	80021ca <run+0x2e6>
-                    switch (operation) {
- 8002072:	3f01      	subs	r7, #1
- 8002074:	2f03      	cmp	r7, #3
- 8002076:	d81c      	bhi.n	80020b2 <run+0x1ce>
- 8002078:	e8df f007 	tbb	[pc, r7]
- 800207c:	180e0702 	.word	0x180e0702
-                        a = -a;
- 8002080:	f1d8 0800 	rsbs	r8, r8, #0
- 8002084:	eb69 0949 	sbc.w	r9, r9, r9, lsl #1
-                        break;
- 8002088:	e013      	b.n	80020b2 <run+0x1ce>
-                        a = a * a;
- 800208a:	fb08 f309 	mul.w	r3, r8, r9
- 800208e:	fba8 8908 	umull	r8, r9, r8, r8
- 8002092:	eb09 0943 	add.w	r9, r9, r3, lsl #1
-                        break;
- 8002096:	e00c      	b.n	80020b2 <run+0x1ce>
-                        a = (a != 0) ? 1 : 0;
- 8002098:	ea58 0909 	orrs.w	r9, r8, r9
- 800209c:	bf14      	ite	ne
- 800209e:	f04f 0801 	movne.w	r8, #1
- 80020a2:	f04f 0800 	moveq.w	r8, #0
- 80020a6:	f04f 0900 	mov.w	r9, #0
-                        break;
- 80020aa:	e002      	b.n	80020b2 <run+0x1ce>
-                        a = 0;
- 80020ac:	f04f 0800 	mov.w	r8, #0
- 80020b0:	46c1      	mov	r9, r8
-                    oled_Reset();
- 80020b2:	f000 fa37 	bl	8002524 <oled_Reset>
-                    write_number(a);
- 80020b6:	4640      	mov	r0, r8
- 80020b8:	4649      	mov	r1, r9
- 80020ba:	f7ff fe6d 	bl	8001d98 <write_number>
-                    oled_SetCursor(0, 10);
- 80020be:	210a      	movs	r1, #10
- 80020c0:	2000      	movs	r0, #0
- 80020c2:	f000 fb93 	bl	80027ec <oled_SetCursor>
-                    oled_WriteChar('+', Font_7x10, White);
- 80020c6:	4a30      	ldr	r2, [pc, #192]	@ (8002188 <run+0x2a4>)
- 80020c8:	2301      	movs	r3, #1
- 80020ca:	ca06      	ldmia	r2, {r1, r2}
- 80020cc:	202b      	movs	r0, #43	@ 0x2b
- 80020ce:	f000 fb1b 	bl	8002708 <oled_WriteChar>
-                    operation = PLUS;
- 80020d2:	2700      	movs	r7, #0
-                    break;
- 80020d4:	e079      	b.n	80021ca <run+0x2e6>
-                    operation = (operation + 1) % 5;
- 80020d6:	3701      	adds	r7, #1
- 80020d8:	4a2e      	ldr	r2, [pc, #184]	@ (8002194 <run+0x2b0>)
- 80020da:	fb82 3207 	smull	r3, r2, r2, r7
- 80020de:	17fb      	asrs	r3, r7, #31
- 80020e0:	ebc3 0362 	rsb	r3, r3, r2, asr #1
- 80020e4:	eb03 0383 	add.w	r3, r3, r3, lsl #2
- 80020e8:	1afb      	subs	r3, r7, r3
- 80020ea:	b2df      	uxtb	r7, r3
-                    oled_SetCursor(0, 10);
- 80020ec:	210a      	movs	r1, #10
- 80020ee:	2000      	movs	r0, #0
- 80020f0:	f000 fb7c 	bl	80027ec <oled_SetCursor>
-                    switch (operation) {
- 80020f4:	2f04      	cmp	r7, #4
- 80020f6:	d868      	bhi.n	80021ca <run+0x2e6>
- 80020f8:	e8df f007 	tbb	[pc, r7]
- 80020fc:	18110a03 	.word	0x18110a03
- 8002100:	1f          	.byte	0x1f
- 8002101:	00          	.byte	0x00
-                        oled_WriteChar('+', Font_7x10, White);
- 8002102:	4a21      	ldr	r2, [pc, #132]	@ (8002188 <run+0x2a4>)
- 8002104:	2301      	movs	r3, #1
- 8002106:	ca06      	ldmia	r2, {r1, r2}
- 8002108:	202b      	movs	r0, #43	@ 0x2b
- 800210a:	f000 fafd 	bl	8002708 <oled_WriteChar>
-                        break;
- 800210e:	e05c      	b.n	80021ca <run+0x2e6>
-                        oled_WriteChar('-', Font_7x10, White);
- 8002110:	4a1d      	ldr	r2, [pc, #116]	@ (8002188 <run+0x2a4>)
- 8002112:	2301      	movs	r3, #1
- 8002114:	ca06      	ldmia	r2, {r1, r2}
- 8002116:	202d      	movs	r0, #45	@ 0x2d
- 8002118:	f000 faf6 	bl	8002708 <oled_WriteChar>
-                        break;
- 800211c:	e055      	b.n	80021ca <run+0x2e6>
-                        oled_WriteChar('*', Font_7x10, White);
- 800211e:	4a1a      	ldr	r2, [pc, #104]	@ (8002188 <run+0x2a4>)
- 8002120:	2301      	movs	r3, #1
- 8002122:	ca06      	ldmia	r2, {r1, r2}
- 8002124:	202a      	movs	r0, #42	@ 0x2a
- 8002126:	f000 faef 	bl	8002708 <oled_WriteChar>
-                        break;
- 800212a:	e04e      	b.n	80021ca <run+0x2e6>
-                        oled_WriteChar('/', Font_7x10, White);
- 800212c:	4a16      	ldr	r2, [pc, #88]	@ (8002188 <run+0x2a4>)
- 800212e:	2301      	movs	r3, #1
- 8002130:	ca06      	ldmia	r2, {r1, r2}
- 8002132:	202f      	movs	r0, #47	@ 0x2f
- 8002134:	f000 fae8 	bl	8002708 <oled_WriteChar>
-                        break;
- 8002138:	e047      	b.n	80021ca <run+0x2e6>
-                        oled_WriteChar('%', Font_7x10, White);
- 800213a:	4a13      	ldr	r2, [pc, #76]	@ (8002188 <run+0x2a4>)
- 800213c:	2301      	movs	r3, #1
- 800213e:	ca06      	ldmia	r2, {r1, r2}
- 8002140:	2025      	movs	r0, #37	@ 0x25
- 8002142:	f000 fae1 	bl	8002708 <oled_WriteChar>
-                        break;
- 8002146:	e040      	b.n	80021ca <run+0x2e6>
-                }
-                break;
-
-            case SECOND:
-                switch (newKey) {
- 8002148:	f1a5 030a 	sub.w	r3, r5, #10
- 800214c:	2b01      	cmp	r3, #1
- 800214e:	d866      	bhi.n	800221e <run+0x33a>
-                case EQ:
-                case FUN:
-                    if ((operation == DIV || operation == MOD) && b == 0) {
- 8002150:	1efb      	subs	r3, r7, #3
- 8002152:	b2db      	uxtb	r3, r3
- 8002154:	2b01      	cmp	r3, #1
- 8002156:	d906      	bls.n	8002166 <run+0x282>
-                        operation = PLUS;
-                        mode = FIRST;
-                        break;
-                    }
-
-                    switch (operation) {
- 8002158:	2f04      	cmp	r7, #4
- 800215a:	d822      	bhi.n	80021a2 <run+0x2be>
- 800215c:	e8df f007 	tbb	[pc, r7]
- 8002160:	4d443e1c 	.word	0x4d443e1c
- 8002164:	56          	.byte	0x56
- 8002165:	00          	.byte	0x00
-                    if ((operation == DIV || operation == MOD) && b == 0) {
- 8002166:	9b00      	ldr	r3, [sp, #0]
- 8002168:	ea5a 0303 	orrs.w	r3, sl, r3
- 800216c:	d1f4      	bne.n	8002158 <run+0x274>
-                        show_error();
- 800216e:	f7ff fdfb 	bl	8001d68 <show_error>
-                        oled_Reset();
- 8002172:	f000 f9d7 	bl	8002524 <oled_Reset>
-                        lenA = 0;
- 8002176:	f8cd a004 	str.w	sl, [sp, #4]
- 800217a:	f8dd 9000 	ldr.w	r9, [sp]
- 800217e:	46cb      	mov	fp, r9
-                        a = 0;
- 8002180:	46d0      	mov	r8, sl
-                        operation = PLUS;
- 8002182:	2700      	movs	r7, #0
-                        mode = FIRST;
- 8002184:	463e      	mov	r6, r7
-                        break;
- 8002186:	e020      	b.n	80021ca <run+0x2e6>
- 8002188:	20000018 	.word	0x20000018
- 800218c:	080052a4 	.word	0x080052a4
- 8002190:	fefdfbf7 	.word	0xfefdfbf7
- 8002194:	66666667 	.word	0x66666667
-                    case PLUS:
-                        a += b;
- 8002198:	eb18 080a 	adds.w	r8, r8, sl
- 800219c:	9b00      	ldr	r3, [sp, #0]
- 800219e:	eb49 0903 	adc.w	r9, r9, r3
-                    case MOD:
-                        a = a % b;
-                        break;
-                    }
-
-                    oled_Reset();
- 80021a2:	f000 f9bf 	bl	8002524 <oled_Reset>
-                    write_number(a);
- 80021a6:	4640      	mov	r0, r8
- 80021a8:	4649      	mov	r1, r9
- 80021aa:	f7ff fdf5 	bl	8001d98 <write_number>
-                    operation = PLUS;
-                    mode = FUNCTION;
-                    oled_SetCursor(0, 10);
- 80021ae:	210a      	movs	r1, #10
- 80021b0:	2000      	movs	r0, #0
- 80021b2:	f000 fb1b 	bl	80027ec <oled_SetCursor>
-                    oled_WriteChar('+', Font_7x10, White);
- 80021b6:	4a27      	ldr	r2, [pc, #156]	@ (8002254 <run+0x370>)
- 80021b8:	2301      	movs	r3, #1
- 80021ba:	ca06      	ldmia	r2, {r1, r2}
- 80021bc:	202b      	movs	r0, #43	@ 0x2b
- 80021be:	f000 faa3 	bl	8002708 <oled_WriteChar>
-                    operation = PLUS;
- 80021c2:	2700      	movs	r7, #0
-                    mode = FUNCTION;
- 80021c4:	2601      	movs	r6, #1
-
-                    b = 0;
- 80021c6:	46ba      	mov	sl, r7
- 80021c8:	9700      	str	r7, [sp, #0]
-                    oled_WriteChar(newKey + '0', Font_7x10, White);
-                    break;
-                }
-                break;
             }
             oled_UpdateScreen();
- 80021ca:	f000 f9dd 	bl	8002588 <oled_UpdateScreen>
+ 80022e2:	f000 f9c5 	bl	8002670 <oled_UpdateScreen>
         }
 
         newKey = NOT_PRESSED;
-        HAL_Delay(500);
- 80021ce:	f44f 70fa 	mov.w	r0, #500	@ 0x1f4
- 80021d2:	f7fe fa37 	bl	8000644 <HAL_Delay>
-        for (int i = 0; i < 4; i++) {
- 80021d6:	2400      	movs	r4, #0
- 80021d8:	250c      	movs	r5, #12
- 80021da:	e6a7      	b.n	8001f2c <run+0x48>
-                        a -= b;
- 80021dc:	ebb8 080a 	subs.w	r8, r8, sl
- 80021e0:	9b00      	ldr	r3, [sp, #0]
- 80021e2:	eb69 0903 	sbc.w	r9, r9, r3
-                        break;
- 80021e6:	e7dc      	b.n	80021a2 <run+0x2be>
-                        a *= b;
- 80021e8:	9b00      	ldr	r3, [sp, #0]
- 80021ea:	fb08 f303 	mul.w	r3, r8, r3
- 80021ee:	fb0a 3309 	mla	r3, sl, r9, r3
- 80021f2:	fba8 890a 	umull	r8, r9, r8, sl
- 80021f6:	4499      	add	r9, r3
-                        break;
- 80021f8:	e7d3      	b.n	80021a2 <run+0x2be>
-                        a = a / b;
- 80021fa:	4652      	mov	r2, sl
- 80021fc:	9b00      	ldr	r3, [sp, #0]
- 80021fe:	4640      	mov	r0, r8
- 8002200:	4649      	mov	r1, r9
- 8002202:	f7fd ffe9 	bl	80001d8 <__aeabi_ldivmod>
- 8002206:	4680      	mov	r8, r0
- 8002208:	4689      	mov	r9, r1
-                        break;
- 800220a:	e7ca      	b.n	80021a2 <run+0x2be>
-                        a = a % b;
- 800220c:	4652      	mov	r2, sl
- 800220e:	9b00      	ldr	r3, [sp, #0]
- 8002210:	4640      	mov	r0, r8
- 8002212:	4649      	mov	r1, r9
- 8002214:	f7fd ffe0 	bl	80001d8 <__aeabi_ldivmod>
- 8002218:	4690      	mov	r8, r2
- 800221a:	4699      	mov	r9, r3
-                        break;
- 800221c:	e7c1      	b.n	80021a2 <run+0x2be>
-                    b *= 10;
- 800221e:	9900      	ldr	r1, [sp, #0]
- 8002220:	008a      	lsls	r2, r1, #2
- 8002222:	ea42 729a 	orr.w	r2, r2, sl, lsr #30
- 8002226:	ea4f 038a 	mov.w	r3, sl, lsl #2
- 800222a:	eb13 030a 	adds.w	r3, r3, sl
- 800222e:	eb41 0202 	adc.w	r2, r1, r2
- 8002232:	18db      	adds	r3, r3, r3
- 8002234:	4152      	adcs	r2, r2
-                    b += newKey;
- 8002236:	eb15 0a03 	adds.w	sl, r5, r3
- 800223a:	f142 0300 	adc.w	r3, r2, #0
- 800223e:	9300      	str	r3, [sp, #0]
-                    oled_WriteChar(newKey + '0', Font_7x10, White);
- 8002240:	4a04      	ldr	r2, [pc, #16]	@ (8002254 <run+0x370>)
- 8002242:	f105 0030 	add.w	r0, r5, #48	@ 0x30
- 8002246:	2301      	movs	r3, #1
- 8002248:	ca06      	ldmia	r2, {r1, r2}
- 800224a:	b2c0      	uxtb	r0, r0
- 800224c:	f000 fa5c 	bl	8002708 <oled_WriteChar>
+        HAL_Delay(50);
+ 80022e6:	2032      	movs	r0, #50	@ 0x32
+ 80022e8:	f7fe f9ac 	bl	8000644 <HAL_Delay>
+        newKey = get_pressed_key();
+ 80022ec:	f7ff fdfa 	bl	8001ee4 <get_pressed_key>
+        if (newKey != NOT_PRESSED) {
+ 80022f0:	280c      	cmp	r0, #12
+ 80022f2:	d0f8      	beq.n	80022e6 <run+0x5a>
+            switch (mode) {
+ 80022f4:	f89d 3015 	ldrb.w	r3, [sp, #21]
+ 80022f8:	2b01      	cmp	r3, #1
+ 80022fa:	d0e7      	beq.n	80022cc <run+0x40>
+ 80022fc:	2b02      	cmp	r3, #2
+ 80022fe:	d00b      	beq.n	8002318 <run+0x8c>
+ 8002300:	2b00      	cmp	r3, #0
+ 8002302:	d1ee      	bne.n	80022e2 <run+0x56>
+                    handle_first(newKey, &a, &lenA, &operation, &mode);
+ 8002304:	f10d 0315 	add.w	r3, sp, #21
+ 8002308:	9300      	str	r3, [sp, #0]
+ 800230a:	ab05      	add	r3, sp, #20
+ 800230c:	f10d 0217 	add.w	r2, sp, #23
+ 8002310:	a908      	add	r1, sp, #32
+ 8002312:	f7ff fec9 	bl	80020a8 <handle_first>
                     break;
- 8002250:	e7bb      	b.n	80021ca <run+0x2e6>
- 8002252:	bf00      	nop
- 8002254:	20000018 	.word	0x20000018
+ 8002316:	e7e4      	b.n	80022e2 <run+0x56>
+                    handle_second(newKey, &a, &b, &lenA, &lenB, &operation, &mode);
+ 8002318:	f10d 0315 	add.w	r3, sp, #21
+ 800231c:	9302      	str	r3, [sp, #8]
+ 800231e:	ab05      	add	r3, sp, #20
+ 8002320:	9301      	str	r3, [sp, #4]
+ 8002322:	f10d 0316 	add.w	r3, sp, #22
+ 8002326:	9300      	str	r3, [sp, #0]
+ 8002328:	f10d 0317 	add.w	r3, sp, #23
+ 800232c:	aa06      	add	r2, sp, #24
+ 800232e:	a908      	add	r1, sp, #32
+ 8002330:	f7ff ff48 	bl	80021c4 <handle_second>
+                    break;
+ 8002334:	e7d5      	b.n	80022e2 <run+0x56>
+ 8002336:	bf00      	nop
+ 8002338:	20000018 	.word	0x20000018
+ 800233c:	0800538c 	.word	0x0800538c
 
-08002258 <MX_GPIO_Init>:
+08002340 <MX_GPIO_Init>:
         * Output
         * EVENT_OUT
         * EXTI
 */
 void MX_GPIO_Init(void)
 {
- 8002258:	b084      	sub	sp, #16
+ 8002340:	b084      	sub	sp, #16
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOH_CLK_ENABLE();
- 800225a:	2200      	movs	r2, #0
- 800225c:	9200      	str	r2, [sp, #0]
- 800225e:	4b15      	ldr	r3, [pc, #84]	@ (80022b4 <MX_GPIO_Init+0x5c>)
- 8002260:	6b19      	ldr	r1, [r3, #48]	@ 0x30
- 8002262:	f041 0180 	orr.w	r1, r1, #128	@ 0x80
- 8002266:	6319      	str	r1, [r3, #48]	@ 0x30
- 8002268:	6b19      	ldr	r1, [r3, #48]	@ 0x30
- 800226a:	f001 0180 	and.w	r1, r1, #128	@ 0x80
- 800226e:	9100      	str	r1, [sp, #0]
- 8002270:	9900      	ldr	r1, [sp, #0]
+ 8002342:	2200      	movs	r2, #0
+ 8002344:	9200      	str	r2, [sp, #0]
+ 8002346:	4b15      	ldr	r3, [pc, #84]	@ (800239c <MX_GPIO_Init+0x5c>)
+ 8002348:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+ 800234a:	f041 0180 	orr.w	r1, r1, #128	@ 0x80
+ 800234e:	6319      	str	r1, [r3, #48]	@ 0x30
+ 8002350:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+ 8002352:	f001 0180 	and.w	r1, r1, #128	@ 0x80
+ 8002356:	9100      	str	r1, [sp, #0]
+ 8002358:	9900      	ldr	r1, [sp, #0]
   __HAL_RCC_GPIOC_CLK_ENABLE();
- 8002272:	9201      	str	r2, [sp, #4]
- 8002274:	6b19      	ldr	r1, [r3, #48]	@ 0x30
- 8002276:	f041 0104 	orr.w	r1, r1, #4
- 800227a:	6319      	str	r1, [r3, #48]	@ 0x30
- 800227c:	6b19      	ldr	r1, [r3, #48]	@ 0x30
- 800227e:	f001 0104 	and.w	r1, r1, #4
- 8002282:	9101      	str	r1, [sp, #4]
- 8002284:	9901      	ldr	r1, [sp, #4]
+ 800235a:	9201      	str	r2, [sp, #4]
+ 800235c:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+ 800235e:	f041 0104 	orr.w	r1, r1, #4
+ 8002362:	6319      	str	r1, [r3, #48]	@ 0x30
+ 8002364:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+ 8002366:	f001 0104 	and.w	r1, r1, #4
+ 800236a:	9101      	str	r1, [sp, #4]
+ 800236c:	9901      	ldr	r1, [sp, #4]
   __HAL_RCC_GPIOA_CLK_ENABLE();
- 8002286:	9202      	str	r2, [sp, #8]
- 8002288:	6b19      	ldr	r1, [r3, #48]	@ 0x30
- 800228a:	f041 0101 	orr.w	r1, r1, #1
- 800228e:	6319      	str	r1, [r3, #48]	@ 0x30
- 8002290:	6b19      	ldr	r1, [r3, #48]	@ 0x30
- 8002292:	f001 0101 	and.w	r1, r1, #1
- 8002296:	9102      	str	r1, [sp, #8]
- 8002298:	9902      	ldr	r1, [sp, #8]
+ 800236e:	9202      	str	r2, [sp, #8]
+ 8002370:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+ 8002372:	f041 0101 	orr.w	r1, r1, #1
+ 8002376:	6319      	str	r1, [r3, #48]	@ 0x30
+ 8002378:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+ 800237a:	f001 0101 	and.w	r1, r1, #1
+ 800237e:	9102      	str	r1, [sp, #8]
+ 8002380:	9902      	ldr	r1, [sp, #8]
   __HAL_RCC_GPIOB_CLK_ENABLE();
- 800229a:	9203      	str	r2, [sp, #12]
- 800229c:	6b1a      	ldr	r2, [r3, #48]	@ 0x30
- 800229e:	f042 0202 	orr.w	r2, r2, #2
- 80022a2:	631a      	str	r2, [r3, #48]	@ 0x30
- 80022a4:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
- 80022a6:	f003 0302 	and.w	r3, r3, #2
- 80022aa:	9303      	str	r3, [sp, #12]
- 80022ac:	9b03      	ldr	r3, [sp, #12]
+ 8002382:	9203      	str	r2, [sp, #12]
+ 8002384:	6b1a      	ldr	r2, [r3, #48]	@ 0x30
+ 8002386:	f042 0202 	orr.w	r2, r2, #2
+ 800238a:	631a      	str	r2, [r3, #48]	@ 0x30
+ 800238c:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 800238e:	f003 0302 	and.w	r3, r3, #2
+ 8002392:	9303      	str	r3, [sp, #12]
+ 8002394:	9b03      	ldr	r3, [sp, #12]
 
 }
- 80022ae:	b004      	add	sp, #16
- 80022b0:	4770      	bx	lr
- 80022b2:	bf00      	nop
- 80022b4:	40023800 	.word	0x40023800
+ 8002396:	b004      	add	sp, #16
+ 8002398:	4770      	bx	lr
+ 800239a:	bf00      	nop
+ 800239c:	40023800 	.word	0x40023800
 
-080022b8 <MX_I2C1_Init>:
+080023a0 <MX_I2C1_Init>:
 
 I2C_HandleTypeDef hi2c1;
 
 /* I2C1 init function */
 void MX_I2C1_Init(void)
 {
- 80022b8:	b508      	push	{r3, lr}
+ 80023a0:	b508      	push	{r3, lr}
 
   hi2c1.Instance = I2C1;
- 80022ba:	480b      	ldr	r0, [pc, #44]	@ (80022e8 <MX_I2C1_Init+0x30>)
- 80022bc:	4b0b      	ldr	r3, [pc, #44]	@ (80022ec <MX_I2C1_Init+0x34>)
- 80022be:	6003      	str	r3, [r0, #0]
+ 80023a2:	480b      	ldr	r0, [pc, #44]	@ (80023d0 <MX_I2C1_Init+0x30>)
+ 80023a4:	4b0b      	ldr	r3, [pc, #44]	@ (80023d4 <MX_I2C1_Init+0x34>)
+ 80023a6:	6003      	str	r3, [r0, #0]
   hi2c1.Init.ClockSpeed = 100000;
- 80022c0:	4b0b      	ldr	r3, [pc, #44]	@ (80022f0 <MX_I2C1_Init+0x38>)
- 80022c2:	6043      	str	r3, [r0, #4]
+ 80023a8:	4b0b      	ldr	r3, [pc, #44]	@ (80023d8 <MX_I2C1_Init+0x38>)
+ 80023aa:	6043      	str	r3, [r0, #4]
   hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
- 80022c4:	2300      	movs	r3, #0
- 80022c6:	6083      	str	r3, [r0, #8]
+ 80023ac:	2300      	movs	r3, #0
+ 80023ae:	6083      	str	r3, [r0, #8]
   hi2c1.Init.OwnAddress1 = 0;
- 80022c8:	60c3      	str	r3, [r0, #12]
+ 80023b0:	60c3      	str	r3, [r0, #12]
   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
- 80022ca:	f44f 4280 	mov.w	r2, #16384	@ 0x4000
- 80022ce:	6102      	str	r2, [r0, #16]
+ 80023b2:	f44f 4280 	mov.w	r2, #16384	@ 0x4000
+ 80023b6:	6102      	str	r2, [r0, #16]
   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
- 80022d0:	6143      	str	r3, [r0, #20]
+ 80023b8:	6143      	str	r3, [r0, #20]
   hi2c1.Init.OwnAddress2 = 0;
- 80022d2:	6183      	str	r3, [r0, #24]
+ 80023ba:	6183      	str	r3, [r0, #24]
   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
- 80022d4:	61c3      	str	r3, [r0, #28]
+ 80023bc:	61c3      	str	r3, [r0, #28]
   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
- 80022d6:	6203      	str	r3, [r0, #32]
+ 80023be:	6203      	str	r3, [r0, #32]
   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
- 80022d8:	f7fe fd66 	bl	8000da8 <HAL_I2C_Init>
- 80022dc:	b900      	cbnz	r0, 80022e0 <MX_I2C1_Init+0x28>
+ 80023c0:	f7fe fcf2 	bl	8000da8 <HAL_I2C_Init>
+ 80023c4:	b900      	cbnz	r0, 80023c8 <MX_I2C1_Init+0x28>
   {
     Error_Handler();
   }
 
 }
- 80022de:	bd08      	pop	{r3, pc}
+ 80023c6:	bd08      	pop	{r3, pc}
     Error_Handler();
- 80022e0:	f000 f92b 	bl	800253a <Error_Handler>
+ 80023c8:	f000 f92b 	bl	8002622 <Error_Handler>
 }
- 80022e4:	e7fb      	b.n	80022de <MX_I2C1_Init+0x26>
- 80022e6:	bf00      	nop
- 80022e8:	20000044 	.word	0x20000044
- 80022ec:	40005400 	.word	0x40005400
- 80022f0:	000186a0 	.word	0x000186a0
+ 80023cc:	e7fb      	b.n	80023c6 <MX_I2C1_Init+0x26>
+ 80023ce:	bf00      	nop
+ 80023d0:	20000044 	.word	0x20000044
+ 80023d4:	40005400 	.word	0x40005400
+ 80023d8:	000186a0 	.word	0x000186a0
 
-080022f4 <HAL_I2C_MspInit>:
+080023dc <HAL_I2C_MspInit>:
 
 void HAL_I2C_MspInit(I2C_HandleTypeDef* i2cHandle)
 {
- 80022f4:	b530      	push	{r4, r5, lr}
- 80022f6:	b089      	sub	sp, #36	@ 0x24
+ 80023dc:	b530      	push	{r4, r5, lr}
+ 80023de:	b089      	sub	sp, #36	@ 0x24
 
   GPIO_InitTypeDef GPIO_InitStruct = {0};
- 80022f8:	2300      	movs	r3, #0
- 80022fa:	9303      	str	r3, [sp, #12]
- 80022fc:	9304      	str	r3, [sp, #16]
- 80022fe:	9305      	str	r3, [sp, #20]
- 8002300:	9306      	str	r3, [sp, #24]
- 8002302:	9307      	str	r3, [sp, #28]
+ 80023e0:	2300      	movs	r3, #0
+ 80023e2:	9303      	str	r3, [sp, #12]
+ 80023e4:	9304      	str	r3, [sp, #16]
+ 80023e6:	9305      	str	r3, [sp, #20]
+ 80023e8:	9306      	str	r3, [sp, #24]
+ 80023ea:	9307      	str	r3, [sp, #28]
   if(i2cHandle->Instance==I2C1)
- 8002304:	6802      	ldr	r2, [r0, #0]
- 8002306:	4b15      	ldr	r3, [pc, #84]	@ (800235c <HAL_I2C_MspInit+0x68>)
- 8002308:	429a      	cmp	r2, r3
- 800230a:	d001      	beq.n	8002310 <HAL_I2C_MspInit+0x1c>
+ 80023ec:	6802      	ldr	r2, [r0, #0]
+ 80023ee:	4b15      	ldr	r3, [pc, #84]	@ (8002444 <HAL_I2C_MspInit+0x68>)
+ 80023f0:	429a      	cmp	r2, r3
+ 80023f2:	d001      	beq.n	80023f8 <HAL_I2C_MspInit+0x1c>
     __HAL_RCC_I2C1_CLK_ENABLE();
   /* USER CODE BEGIN I2C1_MspInit 1 */
 
   /* USER CODE END I2C1_MspInit 1 */
   }
 }
- 800230c:	b009      	add	sp, #36	@ 0x24
- 800230e:	bd30      	pop	{r4, r5, pc}
+ 80023f4:	b009      	add	sp, #36	@ 0x24
+ 80023f6:	bd30      	pop	{r4, r5, pc}
     __HAL_RCC_GPIOB_CLK_ENABLE();
- 8002310:	2500      	movs	r5, #0
- 8002312:	9501      	str	r5, [sp, #4]
- 8002314:	4c12      	ldr	r4, [pc, #72]	@ (8002360 <HAL_I2C_MspInit+0x6c>)
- 8002316:	6b23      	ldr	r3, [r4, #48]	@ 0x30
- 8002318:	f043 0302 	orr.w	r3, r3, #2
- 800231c:	6323      	str	r3, [r4, #48]	@ 0x30
- 800231e:	6b23      	ldr	r3, [r4, #48]	@ 0x30
- 8002320:	f003 0302 	and.w	r3, r3, #2
- 8002324:	9301      	str	r3, [sp, #4]
- 8002326:	9b01      	ldr	r3, [sp, #4]
+ 80023f8:	2500      	movs	r5, #0
+ 80023fa:	9501      	str	r5, [sp, #4]
+ 80023fc:	4c12      	ldr	r4, [pc, #72]	@ (8002448 <HAL_I2C_MspInit+0x6c>)
+ 80023fe:	6b23      	ldr	r3, [r4, #48]	@ 0x30
+ 8002400:	f043 0302 	orr.w	r3, r3, #2
+ 8002404:	6323      	str	r3, [r4, #48]	@ 0x30
+ 8002406:	6b23      	ldr	r3, [r4, #48]	@ 0x30
+ 8002408:	f003 0302 	and.w	r3, r3, #2
+ 800240c:	9301      	str	r3, [sp, #4]
+ 800240e:	9b01      	ldr	r3, [sp, #4]
     GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
- 8002328:	f44f 7340 	mov.w	r3, #768	@ 0x300
- 800232c:	9303      	str	r3, [sp, #12]
+ 8002410:	f44f 7340 	mov.w	r3, #768	@ 0x300
+ 8002414:	9303      	str	r3, [sp, #12]
     GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
- 800232e:	2312      	movs	r3, #18
- 8002330:	9304      	str	r3, [sp, #16]
+ 8002416:	2312      	movs	r3, #18
+ 8002418:	9304      	str	r3, [sp, #16]
     GPIO_InitStruct.Pull = GPIO_PULLUP;
- 8002332:	2301      	movs	r3, #1
- 8002334:	9305      	str	r3, [sp, #20]
+ 800241a:	2301      	movs	r3, #1
+ 800241c:	9305      	str	r3, [sp, #20]
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
- 8002336:	2303      	movs	r3, #3
- 8002338:	9306      	str	r3, [sp, #24]
+ 800241e:	2303      	movs	r3, #3
+ 8002420:	9306      	str	r3, [sp, #24]
     GPIO_InitStruct.Alternate = GPIO_AF4_I2C1;
- 800233a:	2304      	movs	r3, #4
- 800233c:	9307      	str	r3, [sp, #28]
+ 8002422:	2304      	movs	r3, #4
+ 8002424:	9307      	str	r3, [sp, #28]
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
- 800233e:	a903      	add	r1, sp, #12
- 8002340:	4808      	ldr	r0, [pc, #32]	@ (8002364 <HAL_I2C_MspInit+0x70>)
- 8002342:	f7fe f9fd 	bl	8000740 <HAL_GPIO_Init>
+ 8002426:	a903      	add	r1, sp, #12
+ 8002428:	4808      	ldr	r0, [pc, #32]	@ (800244c <HAL_I2C_MspInit+0x70>)
+ 800242a:	f7fe f989 	bl	8000740 <HAL_GPIO_Init>
     __HAL_RCC_I2C1_CLK_ENABLE();
- 8002346:	9502      	str	r5, [sp, #8]
- 8002348:	6c23      	ldr	r3, [r4, #64]	@ 0x40
- 800234a:	f443 1300 	orr.w	r3, r3, #2097152	@ 0x200000
- 800234e:	6423      	str	r3, [r4, #64]	@ 0x40
- 8002350:	6c23      	ldr	r3, [r4, #64]	@ 0x40
- 8002352:	f403 1300 	and.w	r3, r3, #2097152	@ 0x200000
- 8002356:	9302      	str	r3, [sp, #8]
- 8002358:	9b02      	ldr	r3, [sp, #8]
+ 800242e:	9502      	str	r5, [sp, #8]
+ 8002430:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 8002432:	f443 1300 	orr.w	r3, r3, #2097152	@ 0x200000
+ 8002436:	6423      	str	r3, [r4, #64]	@ 0x40
+ 8002438:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 800243a:	f403 1300 	and.w	r3, r3, #2097152	@ 0x200000
+ 800243e:	9302      	str	r3, [sp, #8]
+ 8002440:	9b02      	ldr	r3, [sp, #8]
 }
- 800235a:	e7d7      	b.n	800230c <HAL_I2C_MspInit+0x18>
- 800235c:	40005400 	.word	0x40005400
- 8002360:	40023800 	.word	0x40023800
- 8002364:	40020400 	.word	0x40020400
+ 8002442:	e7d7      	b.n	80023f4 <HAL_I2C_MspInit+0x18>
+ 8002444:	40005400 	.word	0x40005400
+ 8002448:	40023800 	.word	0x40023800
+ 800244c:	40020400 	.word	0x40020400
 
-08002368 <Set_Keyboard>:
+08002450 <Set_Keyboard>:
 #include "sdk_uart.h"
 #include "usart.h"
 
 #define KBRD_ADDR 0xE2
 
 HAL_StatusTypeDef Set_Keyboard( void ) {
- 8002368:	b510      	push	{r4, lr}
- 800236a:	b082      	sub	sp, #8
+ 8002450:	b510      	push	{r4, lr}
+ 8002452:	b082      	sub	sp, #8
 	HAL_StatusTypeDef ret = HAL_OK;
 	uint8_t buf;
 
 	buf = 0;
- 800236c:	2300      	movs	r3, #0
- 800236e:	f88d 3007 	strb.w	r3, [sp, #7]
+ 8002454:	2300      	movs	r3, #0
+ 8002456:	f88d 3007 	strb.w	r3, [sp, #7]
 	ret = PCA9538_Write_Register(KBRD_ADDR, POLARITY_INVERSION, &buf);
- 8002372:	f10d 0207 	add.w	r2, sp, #7
- 8002376:	2102      	movs	r1, #2
- 8002378:	20e2      	movs	r0, #226	@ 0xe2
- 800237a:	f000 fa51 	bl	8002820 <PCA9538_Write_Register>
+ 800245a:	f10d 0207 	add.w	r2, sp, #7
+ 800245e:	2102      	movs	r1, #2
+ 8002460:	20e2      	movs	r0, #226	@ 0xe2
+ 8002462:	f000 fa51 	bl	8002908 <PCA9538_Write_Register>
 	if( ret != HAL_OK ) {
- 800237e:	b968      	cbnz	r0, 800239c <Set_Keyboard+0x34>
+ 8002466:	b968      	cbnz	r0, 8002484 <Set_Keyboard+0x34>
 		UART_Transmit((uint8_t*)"Error write polarity\n");
 		goto exit;
 	}
 
 	buf = 0;
- 8002380:	2300      	movs	r3, #0
- 8002382:	f88d 3007 	strb.w	r3, [sp, #7]
+ 8002468:	2300      	movs	r3, #0
+ 800246a:	f88d 3007 	strb.w	r3, [sp, #7]
 	ret = PCA9538_Write_Register(KBRD_ADDR, OUTPUT_PORT, &buf);
- 8002386:	f10d 0207 	add.w	r2, sp, #7
- 800238a:	2101      	movs	r1, #1
- 800238c:	20e2      	movs	r0, #226	@ 0xe2
- 800238e:	f000 fa47 	bl	8002820 <PCA9538_Write_Register>
+ 800246e:	f10d 0207 	add.w	r2, sp, #7
+ 8002472:	2101      	movs	r1, #1
+ 8002474:	20e2      	movs	r0, #226	@ 0xe2
+ 8002476:	f000 fa47 	bl	8002908 <PCA9538_Write_Register>
 	if( ret != HAL_OK ) {
- 8002392:	4604      	mov	r4, r0
- 8002394:	b938      	cbnz	r0, 80023a6 <Set_Keyboard+0x3e>
+ 800247a:	4604      	mov	r4, r0
+ 800247c:	b938      	cbnz	r0, 800248e <Set_Keyboard+0x3e>
 		UART_Transmit((uint8_t*)"Error write output\n");
 	}
 
 exit:
 	return ret;
 }
- 8002396:	4620      	mov	r0, r4
- 8002398:	b002      	add	sp, #8
- 800239a:	bd10      	pop	{r4, pc}
- 800239c:	4604      	mov	r4, r0
+ 800247e:	4620      	mov	r0, r4
+ 8002480:	b002      	add	sp, #8
+ 8002482:	bd10      	pop	{r4, pc}
+ 8002484:	4604      	mov	r4, r0
 		UART_Transmit((uint8_t*)"Error write polarity\n");
- 800239e:	4804      	ldr	r0, [pc, #16]	@ (80023b0 <Set_Keyboard+0x48>)
- 80023a0:	f000 fa58 	bl	8002854 <UART_Transmit>
+ 8002486:	4804      	ldr	r0, [pc, #16]	@ (8002498 <Set_Keyboard+0x48>)
+ 8002488:	f000 fa58 	bl	800293c <UART_Transmit>
 		goto exit;
- 80023a4:	e7f7      	b.n	8002396 <Set_Keyboard+0x2e>
+ 800248c:	e7f7      	b.n	800247e <Set_Keyboard+0x2e>
 		UART_Transmit((uint8_t*)"Error write output\n");
- 80023a6:	4803      	ldr	r0, [pc, #12]	@ (80023b4 <Set_Keyboard+0x4c>)
- 80023a8:	f000 fa54 	bl	8002854 <UART_Transmit>
- 80023ac:	e7f3      	b.n	8002396 <Set_Keyboard+0x2e>
- 80023ae:	bf00      	nop
- 80023b0:	080052b8 	.word	0x080052b8
- 80023b4:	080052d0 	.word	0x080052d0
+ 800248e:	4803      	ldr	r0, [pc, #12]	@ (800249c <Set_Keyboard+0x4c>)
+ 8002490:	f000 fa54 	bl	800293c <UART_Transmit>
+ 8002494:	e7f3      	b.n	800247e <Set_Keyboard+0x2e>
+ 8002496:	bf00      	nop
+ 8002498:	080053a0 	.word	0x080053a0
+ 800249c:	080053b8 	.word	0x080053b8
 
-080023b8 <Check_Row>:
+080024a0 <Check_Row>:
 
 uint8_t Check_Row( uint8_t  Nrow ) {
- 80023b8:	b510      	push	{r4, lr}
- 80023ba:	b082      	sub	sp, #8
- 80023bc:	4604      	mov	r4, r0
+ 80024a0:	b510      	push	{r4, lr}
+ 80024a2:	b082      	sub	sp, #8
+ 80024a4:	4604      	mov	r4, r0
 	uint8_t Nkey = 0x00;
 	HAL_StatusTypeDef ret = HAL_OK;
 	uint8_t buf;
 	uint8_t kbd_in;
 
 	ret = Set_Keyboard();
- 80023be:	f7ff ffd3 	bl	8002368 <Set_Keyboard>
+ 80024a6:	f7ff ffd3 	bl	8002450 <Set_Keyboard>
 	if( ret != HAL_OK ) {
- 80023c2:	bb08      	cbnz	r0, 8002408 <Check_Row+0x50>
+ 80024aa:	bb08      	cbnz	r0, 80024f0 <Check_Row+0x50>
 		UART_Transmit((uint8_t*)"Error write init\n");
 	}
 
 	buf = Nrow;
- 80023c4:	f88d 4007 	strb.w	r4, [sp, #7]
+ 80024ac:	f88d 4007 	strb.w	r4, [sp, #7]
 	ret = PCA9538_Write_Register(KBRD_ADDR, CONFIG, &buf);
- 80023c8:	f10d 0207 	add.w	r2, sp, #7
- 80023cc:	2103      	movs	r1, #3
- 80023ce:	20e2      	movs	r0, #226	@ 0xe2
- 80023d0:	f000 fa26 	bl	8002820 <PCA9538_Write_Register>
+ 80024b0:	f10d 0207 	add.w	r2, sp, #7
+ 80024b4:	2103      	movs	r1, #3
+ 80024b6:	20e2      	movs	r0, #226	@ 0xe2
+ 80024b8:	f000 fa26 	bl	8002908 <PCA9538_Write_Register>
 	if( ret != HAL_OK ) {
- 80023d4:	b9e0      	cbnz	r0, 8002410 <Check_Row+0x58>
+ 80024bc:	b9e0      	cbnz	r0, 80024f8 <Check_Row+0x58>
 		UART_Transmit((uint8_t*)"Error write config\n");
 	}
 
 	ret = PCA9538_Read_Inputs(KBRD_ADDR, &buf);
- 80023d6:	f10d 0107 	add.w	r1, sp, #7
- 80023da:	20e2      	movs	r0, #226	@ 0xe2
- 80023dc:	f000 fa34 	bl	8002848 <PCA9538_Read_Inputs>
+ 80024be:	f10d 0107 	add.w	r1, sp, #7
+ 80024c2:	20e2      	movs	r0, #226	@ 0xe2
+ 80024c4:	f000 fa34 	bl	8002930 <PCA9538_Read_Inputs>
 	if( ret != HAL_OK ) {
- 80023e0:	b9d0      	cbnz	r0, 8002418 <Check_Row+0x60>
+ 80024c8:	b9d0      	cbnz	r0, 8002500 <Check_Row+0x60>
 		UART_Transmit((uint8_t*)"Read error\n");
 	}
 
 	kbd_in = buf & 0x70;
- 80023e2:	f89d 3007 	ldrb.w	r3, [sp, #7]
- 80023e6:	f003 0070 	and.w	r0, r3, #112	@ 0x70
+ 80024ca:	f89d 3007 	ldrb.w	r3, [sp, #7]
+ 80024ce:	f003 0070 	and.w	r0, r3, #112	@ 0x70
 	Nkey = kbd_in;
 	if( kbd_in != 0x70) {
- 80023ea:	2870      	cmp	r0, #112	@ 0x70
- 80023ec:	d033      	beq.n	8002456 <Check_Row+0x9e>
+ 80024d2:	2870      	cmp	r0, #112	@ 0x70
+ 80024d4:	d033      	beq.n	800253e <Check_Row+0x9e>
 		if( !(kbd_in & 0x10) ) {
- 80023ee:	f013 0f10 	tst.w	r3, #16
- 80023f2:	d116      	bne.n	8002422 <Check_Row+0x6a>
+ 80024d6:	f013 0f10 	tst.w	r3, #16
+ 80024da:	d116      	bne.n	800250a <Check_Row+0x6a>
 			switch (Nrow) {
- 80023f4:	f1a4 02f7 	sub.w	r2, r4, #247	@ 0xf7
- 80023f8:	2a07      	cmp	r2, #7
- 80023fa:	d812      	bhi.n	8002422 <Check_Row+0x6a>
- 80023fc:	e8df f002 	tbb	[pc, r2]
- 8002400:	11111110 	.word	0x11111110
- 8002404:	10101110 	.word	0x10101110
+ 80024dc:	f1a4 02f7 	sub.w	r2, r4, #247	@ 0xf7
+ 80024e0:	2a07      	cmp	r2, #7
+ 80024e2:	d812      	bhi.n	800250a <Check_Row+0x6a>
+ 80024e4:	e8df f002 	tbb	[pc, r2]
+ 80024e8:	11111110 	.word	0x11111110
+ 80024ec:	10101110 	.word	0x10101110
 		UART_Transmit((uint8_t*)"Error write init\n");
- 8002408:	4815      	ldr	r0, [pc, #84]	@ (8002460 <Check_Row+0xa8>)
- 800240a:	f000 fa23 	bl	8002854 <UART_Transmit>
- 800240e:	e7d9      	b.n	80023c4 <Check_Row+0xc>
+ 80024f0:	4815      	ldr	r0, [pc, #84]	@ (8002548 <Check_Row+0xa8>)
+ 80024f2:	f000 fa23 	bl	800293c <UART_Transmit>
+ 80024f6:	e7d9      	b.n	80024ac <Check_Row+0xc>
 		UART_Transmit((uint8_t*)"Error write config\n");
- 8002410:	4814      	ldr	r0, [pc, #80]	@ (8002464 <Check_Row+0xac>)
- 8002412:	f000 fa1f 	bl	8002854 <UART_Transmit>
- 8002416:	e7de      	b.n	80023d6 <Check_Row+0x1e>
+ 80024f8:	4814      	ldr	r0, [pc, #80]	@ (800254c <Check_Row+0xac>)
+ 80024fa:	f000 fa1f 	bl	800293c <UART_Transmit>
+ 80024fe:	e7de      	b.n	80024be <Check_Row+0x1e>
 		UART_Transmit((uint8_t*)"Read error\n");
- 8002418:	4813      	ldr	r0, [pc, #76]	@ (8002468 <Check_Row+0xb0>)
- 800241a:	f000 fa1b 	bl	8002854 <UART_Transmit>
- 800241e:	e7e0      	b.n	80023e2 <Check_Row+0x2a>
+ 8002500:	4813      	ldr	r0, [pc, #76]	@ (8002550 <Check_Row+0xb0>)
+ 8002502:	f000 fa1b 	bl	800293c <UART_Transmit>
+ 8002506:	e7e0      	b.n	80024ca <Check_Row+0x2a>
 				case ROW1:
 					Nkey = 0x04;
- 8002420:	2004      	movs	r0, #4
+ 8002508:	2004      	movs	r0, #4
 				case ROW4:
 					Nkey = 0x04;
 					break;
 			}
 		}
 		if( !(kbd_in & 0x20) ) {
- 8002422:	f013 0f20 	tst.w	r3, #32
- 8002426:	d10a      	bne.n	800243e <Check_Row+0x86>
+ 800250a:	f013 0f20 	tst.w	r3, #32
+ 800250e:	d10a      	bne.n	8002526 <Check_Row+0x86>
 			switch (Nrow) {
- 8002428:	f1a4 02f7 	sub.w	r2, r4, #247	@ 0xf7
- 800242c:	2a07      	cmp	r2, #7
- 800242e:	d806      	bhi.n	800243e <Check_Row+0x86>
- 8002430:	e8df f002 	tbb	[pc, r2]
- 8002434:	05050504 	.word	0x05050504
- 8002438:	04040504 	.word	0x04040504
+ 8002510:	f1a4 02f7 	sub.w	r2, r4, #247	@ 0xf7
+ 8002514:	2a07      	cmp	r2, #7
+ 8002516:	d806      	bhi.n	8002526 <Check_Row+0x86>
+ 8002518:	e8df f002 	tbb	[pc, r2]
+ 800251c:	05050504 	.word	0x05050504
+ 8002520:	04040504 	.word	0x04040504
 				case ROW1:
 					Nkey = 0x02;
- 800243c:	2002      	movs	r0, #2
+ 8002524:	2002      	movs	r0, #2
 				case ROW4:
 					Nkey = 0x02;
 					break;
 			}
 		}
 		if( !(kbd_in & 0x40) ) {
- 800243e:	f013 0f40 	tst.w	r3, #64	@ 0x40
- 8002442:	d109      	bne.n	8002458 <Check_Row+0xa0>
+ 8002526:	f013 0f40 	tst.w	r3, #64	@ 0x40
+ 800252a:	d109      	bne.n	8002540 <Check_Row+0xa0>
 			switch (Nrow) {
- 8002444:	3cf7      	subs	r4, #247	@ 0xf7
- 8002446:	2c07      	cmp	r4, #7
- 8002448:	d806      	bhi.n	8002458 <Check_Row+0xa0>
- 800244a:	e8df f004 	tbb	[pc, r4]
- 800244e:	0507      	.short	0x0507
- 8002450:	05070505 	.word	0x05070505
- 8002454:	0707      	.short	0x0707
+ 800252c:	3cf7      	subs	r4, #247	@ 0xf7
+ 800252e:	2c07      	cmp	r4, #7
+ 8002530:	d806      	bhi.n	8002540 <Check_Row+0xa0>
+ 8002532:	e8df f004 	tbb	[pc, r4]
+ 8002536:	0507      	.short	0x0507
+ 8002538:	05070505 	.word	0x05070505
+ 800253c:	0707      	.short	0x0707
 					Nkey = 0x01;
 					break;
 			}
 		}
 	}
 	else Nkey = 0x00;
- 8002456:	2000      	movs	r0, #0
+ 800253e:	2000      	movs	r0, #0
 
 	return Nkey;
 }
- 8002458:	b002      	add	sp, #8
- 800245a:	bd10      	pop	{r4, pc}
+ 8002540:	b002      	add	sp, #8
+ 8002542:	bd10      	pop	{r4, pc}
 					Nkey = 0x01;
- 800245c:	2001      	movs	r0, #1
- 800245e:	e7fb      	b.n	8002458 <Check_Row+0xa0>
- 8002460:	080052e4 	.word	0x080052e4
- 8002464:	080052f8 	.word	0x080052f8
- 8002468:	0800530c 	.word	0x0800530c
+ 8002544:	2001      	movs	r0, #1
+ 8002546:	e7fb      	b.n	8002540 <Check_Row+0xa0>
+ 8002548:	080053cc 	.word	0x080053cc
+ 800254c:	080053e0 	.word	0x080053e0
+ 8002550:	080053f4 	.word	0x080053f4
 
-0800246c <SystemClock_Config>:
+08002554 <SystemClock_Config>:
 /**
   * @brief System Clock Configuration
   * @retval None
   */
 void SystemClock_Config(void)
 {
- 800246c:	b530      	push	{r4, r5, lr}
- 800246e:	b095      	sub	sp, #84	@ 0x54
+ 8002554:	b530      	push	{r4, r5, lr}
+ 8002556:	b095      	sub	sp, #84	@ 0x54
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
- 8002470:	2230      	movs	r2, #48	@ 0x30
- 8002472:	2100      	movs	r1, #0
- 8002474:	a808      	add	r0, sp, #32
- 8002476:	f000 fac4 	bl	8002a02 <memset>
+ 8002558:	2230      	movs	r2, #48	@ 0x30
+ 800255a:	2100      	movs	r1, #0
+ 800255c:	a808      	add	r0, sp, #32
+ 800255e:	f000 fac4 	bl	8002aea <memset>
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
- 800247a:	2400      	movs	r4, #0
- 800247c:	9403      	str	r4, [sp, #12]
- 800247e:	9404      	str	r4, [sp, #16]
- 8002480:	9405      	str	r4, [sp, #20]
- 8002482:	9406      	str	r4, [sp, #24]
- 8002484:	9407      	str	r4, [sp, #28]
+ 8002562:	2400      	movs	r4, #0
+ 8002564:	9403      	str	r4, [sp, #12]
+ 8002566:	9404      	str	r4, [sp, #16]
+ 8002568:	9405      	str	r4, [sp, #20]
+ 800256a:	9406      	str	r4, [sp, #24]
+ 800256c:	9407      	str	r4, [sp, #28]
 
   /** Configure the main internal regulator output voltage 
   */
   __HAL_RCC_PWR_CLK_ENABLE();
- 8002486:	9401      	str	r4, [sp, #4]
- 8002488:	4b1c      	ldr	r3, [pc, #112]	@ (80024fc <SystemClock_Config+0x90>)
- 800248a:	6c1a      	ldr	r2, [r3, #64]	@ 0x40
- 800248c:	f042 5280 	orr.w	r2, r2, #268435456	@ 0x10000000
- 8002490:	641a      	str	r2, [r3, #64]	@ 0x40
- 8002492:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
- 8002494:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
- 8002498:	9301      	str	r3, [sp, #4]
- 800249a:	9b01      	ldr	r3, [sp, #4]
+ 800256e:	9401      	str	r4, [sp, #4]
+ 8002570:	4b1c      	ldr	r3, [pc, #112]	@ (80025e4 <SystemClock_Config+0x90>)
+ 8002572:	6c1a      	ldr	r2, [r3, #64]	@ 0x40
+ 8002574:	f042 5280 	orr.w	r2, r2, #268435456	@ 0x10000000
+ 8002578:	641a      	str	r2, [r3, #64]	@ 0x40
+ 800257a:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+ 800257c:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
+ 8002580:	9301      	str	r3, [sp, #4]
+ 8002582:	9b01      	ldr	r3, [sp, #4]
   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
- 800249c:	9402      	str	r4, [sp, #8]
- 800249e:	4b18      	ldr	r3, [pc, #96]	@ (8002500 <SystemClock_Config+0x94>)
- 80024a0:	681a      	ldr	r2, [r3, #0]
- 80024a2:	f442 4280 	orr.w	r2, r2, #16384	@ 0x4000
- 80024a6:	601a      	str	r2, [r3, #0]
- 80024a8:	681b      	ldr	r3, [r3, #0]
- 80024aa:	f403 4380 	and.w	r3, r3, #16384	@ 0x4000
- 80024ae:	9302      	str	r3, [sp, #8]
- 80024b0:	9b02      	ldr	r3, [sp, #8]
+ 8002584:	9402      	str	r4, [sp, #8]
+ 8002586:	4b18      	ldr	r3, [pc, #96]	@ (80025e8 <SystemClock_Config+0x94>)
+ 8002588:	681a      	ldr	r2, [r3, #0]
+ 800258a:	f442 4280 	orr.w	r2, r2, #16384	@ 0x4000
+ 800258e:	601a      	str	r2, [r3, #0]
+ 8002590:	681b      	ldr	r3, [r3, #0]
+ 8002592:	f403 4380 	and.w	r3, r3, #16384	@ 0x4000
+ 8002596:	9302      	str	r3, [sp, #8]
+ 8002598:	9b02      	ldr	r3, [sp, #8]
   /** Initializes the CPU, AHB and APB busses clocks 
   */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
- 80024b2:	2301      	movs	r3, #1
- 80024b4:	9308      	str	r3, [sp, #32]
+ 800259a:	2301      	movs	r3, #1
+ 800259c:	9308      	str	r3, [sp, #32]
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
- 80024b6:	f44f 3380 	mov.w	r3, #65536	@ 0x10000
- 80024ba:	9309      	str	r3, [sp, #36]	@ 0x24
+ 800259e:	f44f 3380 	mov.w	r3, #65536	@ 0x10000
+ 80025a2:	9309      	str	r3, [sp, #36]	@ 0x24
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
- 80024bc:	2502      	movs	r5, #2
- 80024be:	950e      	str	r5, [sp, #56]	@ 0x38
+ 80025a4:	2502      	movs	r5, #2
+ 80025a6:	950e      	str	r5, [sp, #56]	@ 0x38
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
- 80024c0:	f44f 0380 	mov.w	r3, #4194304	@ 0x400000
- 80024c4:	930f      	str	r3, [sp, #60]	@ 0x3c
+ 80025a8:	f44f 0380 	mov.w	r3, #4194304	@ 0x400000
+ 80025ac:	930f      	str	r3, [sp, #60]	@ 0x3c
   RCC_OscInitStruct.PLL.PLLM = 25;
- 80024c6:	2319      	movs	r3, #25
- 80024c8:	9310      	str	r3, [sp, #64]	@ 0x40
+ 80025ae:	2319      	movs	r3, #25
+ 80025b0:	9310      	str	r3, [sp, #64]	@ 0x40
   RCC_OscInitStruct.PLL.PLLN = 336;
- 80024ca:	f44f 73a8 	mov.w	r3, #336	@ 0x150
- 80024ce:	9311      	str	r3, [sp, #68]	@ 0x44
+ 80025b2:	f44f 73a8 	mov.w	r3, #336	@ 0x150
+ 80025b6:	9311      	str	r3, [sp, #68]	@ 0x44
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
- 80024d0:	9512      	str	r5, [sp, #72]	@ 0x48
+ 80025b8:	9512      	str	r5, [sp, #72]	@ 0x48
   RCC_OscInitStruct.PLL.PLLQ = 4;
- 80024d2:	2304      	movs	r3, #4
- 80024d4:	9313      	str	r3, [sp, #76]	@ 0x4c
+ 80025ba:	2304      	movs	r3, #4
+ 80025bc:	9313      	str	r3, [sp, #76]	@ 0x4c
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
- 80024d6:	a808      	add	r0, sp, #32
- 80024d8:	f7fe ff68 	bl	80013ac <HAL_RCC_OscConfig>
+ 80025be:	a808      	add	r0, sp, #32
+ 80025c0:	f7fe fef4 	bl	80013ac <HAL_RCC_OscConfig>
   {
     Error_Handler();
   }
   /** Initializes the CPU, AHB and APB busses clocks 
   */
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
- 80024dc:	230f      	movs	r3, #15
- 80024de:	9303      	str	r3, [sp, #12]
+ 80025c4:	230f      	movs	r3, #15
+ 80025c6:	9303      	str	r3, [sp, #12]
                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
- 80024e0:	9504      	str	r5, [sp, #16]
+ 80025c8:	9504      	str	r5, [sp, #16]
   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
- 80024e2:	9405      	str	r4, [sp, #20]
+ 80025ca:	9405      	str	r4, [sp, #20]
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
- 80024e4:	f44f 53a0 	mov.w	r3, #5120	@ 0x1400
- 80024e8:	9306      	str	r3, [sp, #24]
+ 80025cc:	f44f 53a0 	mov.w	r3, #5120	@ 0x1400
+ 80025d0:	9306      	str	r3, [sp, #24]
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
- 80024ea:	f44f 5380 	mov.w	r3, #4096	@ 0x1000
- 80024ee:	9307      	str	r3, [sp, #28]
+ 80025d2:	f44f 5380 	mov.w	r3, #4096	@ 0x1000
+ 80025d6:	9307      	str	r3, [sp, #28]
 
   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5) != HAL_OK)
- 80024f0:	2105      	movs	r1, #5
- 80024f2:	a803      	add	r0, sp, #12
- 80024f4:	f7ff f9a4 	bl	8001840 <HAL_RCC_ClockConfig>
+ 80025d8:	2105      	movs	r1, #5
+ 80025da:	a803      	add	r0, sp, #12
+ 80025dc:	f7ff f930 	bl	8001840 <HAL_RCC_ClockConfig>
   {
     Error_Handler();
   }
 }
- 80024f8:	b015      	add	sp, #84	@ 0x54
- 80024fa:	bd30      	pop	{r4, r5, pc}
- 80024fc:	40023800 	.word	0x40023800
- 8002500:	40007000 	.word	0x40007000
+ 80025e0:	b015      	add	sp, #84	@ 0x54
+ 80025e2:	bd30      	pop	{r4, r5, pc}
+ 80025e4:	40023800 	.word	0x40023800
+ 80025e8:	40007000 	.word	0x40007000
 
-08002504 <main>:
+080025ec <main>:
 {
- 8002504:	b508      	push	{r3, lr}
+ 80025ec:	b508      	push	{r3, lr}
   HAL_Init();
- 8002506:	f7fe f871 	bl	80005ec <HAL_Init>
+ 80025ee:	f7fd fffd 	bl	80005ec <HAL_Init>
   SystemClock_Config();
- 800250a:	f7ff ffaf 	bl	800246c <SystemClock_Config>
+ 80025f2:	f7ff ffaf 	bl	8002554 <SystemClock_Config>
   MX_GPIO_Init();
- 800250e:	f7ff fea3 	bl	8002258 <MX_GPIO_Init>
+ 80025f6:	f7ff fea3 	bl	8002340 <MX_GPIO_Init>
   MX_I2C1_Init();
- 8002512:	f7ff fed1 	bl	80022b8 <MX_I2C1_Init>
+ 80025fa:	f7ff fed1 	bl	80023a0 <MX_I2C1_Init>
   MX_USART6_UART_Init();
- 8002516:	f000 f9f9 	bl	800290c <MX_USART6_UART_Init>
+ 80025fe:	f000 f9f9 	bl	80029f4 <MX_USART6_UART_Init>
   oled_Init();
- 800251a:	f000 f85d 	bl	80025d8 <oled_Init>
+ 8002602:	f000 f85d 	bl	80026c0 <oled_Init>
 	  run();
- 800251e:	f7ff fce1 	bl	8001ee4 <run>
+ 8002606:	f7ff fe41 	bl	800228c <run>
   while (1)
- 8002522:	e7fc      	b.n	800251e <main+0x1a>
+ 800260a:	e7fc      	b.n	8002606 <main+0x1a>
 
-08002524 <oled_Reset>:
+0800260c <oled_Reset>:
 			oled_WriteChar(OLED_Keys[j+3*i], Font_7x10, White);
 		}
 	}
 	oled_UpdateScreen();
 }
 void oled_Reset( void ) {
- 8002524:	b508      	push	{r3, lr}
+ 800260c:	b508      	push	{r3, lr}
 	oled_Fill(Black);
- 8002526:	2000      	movs	r0, #0
- 8002528:	f000 f81e 	bl	8002568 <oled_Fill>
+ 800260e:	2000      	movs	r0, #0
+ 8002610:	f000 f81e 	bl	8002650 <oled_Fill>
 	oled_SetCursor(0, 0);
- 800252c:	2100      	movs	r1, #0
- 800252e:	4608      	mov	r0, r1
- 8002530:	f000 f95c 	bl	80027ec <oled_SetCursor>
+ 8002614:	2100      	movs	r1, #0
+ 8002616:	4608      	mov	r0, r1
+ 8002618:	f000 f95c 	bl	80028d4 <oled_SetCursor>
 	oled_UpdateScreen();
- 8002534:	f000 f828 	bl	8002588 <oled_UpdateScreen>
+ 800261c:	f000 f828 	bl	8002670 <oled_UpdateScreen>
 }
- 8002538:	bd08      	pop	{r3, pc}
+ 8002620:	bd08      	pop	{r3, pc}
 
-0800253a <Error_Handler>:
+08002622 <Error_Handler>:
 {
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
 
   /* USER CODE END Error_Handler_Debug */
 }
- 800253a:	4770      	bx	lr
+ 8002622:	4770      	bx	lr
 
-0800253c <oled_WriteCommand>:
+08002624 <oled_WriteCommand>:
 static uint8_t OLED_Buffer[1024];
 
 static OLED_t OLED;
 
 
 static void oled_WriteCommand(uint8_t command) {
- 800253c:	b500      	push	{lr}
- 800253e:	b087      	sub	sp, #28
- 8002540:	f88d 0017 	strb.w	r0, [sp, #23]
+ 8002624:	b500      	push	{lr}
+ 8002626:	b087      	sub	sp, #28
+ 8002628:	f88d 0017 	strb.w	r0, [sp, #23]
 	HAL_I2C_Mem_Write(&hi2c1,OLED_I2C_ADDR,0x00,1,&command,1,10);
- 8002544:	230a      	movs	r3, #10
- 8002546:	9302      	str	r3, [sp, #8]
- 8002548:	2301      	movs	r3, #1
- 800254a:	9301      	str	r3, [sp, #4]
- 800254c:	f10d 0217 	add.w	r2, sp, #23
- 8002550:	9200      	str	r2, [sp, #0]
- 8002552:	2200      	movs	r2, #0
- 8002554:	2178      	movs	r1, #120	@ 0x78
- 8002556:	4803      	ldr	r0, [pc, #12]	@ (8002564 <oled_WriteCommand+0x28>)
- 8002558:	f7fe fd04 	bl	8000f64 <HAL_I2C_Mem_Write>
+ 800262c:	230a      	movs	r3, #10
+ 800262e:	9302      	str	r3, [sp, #8]
+ 8002630:	2301      	movs	r3, #1
+ 8002632:	9301      	str	r3, [sp, #4]
+ 8002634:	f10d 0217 	add.w	r2, sp, #23
+ 8002638:	9200      	str	r2, [sp, #0]
+ 800263a:	2200      	movs	r2, #0
+ 800263c:	2178      	movs	r1, #120	@ 0x78
+ 800263e:	4803      	ldr	r0, [pc, #12]	@ (800264c <oled_WriteCommand+0x28>)
+ 8002640:	f7fe fc90 	bl	8000f64 <HAL_I2C_Mem_Write>
 }
- 800255c:	b007      	add	sp, #28
- 800255e:	f85d fb04 	ldr.w	pc, [sp], #4
- 8002562:	bf00      	nop
- 8002564:	20000044 	.word	0x20000044
+ 8002644:	b007      	add	sp, #28
+ 8002646:	f85d fb04 	ldr.w	pc, [sp], #4
+ 800264a:	bf00      	nop
+ 800264c:	20000044 	.word	0x20000044
 
-08002568 <oled_Fill>:
+08002650 <oled_Fill>:
 }
 
 void oled_Fill(OLED_COLOR color) {
 	uint32_t i;
 
 	for(i = 0; i < sizeof(OLED_Buffer); i++) {
- 8002568:	2300      	movs	r3, #0
- 800256a:	e003      	b.n	8002574 <oled_Fill+0xc>
+ 8002650:	2300      	movs	r3, #0
+ 8002652:	e003      	b.n	800265c <oled_Fill+0xc>
 		OLED_Buffer[i] = (color == Black) ? 0x00 : 0xFF;
- 800256c:	21ff      	movs	r1, #255	@ 0xff
- 800256e:	4a05      	ldr	r2, [pc, #20]	@ (8002584 <oled_Fill+0x1c>)
- 8002570:	54d1      	strb	r1, [r2, r3]
+ 8002654:	21ff      	movs	r1, #255	@ 0xff
+ 8002656:	4a05      	ldr	r2, [pc, #20]	@ (800266c <oled_Fill+0x1c>)
+ 8002658:	54d1      	strb	r1, [r2, r3]
 	for(i = 0; i < sizeof(OLED_Buffer); i++) {
- 8002572:	3301      	adds	r3, #1
- 8002574:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
- 8002578:	d203      	bcs.n	8002582 <oled_Fill+0x1a>
+ 800265a:	3301      	adds	r3, #1
+ 800265c:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
+ 8002660:	d203      	bcs.n	800266a <oled_Fill+0x1a>
 		OLED_Buffer[i] = (color == Black) ? 0x00 : 0xFF;
- 800257a:	2800      	cmp	r0, #0
- 800257c:	d1f6      	bne.n	800256c <oled_Fill+0x4>
- 800257e:	4601      	mov	r1, r0
- 8002580:	e7f5      	b.n	800256e <oled_Fill+0x6>
+ 8002662:	2800      	cmp	r0, #0
+ 8002664:	d1f6      	bne.n	8002654 <oled_Fill+0x4>
+ 8002666:	4601      	mov	r1, r0
+ 8002668:	e7f5      	b.n	8002656 <oled_Fill+0x6>
 	}
 }
- 8002582:	4770      	bx	lr
- 8002584:	20000098 	.word	0x20000098
+ 800266a:	4770      	bx	lr
+ 800266c:	20000098 	.word	0x20000098
 
-08002588 <oled_UpdateScreen>:
+08002670 <oled_UpdateScreen>:
 
 
 void oled_UpdateScreen(void) {
- 8002588:	b510      	push	{r4, lr}
- 800258a:	b084      	sub	sp, #16
+ 8002670:	b510      	push	{r4, lr}
+ 8002672:	b084      	sub	sp, #16
 	uint8_t i;
 
 	for (i = 0; i < 8; i++) {
- 800258c:	2400      	movs	r4, #0
- 800258e:	e01a      	b.n	80025c6 <oled_UpdateScreen+0x3e>
+ 8002674:	2400      	movs	r4, #0
+ 8002676:	e01a      	b.n	80026ae <oled_UpdateScreen+0x3e>
 		oled_WriteCommand(0xB0 + i);
- 8002590:	f1a4 0050 	sub.w	r0, r4, #80	@ 0x50
- 8002594:	b2c0      	uxtb	r0, r0
- 8002596:	f7ff ffd1 	bl	800253c <oled_WriteCommand>
+ 8002678:	f1a4 0050 	sub.w	r0, r4, #80	@ 0x50
+ 800267c:	b2c0      	uxtb	r0, r0
+ 800267e:	f7ff ffd1 	bl	8002624 <oled_WriteCommand>
 		oled_WriteCommand(0x00);
- 800259a:	2000      	movs	r0, #0
- 800259c:	f7ff ffce 	bl	800253c <oled_WriteCommand>
+ 8002682:	2000      	movs	r0, #0
+ 8002684:	f7ff ffce 	bl	8002624 <oled_WriteCommand>
 		oled_WriteCommand(0x10);
- 80025a0:	2010      	movs	r0, #16
- 80025a2:	f7ff ffcb 	bl	800253c <oled_WriteCommand>
+ 8002688:	2010      	movs	r0, #16
+ 800268a:	f7ff ffcb 	bl	8002624 <oled_WriteCommand>
 
 		HAL_I2C_Mem_Write(&hi2c1,OLED_I2C_ADDR,0x40,1,&OLED_Buffer[OLED_WIDTH * i],OLED_WIDTH,100);
- 80025a6:	2364      	movs	r3, #100	@ 0x64
- 80025a8:	9302      	str	r3, [sp, #8]
- 80025aa:	2380      	movs	r3, #128	@ 0x80
- 80025ac:	9301      	str	r3, [sp, #4]
- 80025ae:	4b08      	ldr	r3, [pc, #32]	@ (80025d0 <oled_UpdateScreen+0x48>)
- 80025b0:	eb03 13c4 	add.w	r3, r3, r4, lsl #7
- 80025b4:	9300      	str	r3, [sp, #0]
- 80025b6:	2301      	movs	r3, #1
- 80025b8:	2240      	movs	r2, #64	@ 0x40
- 80025ba:	2178      	movs	r1, #120	@ 0x78
- 80025bc:	4805      	ldr	r0, [pc, #20]	@ (80025d4 <oled_UpdateScreen+0x4c>)
- 80025be:	f7fe fcd1 	bl	8000f64 <HAL_I2C_Mem_Write>
+ 800268e:	2364      	movs	r3, #100	@ 0x64
+ 8002690:	9302      	str	r3, [sp, #8]
+ 8002692:	2380      	movs	r3, #128	@ 0x80
+ 8002694:	9301      	str	r3, [sp, #4]
+ 8002696:	4b08      	ldr	r3, [pc, #32]	@ (80026b8 <oled_UpdateScreen+0x48>)
+ 8002698:	eb03 13c4 	add.w	r3, r3, r4, lsl #7
+ 800269c:	9300      	str	r3, [sp, #0]
+ 800269e:	2301      	movs	r3, #1
+ 80026a0:	2240      	movs	r2, #64	@ 0x40
+ 80026a2:	2178      	movs	r1, #120	@ 0x78
+ 80026a4:	4805      	ldr	r0, [pc, #20]	@ (80026bc <oled_UpdateScreen+0x4c>)
+ 80026a6:	f7fe fc5d 	bl	8000f64 <HAL_I2C_Mem_Write>
 	for (i = 0; i < 8; i++) {
- 80025c2:	3401      	adds	r4, #1
- 80025c4:	b2e4      	uxtb	r4, r4
- 80025c6:	2c07      	cmp	r4, #7
- 80025c8:	d9e2      	bls.n	8002590 <oled_UpdateScreen+0x8>
+ 80026aa:	3401      	adds	r4, #1
+ 80026ac:	b2e4      	uxtb	r4, r4
+ 80026ae:	2c07      	cmp	r4, #7
+ 80026b0:	d9e2      	bls.n	8002678 <oled_UpdateScreen+0x8>
 	}
 }
- 80025ca:	b004      	add	sp, #16
- 80025cc:	bd10      	pop	{r4, pc}
- 80025ce:	bf00      	nop
- 80025d0:	20000098 	.word	0x20000098
- 80025d4:	20000044 	.word	0x20000044
+ 80026b2:	b004      	add	sp, #16
+ 80026b4:	bd10      	pop	{r4, pc}
+ 80026b6:	bf00      	nop
+ 80026b8:	20000098 	.word	0x20000098
+ 80026bc:	20000044 	.word	0x20000044
 
-080025d8 <oled_Init>:
+080026c0 <oled_Init>:
 uint8_t oled_Init(void) {
- 80025d8:	b508      	push	{r3, lr}
+ 80026c0:	b508      	push	{r3, lr}
 	HAL_Delay(100);
- 80025da:	2064      	movs	r0, #100	@ 0x64
- 80025dc:	f7fe f832 	bl	8000644 <HAL_Delay>
+ 80026c2:	2064      	movs	r0, #100	@ 0x64
+ 80026c4:	f7fd ffbe 	bl	8000644 <HAL_Delay>
 	oled_WriteCommand(0xAE);
- 80025e0:	20ae      	movs	r0, #174	@ 0xae
- 80025e2:	f7ff ffab 	bl	800253c <oled_WriteCommand>
+ 80026c8:	20ae      	movs	r0, #174	@ 0xae
+ 80026ca:	f7ff ffab 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x20);
- 80025e6:	2020      	movs	r0, #32
- 80025e8:	f7ff ffa8 	bl	800253c <oled_WriteCommand>
+ 80026ce:	2020      	movs	r0, #32
+ 80026d0:	f7ff ffa8 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x10);
- 80025ec:	2010      	movs	r0, #16
- 80025ee:	f7ff ffa5 	bl	800253c <oled_WriteCommand>
+ 80026d4:	2010      	movs	r0, #16
+ 80026d6:	f7ff ffa5 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xB0);
- 80025f2:	20b0      	movs	r0, #176	@ 0xb0
- 80025f4:	f7ff ffa2 	bl	800253c <oled_WriteCommand>
+ 80026da:	20b0      	movs	r0, #176	@ 0xb0
+ 80026dc:	f7ff ffa2 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xC8);
- 80025f8:	20c8      	movs	r0, #200	@ 0xc8
- 80025fa:	f7ff ff9f 	bl	800253c <oled_WriteCommand>
+ 80026e0:	20c8      	movs	r0, #200	@ 0xc8
+ 80026e2:	f7ff ff9f 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x00);
- 80025fe:	2000      	movs	r0, #0
- 8002600:	f7ff ff9c 	bl	800253c <oled_WriteCommand>
+ 80026e6:	2000      	movs	r0, #0
+ 80026e8:	f7ff ff9c 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x10);
- 8002604:	2010      	movs	r0, #16
- 8002606:	f7ff ff99 	bl	800253c <oled_WriteCommand>
+ 80026ec:	2010      	movs	r0, #16
+ 80026ee:	f7ff ff99 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x40);
- 800260a:	2040      	movs	r0, #64	@ 0x40
- 800260c:	f7ff ff96 	bl	800253c <oled_WriteCommand>
+ 80026f2:	2040      	movs	r0, #64	@ 0x40
+ 80026f4:	f7ff ff96 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x81);
- 8002610:	2081      	movs	r0, #129	@ 0x81
- 8002612:	f7ff ff93 	bl	800253c <oled_WriteCommand>
+ 80026f8:	2081      	movs	r0, #129	@ 0x81
+ 80026fa:	f7ff ff93 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xFF);
- 8002616:	20ff      	movs	r0, #255	@ 0xff
- 8002618:	f7ff ff90 	bl	800253c <oled_WriteCommand>
+ 80026fe:	20ff      	movs	r0, #255	@ 0xff
+ 8002700:	f7ff ff90 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xA1);
- 800261c:	20a1      	movs	r0, #161	@ 0xa1
- 800261e:	f7ff ff8d 	bl	800253c <oled_WriteCommand>
+ 8002704:	20a1      	movs	r0, #161	@ 0xa1
+ 8002706:	f7ff ff8d 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xA6);
- 8002622:	20a6      	movs	r0, #166	@ 0xa6
- 8002624:	f7ff ff8a 	bl	800253c <oled_WriteCommand>
+ 800270a:	20a6      	movs	r0, #166	@ 0xa6
+ 800270c:	f7ff ff8a 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xA8);
- 8002628:	20a8      	movs	r0, #168	@ 0xa8
- 800262a:	f7ff ff87 	bl	800253c <oled_WriteCommand>
+ 8002710:	20a8      	movs	r0, #168	@ 0xa8
+ 8002712:	f7ff ff87 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x3F);
- 800262e:	203f      	movs	r0, #63	@ 0x3f
- 8002630:	f7ff ff84 	bl	800253c <oled_WriteCommand>
+ 8002716:	203f      	movs	r0, #63	@ 0x3f
+ 8002718:	f7ff ff84 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xA4);
- 8002634:	20a4      	movs	r0, #164	@ 0xa4
- 8002636:	f7ff ff81 	bl	800253c <oled_WriteCommand>
+ 800271c:	20a4      	movs	r0, #164	@ 0xa4
+ 800271e:	f7ff ff81 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xD3);
- 800263a:	20d3      	movs	r0, #211	@ 0xd3
- 800263c:	f7ff ff7e 	bl	800253c <oled_WriteCommand>
+ 8002722:	20d3      	movs	r0, #211	@ 0xd3
+ 8002724:	f7ff ff7e 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x00);
- 8002640:	2000      	movs	r0, #0
- 8002642:	f7ff ff7b 	bl	800253c <oled_WriteCommand>
+ 8002728:	2000      	movs	r0, #0
+ 800272a:	f7ff ff7b 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xD5);
- 8002646:	20d5      	movs	r0, #213	@ 0xd5
- 8002648:	f7ff ff78 	bl	800253c <oled_WriteCommand>
+ 800272e:	20d5      	movs	r0, #213	@ 0xd5
+ 8002730:	f7ff ff78 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xF0);
- 800264c:	20f0      	movs	r0, #240	@ 0xf0
- 800264e:	f7ff ff75 	bl	800253c <oled_WriteCommand>
+ 8002734:	20f0      	movs	r0, #240	@ 0xf0
+ 8002736:	f7ff ff75 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xD9);
- 8002652:	20d9      	movs	r0, #217	@ 0xd9
- 8002654:	f7ff ff72 	bl	800253c <oled_WriteCommand>
+ 800273a:	20d9      	movs	r0, #217	@ 0xd9
+ 800273c:	f7ff ff72 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x22);
- 8002658:	2022      	movs	r0, #34	@ 0x22
- 800265a:	f7ff ff6f 	bl	800253c <oled_WriteCommand>
+ 8002740:	2022      	movs	r0, #34	@ 0x22
+ 8002742:	f7ff ff6f 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xDA);
- 800265e:	20da      	movs	r0, #218	@ 0xda
- 8002660:	f7ff ff6c 	bl	800253c <oled_WriteCommand>
+ 8002746:	20da      	movs	r0, #218	@ 0xda
+ 8002748:	f7ff ff6c 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x12);
- 8002664:	2012      	movs	r0, #18
- 8002666:	f7ff ff69 	bl	800253c <oled_WriteCommand>
+ 800274c:	2012      	movs	r0, #18
+ 800274e:	f7ff ff69 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xDB);
- 800266a:	20db      	movs	r0, #219	@ 0xdb
- 800266c:	f7ff ff66 	bl	800253c <oled_WriteCommand>
+ 8002752:	20db      	movs	r0, #219	@ 0xdb
+ 8002754:	f7ff ff66 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x20);
- 8002670:	2020      	movs	r0, #32
- 8002672:	f7ff ff63 	bl	800253c <oled_WriteCommand>
+ 8002758:	2020      	movs	r0, #32
+ 800275a:	f7ff ff63 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x8D);
- 8002676:	208d      	movs	r0, #141	@ 0x8d
- 8002678:	f7ff ff60 	bl	800253c <oled_WriteCommand>
+ 800275e:	208d      	movs	r0, #141	@ 0x8d
+ 8002760:	f7ff ff60 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0x14);
- 800267c:	2014      	movs	r0, #20
- 800267e:	f7ff ff5d 	bl	800253c <oled_WriteCommand>
+ 8002764:	2014      	movs	r0, #20
+ 8002766:	f7ff ff5d 	bl	8002624 <oled_WriteCommand>
 	oled_WriteCommand(0xAF);
- 8002682:	20af      	movs	r0, #175	@ 0xaf
- 8002684:	f7ff ff5a 	bl	800253c <oled_WriteCommand>
+ 800276a:	20af      	movs	r0, #175	@ 0xaf
+ 800276c:	f7ff ff5a 	bl	8002624 <oled_WriteCommand>
 	oled_Fill(Black);
- 8002688:	2000      	movs	r0, #0
- 800268a:	f7ff ff6d 	bl	8002568 <oled_Fill>
+ 8002770:	2000      	movs	r0, #0
+ 8002772:	f7ff ff6d 	bl	8002650 <oled_Fill>
 	oled_UpdateScreen();
- 800268e:	f7ff ff7b 	bl	8002588 <oled_UpdateScreen>
+ 8002776:	f7ff ff7b 	bl	8002670 <oled_UpdateScreen>
 	OLED.CurrentX = 0;
- 8002692:	4b05      	ldr	r3, [pc, #20]	@ (80026a8 <oled_Init+0xd0>)
- 8002694:	2200      	movs	r2, #0
- 8002696:	f8a3 2400 	strh.w	r2, [r3, #1024]	@ 0x400
+ 800277a:	4b05      	ldr	r3, [pc, #20]	@ (8002790 <oled_Init+0xd0>)
+ 800277c:	2200      	movs	r2, #0
+ 800277e:	f8a3 2400 	strh.w	r2, [r3, #1024]	@ 0x400
 	OLED.CurrentY = 0;
- 800269a:	f8a3 2402 	strh.w	r2, [r3, #1026]	@ 0x402
+ 8002782:	f8a3 2402 	strh.w	r2, [r3, #1026]	@ 0x402
 	OLED.Initialized = 1;
- 800269e:	2001      	movs	r0, #1
- 80026a0:	f883 0405 	strb.w	r0, [r3, #1029]	@ 0x405
+ 8002786:	2001      	movs	r0, #1
+ 8002788:	f883 0405 	strb.w	r0, [r3, #1029]	@ 0x405
 }
- 80026a4:	bd08      	pop	{r3, pc}
- 80026a6:	bf00      	nop
- 80026a8:	20000098 	.word	0x20000098
+ 800278c:	bd08      	pop	{r3, pc}
+ 800278e:	bf00      	nop
+ 8002790:	20000098 	.word	0x20000098
 
-080026ac <oled_DrawPixel>:
+08002794 <oled_DrawPixel>:
 
 void oled_DrawPixel(uint8_t x, uint8_t y, OLED_COLOR color) {
 	if (x >= OLED_WIDTH || y >= OLED_HEIGHT) {
- 80026ac:	f010 0f80 	tst.w	r0, #128	@ 0x80
- 80026b0:	d126      	bne.n	8002700 <oled_DrawPixel+0x54>
- 80026b2:	293f      	cmp	r1, #63	@ 0x3f
- 80026b4:	d824      	bhi.n	8002700 <oled_DrawPixel+0x54>
+ 8002794:	f010 0f80 	tst.w	r0, #128	@ 0x80
+ 8002798:	d126      	bne.n	80027e8 <oled_DrawPixel+0x54>
+ 800279a:	293f      	cmp	r1, #63	@ 0x3f
+ 800279c:	d824      	bhi.n	80027e8 <oled_DrawPixel+0x54>
 void oled_DrawPixel(uint8_t x, uint8_t y, OLED_COLOR color) {
- 80026b6:	b410      	push	{r4}
+ 800279e:	b410      	push	{r4}
 		return;
 	}
 
 	if (OLED.Inverted) {
- 80026b8:	4b12      	ldr	r3, [pc, #72]	@ (8002704 <oled_DrawPixel+0x58>)
- 80026ba:	f893 3404 	ldrb.w	r3, [r3, #1028]	@ 0x404
- 80026be:	b113      	cbz	r3, 80026c6 <oled_DrawPixel+0x1a>
+ 80027a0:	4b12      	ldr	r3, [pc, #72]	@ (80027ec <oled_DrawPixel+0x58>)
+ 80027a2:	f893 3404 	ldrb.w	r3, [r3, #1028]	@ 0x404
+ 80027a6:	b113      	cbz	r3, 80027ae <oled_DrawPixel+0x1a>
 		color = (OLED_COLOR)!color;
- 80026c0:	fab2 f282 	clz	r2, r2
- 80026c4:	0952      	lsrs	r2, r2, #5
+ 80027a8:	fab2 f282 	clz	r2, r2
+ 80027ac:	0952      	lsrs	r2, r2, #5
 	}
 
 	if (color == White) {
- 80026c6:	2a01      	cmp	r2, #1
- 80026c8:	d00f      	beq.n	80026ea <oled_DrawPixel+0x3e>
+ 80027ae:	2a01      	cmp	r2, #1
+ 80027b0:	d00f      	beq.n	80027d2 <oled_DrawPixel+0x3e>
 		OLED_Buffer[x + (y / 8) * OLED_WIDTH] |= 1 << (y % 8);
 	} else {
 		OLED_Buffer[x + (y / 8) * OLED_WIDTH] &= ~(1 << (y % 8));
- 80026ca:	08cb      	lsrs	r3, r1, #3
- 80026cc:	eb00 10c3 	add.w	r0, r0, r3, lsl #7
- 80026d0:	4c0c      	ldr	r4, [pc, #48]	@ (8002704 <oled_DrawPixel+0x58>)
- 80026d2:	5c22      	ldrb	r2, [r4, r0]
- 80026d4:	f001 0107 	and.w	r1, r1, #7
- 80026d8:	2301      	movs	r3, #1
- 80026da:	408b      	lsls	r3, r1
- 80026dc:	43db      	mvns	r3, r3
- 80026de:	b25b      	sxtb	r3, r3
- 80026e0:	4013      	ands	r3, r2
- 80026e2:	5423      	strb	r3, [r4, r0]
+ 80027b2:	08cb      	lsrs	r3, r1, #3
+ 80027b4:	eb00 10c3 	add.w	r0, r0, r3, lsl #7
+ 80027b8:	4c0c      	ldr	r4, [pc, #48]	@ (80027ec <oled_DrawPixel+0x58>)
+ 80027ba:	5c22      	ldrb	r2, [r4, r0]
+ 80027bc:	f001 0107 	and.w	r1, r1, #7
+ 80027c0:	2301      	movs	r3, #1
+ 80027c2:	408b      	lsls	r3, r1
+ 80027c4:	43db      	mvns	r3, r3
+ 80027c6:	b25b      	sxtb	r3, r3
+ 80027c8:	4013      	ands	r3, r2
+ 80027ca:	5423      	strb	r3, [r4, r0]
 	}
 }
- 80026e4:	f85d 4b04 	ldr.w	r4, [sp], #4
- 80026e8:	4770      	bx	lr
+ 80027cc:	f85d 4b04 	ldr.w	r4, [sp], #4
+ 80027d0:	4770      	bx	lr
 		OLED_Buffer[x + (y / 8) * OLED_WIDTH] |= 1 << (y % 8);
- 80026ea:	08cb      	lsrs	r3, r1, #3
- 80026ec:	eb00 10c3 	add.w	r0, r0, r3, lsl #7
- 80026f0:	4c04      	ldr	r4, [pc, #16]	@ (8002704 <oled_DrawPixel+0x58>)
- 80026f2:	5c23      	ldrb	r3, [r4, r0]
- 80026f4:	f001 0107 	and.w	r1, r1, #7
- 80026f8:	408a      	lsls	r2, r1
- 80026fa:	4313      	orrs	r3, r2
- 80026fc:	5423      	strb	r3, [r4, r0]
- 80026fe:	e7f1      	b.n	80026e4 <oled_DrawPixel+0x38>
- 8002700:	4770      	bx	lr
- 8002702:	bf00      	nop
- 8002704:	20000098 	.word	0x20000098
+ 80027d2:	08cb      	lsrs	r3, r1, #3
+ 80027d4:	eb00 10c3 	add.w	r0, r0, r3, lsl #7
+ 80027d8:	4c04      	ldr	r4, [pc, #16]	@ (80027ec <oled_DrawPixel+0x58>)
+ 80027da:	5c23      	ldrb	r3, [r4, r0]
+ 80027dc:	f001 0107 	and.w	r1, r1, #7
+ 80027e0:	408a      	lsls	r2, r1
+ 80027e2:	4313      	orrs	r3, r2
+ 80027e4:	5423      	strb	r3, [r4, r0]
+ 80027e6:	e7f1      	b.n	80027cc <oled_DrawPixel+0x38>
+ 80027e8:	4770      	bx	lr
+ 80027ea:	bf00      	nop
+ 80027ec:	20000098 	.word	0x20000098
 
-08002708 <oled_WriteChar>:
+080027f0 <oled_WriteChar>:
 	oled_DrawHLine(x1, x2, y1, color);
 	oled_DrawHLine(x1, x2, y2, color);
 	oled_DrawVLine(y1, y2, x1, color);
 	oled_DrawVLine(y1, y2, x2, color);
 }
 char oled_WriteChar(char ch, FontDef Font, OLED_COLOR color) {
- 8002708:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
- 800270c:	b082      	sub	sp, #8
- 800270e:	4681      	mov	r9, r0
- 8002710:	a802      	add	r0, sp, #8
- 8002712:	e900 0006 	stmdb	r0, {r1, r2}
- 8002716:	4698      	mov	r8, r3
+ 80027f0:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
+ 80027f4:	b082      	sub	sp, #8
+ 80027f6:	4681      	mov	r9, r0
+ 80027f8:	a802      	add	r0, sp, #8
+ 80027fa:	e900 0006 	stmdb	r0, {r1, r2}
+ 80027fe:	4698      	mov	r8, r3
 	uint32_t i, b, j;
 
 	if (OLED_WIDTH <= (OLED.CurrentX + Font.FontWidth) ||
- 8002718:	4b27      	ldr	r3, [pc, #156]	@ (80027b8 <oled_WriteChar+0xb0>)
- 800271a:	f8b3 3400 	ldrh.w	r3, [r3, #1024]	@ 0x400
- 800271e:	f89d 6000 	ldrb.w	r6, [sp]
- 8002722:	4433      	add	r3, r6
- 8002724:	2b7f      	cmp	r3, #127	@ 0x7f
- 8002726:	dc42      	bgt.n	80027ae <oled_WriteChar+0xa6>
+ 8002800:	4b27      	ldr	r3, [pc, #156]	@ (80028a0 <oled_WriteChar+0xb0>)
+ 8002802:	f8b3 3400 	ldrh.w	r3, [r3, #1024]	@ 0x400
+ 8002806:	f89d 6000 	ldrb.w	r6, [sp]
+ 800280a:	4433      	add	r3, r6
+ 800280c:	2b7f      	cmp	r3, #127	@ 0x7f
+ 800280e:	dc42      	bgt.n	8002896 <oled_WriteChar+0xa6>
 			OLED_HEIGHT <= (OLED.CurrentY + Font.FontHeight)) {
- 8002728:	4b23      	ldr	r3, [pc, #140]	@ (80027b8 <oled_WriteChar+0xb0>)
- 800272a:	f8b3 3402 	ldrh.w	r3, [r3, #1026]	@ 0x402
- 800272e:	f89d a001 	ldrb.w	sl, [sp, #1]
- 8002732:	4453      	add	r3, sl
+ 8002810:	4b23      	ldr	r3, [pc, #140]	@ (80028a0 <oled_WriteChar+0xb0>)
+ 8002812:	f8b3 3402 	ldrh.w	r3, [r3, #1026]	@ 0x402
+ 8002816:	f89d a001 	ldrb.w	sl, [sp, #1]
+ 800281a:	4453      	add	r3, sl
 	if (OLED_WIDTH <= (OLED.CurrentX + Font.FontWidth) ||
- 8002734:	2b3f      	cmp	r3, #63	@ 0x3f
- 8002736:	dc3c      	bgt.n	80027b2 <oled_WriteChar+0xaa>
+ 800281c:	2b3f      	cmp	r3, #63	@ 0x3f
+ 800281e:	dc3c      	bgt.n	800289a <oled_WriteChar+0xaa>
 		return 0;
 	}
 
 	for (i = 0; i < Font.FontHeight; i++) {
- 8002738:	2500      	movs	r5, #0
- 800273a:	e023      	b.n	8002784 <oled_WriteChar+0x7c>
+ 8002820:	2500      	movs	r5, #0
+ 8002822:	e023      	b.n	800286c <oled_WriteChar+0x7c>
 		b = Font.data[(ch - 32) * Font.FontHeight + i];
 		for (j = 0; j < Font.FontWidth; j++) {
 			if ((b << j) & 0x8000) {
 				oled_DrawPixel(OLED.CurrentX + j, (OLED.CurrentY + i), (OLED_COLOR) color);
 			} else {
 				oled_DrawPixel(OLED.CurrentX + j, (OLED.CurrentY + i), (OLED_COLOR)!color);
- 800273c:	4b1e      	ldr	r3, [pc, #120]	@ (80027b8 <oled_WriteChar+0xb0>)
- 800273e:	f8b3 0400 	ldrh.w	r0, [r3, #1024]	@ 0x400
- 8002742:	f8b3 1402 	ldrh.w	r1, [r3, #1026]	@ 0x402
- 8002746:	4429      	add	r1, r5
- 8002748:	4420      	add	r0, r4
- 800274a:	fab8 f288 	clz	r2, r8
- 800274e:	0952      	lsrs	r2, r2, #5
- 8002750:	b2c9      	uxtb	r1, r1
- 8002752:	b2c0      	uxtb	r0, r0
- 8002754:	f7ff ffaa 	bl	80026ac <oled_DrawPixel>
+ 8002824:	4b1e      	ldr	r3, [pc, #120]	@ (80028a0 <oled_WriteChar+0xb0>)
+ 8002826:	f8b3 0400 	ldrh.w	r0, [r3, #1024]	@ 0x400
+ 800282a:	f8b3 1402 	ldrh.w	r1, [r3, #1026]	@ 0x402
+ 800282e:	4429      	add	r1, r5
+ 8002830:	4420      	add	r0, r4
+ 8002832:	fab8 f288 	clz	r2, r8
+ 8002836:	0952      	lsrs	r2, r2, #5
+ 8002838:	b2c9      	uxtb	r1, r1
+ 800283a:	b2c0      	uxtb	r0, r0
+ 800283c:	f7ff ffaa 	bl	8002794 <oled_DrawPixel>
 		for (j = 0; j < Font.FontWidth; j++) {
- 8002758:	3401      	adds	r4, #1
- 800275a:	42a6      	cmp	r6, r4
- 800275c:	d911      	bls.n	8002782 <oled_WriteChar+0x7a>
+ 8002840:	3401      	adds	r4, #1
+ 8002842:	42a6      	cmp	r6, r4
+ 8002844:	d911      	bls.n	800286a <oled_WriteChar+0x7a>
 			if ((b << j) & 0x8000) {
- 800275e:	fa07 f304 	lsl.w	r3, r7, r4
- 8002762:	f413 4f00 	tst.w	r3, #32768	@ 0x8000
- 8002766:	d0e9      	beq.n	800273c <oled_WriteChar+0x34>
+ 8002846:	fa07 f304 	lsl.w	r3, r7, r4
+ 800284a:	f413 4f00 	tst.w	r3, #32768	@ 0x8000
+ 800284e:	d0e9      	beq.n	8002824 <oled_WriteChar+0x34>
 				oled_DrawPixel(OLED.CurrentX + j, (OLED.CurrentY + i), (OLED_COLOR) color);
- 8002768:	4b13      	ldr	r3, [pc, #76]	@ (80027b8 <oled_WriteChar+0xb0>)
- 800276a:	f8b3 0400 	ldrh.w	r0, [r3, #1024]	@ 0x400
- 800276e:	f8b3 1402 	ldrh.w	r1, [r3, #1026]	@ 0x402
- 8002772:	4429      	add	r1, r5
- 8002774:	4420      	add	r0, r4
- 8002776:	4642      	mov	r2, r8
- 8002778:	b2c9      	uxtb	r1, r1
- 800277a:	b2c0      	uxtb	r0, r0
- 800277c:	f7ff ff96 	bl	80026ac <oled_DrawPixel>
- 8002780:	e7ea      	b.n	8002758 <oled_WriteChar+0x50>
+ 8002850:	4b13      	ldr	r3, [pc, #76]	@ (80028a0 <oled_WriteChar+0xb0>)
+ 8002852:	f8b3 0400 	ldrh.w	r0, [r3, #1024]	@ 0x400
+ 8002856:	f8b3 1402 	ldrh.w	r1, [r3, #1026]	@ 0x402
+ 800285a:	4429      	add	r1, r5
+ 800285c:	4420      	add	r0, r4
+ 800285e:	4642      	mov	r2, r8
+ 8002860:	b2c9      	uxtb	r1, r1
+ 8002862:	b2c0      	uxtb	r0, r0
+ 8002864:	f7ff ff96 	bl	8002794 <oled_DrawPixel>
+ 8002868:	e7ea      	b.n	8002840 <oled_WriteChar+0x50>
 	for (i = 0; i < Font.FontHeight; i++) {
- 8002782:	3501      	adds	r5, #1
- 8002784:	45aa      	cmp	sl, r5
- 8002786:	d908      	bls.n	800279a <oled_WriteChar+0x92>
+ 800286a:	3501      	adds	r5, #1
+ 800286c:	45aa      	cmp	sl, r5
+ 800286e:	d908      	bls.n	8002882 <oled_WriteChar+0x92>
 		b = Font.data[(ch - 32) * Font.FontHeight + i];
- 8002788:	f1a9 0320 	sub.w	r3, r9, #32
- 800278c:	fb03 530a 	mla	r3, r3, sl, r5
- 8002790:	9a01      	ldr	r2, [sp, #4]
- 8002792:	f832 7013 	ldrh.w	r7, [r2, r3, lsl #1]
+ 8002870:	f1a9 0320 	sub.w	r3, r9, #32
+ 8002874:	fb03 530a 	mla	r3, r3, sl, r5
+ 8002878:	9a01      	ldr	r2, [sp, #4]
+ 800287a:	f832 7013 	ldrh.w	r7, [r2, r3, lsl #1]
 		for (j = 0; j < Font.FontWidth; j++) {
- 8002796:	2400      	movs	r4, #0
- 8002798:	e7df      	b.n	800275a <oled_WriteChar+0x52>
+ 800287e:	2400      	movs	r4, #0
+ 8002880:	e7df      	b.n	8002842 <oled_WriteChar+0x52>
 			}
 		}
 	}
 
 	OLED.CurrentX += Font.FontWidth;
- 800279a:	4a07      	ldr	r2, [pc, #28]	@ (80027b8 <oled_WriteChar+0xb0>)
- 800279c:	f8b2 3400 	ldrh.w	r3, [r2, #1024]	@ 0x400
- 80027a0:	4433      	add	r3, r6
- 80027a2:	f8a2 3400 	strh.w	r3, [r2, #1024]	@ 0x400
+ 8002882:	4a07      	ldr	r2, [pc, #28]	@ (80028a0 <oled_WriteChar+0xb0>)
+ 8002884:	f8b2 3400 	ldrh.w	r3, [r2, #1024]	@ 0x400
+ 8002888:	4433      	add	r3, r6
+ 800288a:	f8a2 3400 	strh.w	r3, [r2, #1024]	@ 0x400
 
 	return ch;
- 80027a6:	4648      	mov	r0, r9
+ 800288e:	4648      	mov	r0, r9
 }
- 80027a8:	b002      	add	sp, #8
- 80027aa:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+ 8002890:	b002      	add	sp, #8
+ 8002892:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
 		return 0;
- 80027ae:	2000      	movs	r0, #0
- 80027b0:	e7fa      	b.n	80027a8 <oled_WriteChar+0xa0>
- 80027b2:	2000      	movs	r0, #0
- 80027b4:	e7f8      	b.n	80027a8 <oled_WriteChar+0xa0>
- 80027b6:	bf00      	nop
- 80027b8:	20000098 	.word	0x20000098
+ 8002896:	2000      	movs	r0, #0
+ 8002898:	e7fa      	b.n	8002890 <oled_WriteChar+0xa0>
+ 800289a:	2000      	movs	r0, #0
+ 800289c:	e7f8      	b.n	8002890 <oled_WriteChar+0xa0>
+ 800289e:	bf00      	nop
+ 80028a0:	20000098 	.word	0x20000098
 
-080027bc <oled_WriteString>:
+080028a4 <oled_WriteString>:
 
 
 char oled_WriteString(char* str, FontDef Font, OLED_COLOR color) {
- 80027bc:	b530      	push	{r4, r5, lr}
- 80027be:	b083      	sub	sp, #12
- 80027c0:	4604      	mov	r4, r0
- 80027c2:	a802      	add	r0, sp, #8
- 80027c4:	e900 0006 	stmdb	r0, {r1, r2}
- 80027c8:	461d      	mov	r5, r3
+ 80028a4:	b530      	push	{r4, r5, lr}
+ 80028a6:	b083      	sub	sp, #12
+ 80028a8:	4604      	mov	r4, r0
+ 80028aa:	a802      	add	r0, sp, #8
+ 80028ac:	e900 0006 	stmdb	r0, {r1, r2}
+ 80028b0:	461d      	mov	r5, r3
 	while (*str) {
- 80027ca:	e000      	b.n	80027ce <oled_WriteString+0x12>
+ 80028b2:	e000      	b.n	80028b6 <oled_WriteString+0x12>
 		if (oled_WriteChar(*str, Font, color) != *str) {
 			return *str;
 		}
 		str++;
- 80027cc:	3401      	adds	r4, #1
+ 80028b4:	3401      	adds	r4, #1
 	while (*str) {
- 80027ce:	7820      	ldrb	r0, [r4, #0]
- 80027d0:	b148      	cbz	r0, 80027e6 <oled_WriteString+0x2a>
+ 80028b6:	7820      	ldrb	r0, [r4, #0]
+ 80028b8:	b148      	cbz	r0, 80028ce <oled_WriteString+0x2a>
 		if (oled_WriteChar(*str, Font, color) != *str) {
- 80027d2:	462b      	mov	r3, r5
- 80027d4:	aa02      	add	r2, sp, #8
- 80027d6:	e912 0006 	ldmdb	r2, {r1, r2}
- 80027da:	f7ff ff95 	bl	8002708 <oled_WriteChar>
- 80027de:	4602      	mov	r2, r0
- 80027e0:	7820      	ldrb	r0, [r4, #0]
- 80027e2:	4282      	cmp	r2, r0
- 80027e4:	d0f2      	beq.n	80027cc <oled_WriteString+0x10>
+ 80028ba:	462b      	mov	r3, r5
+ 80028bc:	aa02      	add	r2, sp, #8
+ 80028be:	e912 0006 	ldmdb	r2, {r1, r2}
+ 80028c2:	f7ff ff95 	bl	80027f0 <oled_WriteChar>
+ 80028c6:	4602      	mov	r2, r0
+ 80028c8:	7820      	ldrb	r0, [r4, #0]
+ 80028ca:	4282      	cmp	r2, r0
+ 80028cc:	d0f2      	beq.n	80028b4 <oled_WriteString+0x10>
 	}
 	return *str;
 }
- 80027e6:	b003      	add	sp, #12
- 80027e8:	bd30      	pop	{r4, r5, pc}
+ 80028ce:	b003      	add	sp, #12
+ 80028d0:	bd30      	pop	{r4, r5, pc}
 	...
 
-080027ec <oled_SetCursor>:
+080028d4 <oled_SetCursor>:
 
 void oled_SetCursor(uint8_t x, uint8_t y) {
 	OLED.CurrentX = x;
- 80027ec:	4b02      	ldr	r3, [pc, #8]	@ (80027f8 <oled_SetCursor+0xc>)
- 80027ee:	f8a3 0400 	strh.w	r0, [r3, #1024]	@ 0x400
+ 80028d4:	4b02      	ldr	r3, [pc, #8]	@ (80028e0 <oled_SetCursor+0xc>)
+ 80028d6:	f8a3 0400 	strh.w	r0, [r3, #1024]	@ 0x400
 	OLED.CurrentY = y;
- 80027f2:	f8a3 1402 	strh.w	r1, [r3, #1026]	@ 0x402
+ 80028da:	f8a3 1402 	strh.w	r1, [r3, #1026]	@ 0x402
 }
- 80027f6:	4770      	bx	lr
- 80027f8:	20000098 	.word	0x20000098
+ 80028de:	4770      	bx	lr
+ 80028e0:	20000098 	.word	0x20000098
 
-080027fc <PCA9538_Read_Register>:
+080028e4 <PCA9538_Read_Register>:
 #include "main.h"
 #include "i2c.h"
 #include "sdk_uart.h"
 #include "pca9538.h"
 
 HAL_StatusTypeDef PCA9538_Read_Register(uint16_t addr, pca9538_regs_t reg, uint8_t* buf) {
- 80027fc:	b500      	push	{lr}
- 80027fe:	b085      	sub	sp, #20
+ 80028e4:	b500      	push	{lr}
+ 80028e6:	b085      	sub	sp, #20
 	return HAL_I2C_Mem_Read(&hi2c1, addr | 1, reg, 1, buf, 1, 100);
- 8002800:	2364      	movs	r3, #100	@ 0x64
- 8002802:	9302      	str	r3, [sp, #8]
- 8002804:	2301      	movs	r3, #1
- 8002806:	9301      	str	r3, [sp, #4]
- 8002808:	9200      	str	r2, [sp, #0]
- 800280a:	460a      	mov	r2, r1
- 800280c:	ea40 0103 	orr.w	r1, r0, r3
- 8002810:	4802      	ldr	r0, [pc, #8]	@ (800281c <PCA9538_Read_Register+0x20>)
- 8002812:	f7fe fc59 	bl	80010c8 <HAL_I2C_Mem_Read>
+ 80028e8:	2364      	movs	r3, #100	@ 0x64
+ 80028ea:	9302      	str	r3, [sp, #8]
+ 80028ec:	2301      	movs	r3, #1
+ 80028ee:	9301      	str	r3, [sp, #4]
+ 80028f0:	9200      	str	r2, [sp, #0]
+ 80028f2:	460a      	mov	r2, r1
+ 80028f4:	ea40 0103 	orr.w	r1, r0, r3
+ 80028f8:	4802      	ldr	r0, [pc, #8]	@ (8002904 <PCA9538_Read_Register+0x20>)
+ 80028fa:	f7fe fbe5 	bl	80010c8 <HAL_I2C_Mem_Read>
 }
- 8002816:	b005      	add	sp, #20
- 8002818:	f85d fb04 	ldr.w	pc, [sp], #4
- 800281c:	20000044 	.word	0x20000044
+ 80028fe:	b005      	add	sp, #20
+ 8002900:	f85d fb04 	ldr.w	pc, [sp], #4
+ 8002904:	20000044 	.word	0x20000044
 
-08002820 <PCA9538_Write_Register>:
+08002908 <PCA9538_Write_Register>:
 
 
 HAL_StatusTypeDef PCA9538_Write_Register(uint16_t addr, pca9538_regs_t reg, uint8_t* buf) {
- 8002820:	b500      	push	{lr}
- 8002822:	b085      	sub	sp, #20
+ 8002908:	b500      	push	{lr}
+ 800290a:	b085      	sub	sp, #20
 	return HAL_I2C_Mem_Write(&hi2c1, addr & 0xFFFE, reg, 1, buf, 1, 100);
- 8002824:	f020 0001 	bic.w	r0, r0, #1
- 8002828:	2364      	movs	r3, #100	@ 0x64
- 800282a:	9302      	str	r3, [sp, #8]
- 800282c:	2301      	movs	r3, #1
- 800282e:	9301      	str	r3, [sp, #4]
- 8002830:	9200      	str	r2, [sp, #0]
- 8002832:	460a      	mov	r2, r1
- 8002834:	4601      	mov	r1, r0
- 8002836:	4803      	ldr	r0, [pc, #12]	@ (8002844 <PCA9538_Write_Register+0x24>)
- 8002838:	f7fe fb94 	bl	8000f64 <HAL_I2C_Mem_Write>
+ 800290c:	f020 0001 	bic.w	r0, r0, #1
+ 8002910:	2364      	movs	r3, #100	@ 0x64
+ 8002912:	9302      	str	r3, [sp, #8]
+ 8002914:	2301      	movs	r3, #1
+ 8002916:	9301      	str	r3, [sp, #4]
+ 8002918:	9200      	str	r2, [sp, #0]
+ 800291a:	460a      	mov	r2, r1
+ 800291c:	4601      	mov	r1, r0
+ 800291e:	4803      	ldr	r0, [pc, #12]	@ (800292c <PCA9538_Write_Register+0x24>)
+ 8002920:	f7fe fb20 	bl	8000f64 <HAL_I2C_Mem_Write>
 }
- 800283c:	b005      	add	sp, #20
- 800283e:	f85d fb04 	ldr.w	pc, [sp], #4
- 8002842:	bf00      	nop
- 8002844:	20000044 	.word	0x20000044
+ 8002924:	b005      	add	sp, #20
+ 8002926:	f85d fb04 	ldr.w	pc, [sp], #4
+ 800292a:	bf00      	nop
+ 800292c:	20000044 	.word	0x20000044
 
-08002848 <PCA9538_Read_Inputs>:
+08002930 <PCA9538_Read_Inputs>:
 	}
 
 	return ret;
 }
 
 HAL_StatusTypeDef PCA9538_Read_Inputs(uint16_t addr, uint8_t* buf) {
- 8002848:	b508      	push	{r3, lr}
- 800284a:	460a      	mov	r2, r1
+ 8002930:	b508      	push	{r3, lr}
+ 8002932:	460a      	mov	r2, r1
 	return PCA9538_Read_Register(addr, INPUT_PORT, buf);
- 800284c:	2100      	movs	r1, #0
- 800284e:	f7ff ffd5 	bl	80027fc <PCA9538_Read_Register>
+ 8002934:	2100      	movs	r1, #0
+ 8002936:	f7ff ffd5 	bl	80028e4 <PCA9538_Read_Register>
 }
- 8002852:	bd08      	pop	{r3, pc}
+ 800293a:	bd08      	pop	{r3, pc}
 
-08002854 <UART_Transmit>:
+0800293c <UART_Transmit>:
 #include "sdk_uart.h"
 #include "usart.h"
 #include <string.h>
 
 
 void UART_Transmit(uint8_t data[]){
- 8002854:	b510      	push	{r4, lr}
- 8002856:	4604      	mov	r4, r0
+ 800293c:	b510      	push	{r4, lr}
+ 800293e:	4604      	mov	r4, r0
 	HAL_UART_Transmit(&huart6, data, strlen((const char*)data), 1000);
- 8002858:	f7fd fcb6 	bl	80001c8 <strlen>
- 800285c:	f44f 737a 	mov.w	r3, #1000	@ 0x3e8
- 8002860:	b282      	uxth	r2, r0
- 8002862:	4621      	mov	r1, r4
- 8002864:	4801      	ldr	r0, [pc, #4]	@ (800286c <UART_Transmit+0x18>)
- 8002866:	f7ff fa0e 	bl	8001c86 <HAL_UART_Transmit>
+ 8002940:	f7fd fc42 	bl	80001c8 <strlen>
+ 8002944:	f44f 737a 	mov.w	r3, #1000	@ 0x3e8
+ 8002948:	b282      	uxth	r2, r0
+ 800294a:	4621      	mov	r1, r4
+ 800294c:	4801      	ldr	r0, [pc, #4]	@ (8002954 <UART_Transmit+0x18>)
+ 800294e:	f7ff f99a 	bl	8001c86 <HAL_UART_Transmit>
 }
- 800286a:	bd10      	pop	{r4, pc}
- 800286c:	200004a0 	.word	0x200004a0
+ 8002952:	bd10      	pop	{r4, pc}
+ 8002954:	200004a0 	.word	0x200004a0
 
-08002870 <HAL_MspInit>:
+08002958 <HAL_MspInit>:
 /* USER CODE END 0 */
 /**
   * Initializes the Global MSP.
   */
 void HAL_MspInit(void)
 {
- 8002870:	b082      	sub	sp, #8
+ 8002958:	b082      	sub	sp, #8
   /* USER CODE BEGIN MspInit 0 */
 
   /* USER CODE END MspInit 0 */
 
   __HAL_RCC_SYSCFG_CLK_ENABLE();
- 8002872:	2100      	movs	r1, #0
- 8002874:	9100      	str	r1, [sp, #0]
- 8002876:	4b0b      	ldr	r3, [pc, #44]	@ (80028a4 <HAL_MspInit+0x34>)
- 8002878:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
- 800287a:	f442 4280 	orr.w	r2, r2, #16384	@ 0x4000
- 800287e:	645a      	str	r2, [r3, #68]	@ 0x44
- 8002880:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
- 8002882:	f402 4280 	and.w	r2, r2, #16384	@ 0x4000
- 8002886:	9200      	str	r2, [sp, #0]
- 8002888:	9a00      	ldr	r2, [sp, #0]
+ 800295a:	2100      	movs	r1, #0
+ 800295c:	9100      	str	r1, [sp, #0]
+ 800295e:	4b0b      	ldr	r3, [pc, #44]	@ (800298c <HAL_MspInit+0x34>)
+ 8002960:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
+ 8002962:	f442 4280 	orr.w	r2, r2, #16384	@ 0x4000
+ 8002966:	645a      	str	r2, [r3, #68]	@ 0x44
+ 8002968:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
+ 800296a:	f402 4280 	and.w	r2, r2, #16384	@ 0x4000
+ 800296e:	9200      	str	r2, [sp, #0]
+ 8002970:	9a00      	ldr	r2, [sp, #0]
   __HAL_RCC_PWR_CLK_ENABLE();
- 800288a:	9101      	str	r1, [sp, #4]
- 800288c:	6c1a      	ldr	r2, [r3, #64]	@ 0x40
- 800288e:	f042 5280 	orr.w	r2, r2, #268435456	@ 0x10000000
- 8002892:	641a      	str	r2, [r3, #64]	@ 0x40
- 8002894:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
- 8002896:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
- 800289a:	9301      	str	r3, [sp, #4]
- 800289c:	9b01      	ldr	r3, [sp, #4]
+ 8002972:	9101      	str	r1, [sp, #4]
+ 8002974:	6c1a      	ldr	r2, [r3, #64]	@ 0x40
+ 8002976:	f042 5280 	orr.w	r2, r2, #268435456	@ 0x10000000
+ 800297a:	641a      	str	r2, [r3, #64]	@ 0x40
+ 800297c:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+ 800297e:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
+ 8002982:	9301      	str	r3, [sp, #4]
+ 8002984:	9b01      	ldr	r3, [sp, #4]
   /* System interrupt init*/
 
   /* USER CODE BEGIN MspInit 1 */
 
   /* USER CODE END MspInit 1 */
 }
- 800289e:	b002      	add	sp, #8
- 80028a0:	4770      	bx	lr
- 80028a2:	bf00      	nop
- 80028a4:	40023800 	.word	0x40023800
+ 8002986:	b002      	add	sp, #8
+ 8002988:	4770      	bx	lr
+ 800298a:	bf00      	nop
+ 800298c:	40023800 	.word	0x40023800
 
-080028a8 <NMI_Handler>:
+08002990 <NMI_Handler>:
 
   /* USER CODE END NonMaskableInt_IRQn 0 */
   /* USER CODE BEGIN NonMaskableInt_IRQn 1 */
 
   /* USER CODE END NonMaskableInt_IRQn 1 */
 }
- 80028a8:	4770      	bx	lr
+ 8002990:	4770      	bx	lr
 
-080028aa <HardFault_Handler>:
+08002992 <HardFault_Handler>:
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
 
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
- 80028aa:	e7fe      	b.n	80028aa <HardFault_Handler>
+ 8002992:	e7fe      	b.n	8002992 <HardFault_Handler>
 
-080028ac <MemManage_Handler>:
+08002994 <MemManage_Handler>:
 void MemManage_Handler(void)
 {
   /* USER CODE BEGIN MemoryManagement_IRQn 0 */
 
   /* USER CODE END MemoryManagement_IRQn 0 */
   while (1)
- 80028ac:	e7fe      	b.n	80028ac <MemManage_Handler>
+ 8002994:	e7fe      	b.n	8002994 <MemManage_Handler>
 
-080028ae <BusFault_Handler>:
+08002996 <BusFault_Handler>:
 void BusFault_Handler(void)
 {
   /* USER CODE BEGIN BusFault_IRQn 0 */
 
   /* USER CODE END BusFault_IRQn 0 */
   while (1)
- 80028ae:	e7fe      	b.n	80028ae <BusFault_Handler>
+ 8002996:	e7fe      	b.n	8002996 <BusFault_Handler>
 
-080028b0 <UsageFault_Handler>:
+08002998 <UsageFault_Handler>:
 void UsageFault_Handler(void)
 {
   /* USER CODE BEGIN UsageFault_IRQn 0 */
 
   /* USER CODE END UsageFault_IRQn 0 */
   while (1)
- 80028b0:	e7fe      	b.n	80028b0 <UsageFault_Handler>
+ 8002998:	e7fe      	b.n	8002998 <UsageFault_Handler>
 
-080028b2 <SVC_Handler>:
+0800299a <SVC_Handler>:
 
   /* USER CODE END SVCall_IRQn 0 */
   /* USER CODE BEGIN SVCall_IRQn 1 */
 
   /* USER CODE END SVCall_IRQn 1 */
 }
- 80028b2:	4770      	bx	lr
+ 800299a:	4770      	bx	lr
 
-080028b4 <DebugMon_Handler>:
+0800299c <DebugMon_Handler>:
 
   /* USER CODE END DebugMonitor_IRQn 0 */
   /* USER CODE BEGIN DebugMonitor_IRQn 1 */
 
   /* USER CODE END DebugMonitor_IRQn 1 */
 }
- 80028b4:	4770      	bx	lr
+ 800299c:	4770      	bx	lr
 
-080028b6 <PendSV_Handler>:
+0800299e <PendSV_Handler>:
 
   /* USER CODE END PendSV_IRQn 0 */
   /* USER CODE BEGIN PendSV_IRQn 1 */
 
   /* USER CODE END PendSV_IRQn 1 */
 }
- 80028b6:	4770      	bx	lr
+ 800299e:	4770      	bx	lr
 
-080028b8 <SysTick_Handler>:
+080029a0 <SysTick_Handler>:
 
 /**
   * @brief This function handles System tick timer.
   */
 void SysTick_Handler(void)
 {
- 80028b8:	b508      	push	{r3, lr}
+ 80029a0:	b508      	push	{r3, lr}
   /* USER CODE BEGIN SysTick_IRQn 0 */
 
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
- 80028ba:	f7fd feb1 	bl	8000620 <HAL_IncTick>
+ 80029a2:	f7fd fe3d 	bl	8000620 <HAL_IncTick>
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
   /* USER CODE END SysTick_IRQn 1 */
 }
- 80028be:	bd08      	pop	{r3, pc}
+ 80029a6:	bd08      	pop	{r3, pc}
 
-080028c0 <SystemInit>:
+080029a8 <SystemInit>:
   */
 void SystemInit(void)
 {
   /* FPU settings ------------------------------------------------------------*/
   #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
     SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
- 80028c0:	490f      	ldr	r1, [pc, #60]	@ (8002900 <SystemInit+0x40>)
- 80028c2:	f8d1 3088 	ldr.w	r3, [r1, #136]	@ 0x88
- 80028c6:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
- 80028ca:	f8c1 3088 	str.w	r3, [r1, #136]	@ 0x88
+ 80029a8:	490f      	ldr	r1, [pc, #60]	@ (80029e8 <SystemInit+0x40>)
+ 80029aa:	f8d1 3088 	ldr.w	r3, [r1, #136]	@ 0x88
+ 80029ae:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+ 80029b2:	f8c1 3088 	str.w	r3, [r1, #136]	@ 0x88
   #endif
   /* Reset the RCC clock configuration to the default reset state ------------*/
   /* Set HSION bit */
   RCC->CR |= (uint32_t)0x00000001;
- 80028ce:	4b0d      	ldr	r3, [pc, #52]	@ (8002904 <SystemInit+0x44>)
- 80028d0:	681a      	ldr	r2, [r3, #0]
- 80028d2:	f042 0201 	orr.w	r2, r2, #1
- 80028d6:	601a      	str	r2, [r3, #0]
+ 80029b6:	4b0d      	ldr	r3, [pc, #52]	@ (80029ec <SystemInit+0x44>)
+ 80029b8:	681a      	ldr	r2, [r3, #0]
+ 80029ba:	f042 0201 	orr.w	r2, r2, #1
+ 80029be:	601a      	str	r2, [r3, #0]
 
   /* Reset CFGR register */
   RCC->CFGR = 0x00000000;
- 80028d8:	2000      	movs	r0, #0
- 80028da:	6098      	str	r0, [r3, #8]
+ 80029c0:	2000      	movs	r0, #0
+ 80029c2:	6098      	str	r0, [r3, #8]
 
   /* Reset HSEON, CSSON and PLLON bits */
   RCC->CR &= (uint32_t)0xFEF6FFFF;
- 80028dc:	681a      	ldr	r2, [r3, #0]
- 80028de:	f022 7284 	bic.w	r2, r2, #17301504	@ 0x1080000
- 80028e2:	f422 3280 	bic.w	r2, r2, #65536	@ 0x10000
- 80028e6:	601a      	str	r2, [r3, #0]
+ 80029c4:	681a      	ldr	r2, [r3, #0]
+ 80029c6:	f022 7284 	bic.w	r2, r2, #17301504	@ 0x1080000
+ 80029ca:	f422 3280 	bic.w	r2, r2, #65536	@ 0x10000
+ 80029ce:	601a      	str	r2, [r3, #0]
 
   /* Reset PLLCFGR register */
   RCC->PLLCFGR = 0x24003010;
- 80028e8:	4a07      	ldr	r2, [pc, #28]	@ (8002908 <SystemInit+0x48>)
- 80028ea:	605a      	str	r2, [r3, #4]
+ 80029d0:	4a07      	ldr	r2, [pc, #28]	@ (80029f0 <SystemInit+0x48>)
+ 80029d2:	605a      	str	r2, [r3, #4]
 
   /* Reset HSEBYP bit */
   RCC->CR &= (uint32_t)0xFFFBFFFF;
- 80028ec:	681a      	ldr	r2, [r3, #0]
- 80028ee:	f422 2280 	bic.w	r2, r2, #262144	@ 0x40000
- 80028f2:	601a      	str	r2, [r3, #0]
+ 80029d4:	681a      	ldr	r2, [r3, #0]
+ 80029d6:	f422 2280 	bic.w	r2, r2, #262144	@ 0x40000
+ 80029da:	601a      	str	r2, [r3, #0]
 
   /* Disable all interrupts */
   RCC->CIR = 0x00000000;
- 80028f4:	60d8      	str	r0, [r3, #12]
+ 80029dc:	60d8      	str	r0, [r3, #12]
 
   /* Configure the Vector Table location add offset address ------------------*/
 #ifdef VECT_TAB_SRAM
   SCB->VTOR = SRAM_BASE | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM */
 #else
   SCB->VTOR = FLASH_BASE | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal FLASH */
- 80028f6:	f04f 6300 	mov.w	r3, #134217728	@ 0x8000000
- 80028fa:	608b      	str	r3, [r1, #8]
+ 80029de:	f04f 6300 	mov.w	r3, #134217728	@ 0x8000000
+ 80029e2:	608b      	str	r3, [r1, #8]
 #endif
 }
- 80028fc:	4770      	bx	lr
- 80028fe:	bf00      	nop
- 8002900:	e000ed00 	.word	0xe000ed00
- 8002904:	40023800 	.word	0x40023800
- 8002908:	24003010 	.word	0x24003010
+ 80029e4:	4770      	bx	lr
+ 80029e6:	bf00      	nop
+ 80029e8:	e000ed00 	.word	0xe000ed00
+ 80029ec:	40023800 	.word	0x40023800
+ 80029f0:	24003010 	.word	0x24003010
 
-0800290c <MX_USART6_UART_Init>:
+080029f4 <MX_USART6_UART_Init>:
 UART_HandleTypeDef huart6;
 
 /* USART6 init function */
 
 void MX_USART6_UART_Init(void)
 {
- 800290c:	b508      	push	{r3, lr}
+ 80029f4:	b508      	push	{r3, lr}
 
   huart6.Instance = USART6;
- 800290e:	480a      	ldr	r0, [pc, #40]	@ (8002938 <MX_USART6_UART_Init+0x2c>)
- 8002910:	4b0a      	ldr	r3, [pc, #40]	@ (800293c <MX_USART6_UART_Init+0x30>)
- 8002912:	6003      	str	r3, [r0, #0]
+ 80029f6:	480a      	ldr	r0, [pc, #40]	@ (8002a20 <MX_USART6_UART_Init+0x2c>)
+ 80029f8:	4b0a      	ldr	r3, [pc, #40]	@ (8002a24 <MX_USART6_UART_Init+0x30>)
+ 80029fa:	6003      	str	r3, [r0, #0]
   huart6.Init.BaudRate = 115200;
- 8002914:	f44f 33e1 	mov.w	r3, #115200	@ 0x1c200
- 8002918:	6043      	str	r3, [r0, #4]
+ 80029fc:	f44f 33e1 	mov.w	r3, #115200	@ 0x1c200
+ 8002a00:	6043      	str	r3, [r0, #4]
   huart6.Init.WordLength = UART_WORDLENGTH_8B;
- 800291a:	2300      	movs	r3, #0
- 800291c:	6083      	str	r3, [r0, #8]
+ 8002a02:	2300      	movs	r3, #0
+ 8002a04:	6083      	str	r3, [r0, #8]
   huart6.Init.StopBits = UART_STOPBITS_1;
- 800291e:	60c3      	str	r3, [r0, #12]
+ 8002a06:	60c3      	str	r3, [r0, #12]
   huart6.Init.Parity = UART_PARITY_NONE;
- 8002920:	6103      	str	r3, [r0, #16]
+ 8002a08:	6103      	str	r3, [r0, #16]
   huart6.Init.Mode = UART_MODE_TX_RX;
- 8002922:	220c      	movs	r2, #12
- 8002924:	6142      	str	r2, [r0, #20]
+ 8002a0a:	220c      	movs	r2, #12
+ 8002a0c:	6142      	str	r2, [r0, #20]
   huart6.Init.HwFlowCtl = UART_HWCONTROL_NONE;
- 8002926:	6183      	str	r3, [r0, #24]
+ 8002a0e:	6183      	str	r3, [r0, #24]
   huart6.Init.OverSampling = UART_OVERSAMPLING_16;
- 8002928:	61c3      	str	r3, [r0, #28]
+ 8002a10:	61c3      	str	r3, [r0, #28]
   if (HAL_UART_Init(&huart6) != HAL_OK)
- 800292a:	f7ff f97d 	bl	8001c28 <HAL_UART_Init>
- 800292e:	b900      	cbnz	r0, 8002932 <MX_USART6_UART_Init+0x26>
+ 8002a12:	f7ff f909 	bl	8001c28 <HAL_UART_Init>
+ 8002a16:	b900      	cbnz	r0, 8002a1a <MX_USART6_UART_Init+0x26>
   {
     Error_Handler();
   }
 
 }
- 8002930:	bd08      	pop	{r3, pc}
+ 8002a18:	bd08      	pop	{r3, pc}
     Error_Handler();
- 8002932:	f7ff fe02 	bl	800253a <Error_Handler>
+ 8002a1a:	f7ff fe02 	bl	8002622 <Error_Handler>
 }
- 8002936:	e7fb      	b.n	8002930 <MX_USART6_UART_Init+0x24>
- 8002938:	200004a0 	.word	0x200004a0
- 800293c:	40011400 	.word	0x40011400
+ 8002a1e:	e7fb      	b.n	8002a18 <MX_USART6_UART_Init+0x24>
+ 8002a20:	200004a0 	.word	0x200004a0
+ 8002a24:	40011400 	.word	0x40011400
 
-08002940 <HAL_UART_MspInit>:
+08002a28 <HAL_UART_MspInit>:
 
 void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
 {
- 8002940:	b500      	push	{lr}
- 8002942:	b089      	sub	sp, #36	@ 0x24
+ 8002a28:	b500      	push	{lr}
+ 8002a2a:	b089      	sub	sp, #36	@ 0x24
 
   GPIO_InitTypeDef GPIO_InitStruct = {0};
- 8002944:	2300      	movs	r3, #0
- 8002946:	9303      	str	r3, [sp, #12]
- 8002948:	9304      	str	r3, [sp, #16]
- 800294a:	9305      	str	r3, [sp, #20]
- 800294c:	9306      	str	r3, [sp, #24]
- 800294e:	9307      	str	r3, [sp, #28]
+ 8002a2c:	2300      	movs	r3, #0
+ 8002a2e:	9303      	str	r3, [sp, #12]
+ 8002a30:	9304      	str	r3, [sp, #16]
+ 8002a32:	9305      	str	r3, [sp, #20]
+ 8002a34:	9306      	str	r3, [sp, #24]
+ 8002a36:	9307      	str	r3, [sp, #28]
   if(uartHandle->Instance==USART6)
- 8002950:	6802      	ldr	r2, [r0, #0]
- 8002952:	4b15      	ldr	r3, [pc, #84]	@ (80029a8 <HAL_UART_MspInit+0x68>)
- 8002954:	429a      	cmp	r2, r3
- 8002956:	d002      	beq.n	800295e <HAL_UART_MspInit+0x1e>
+ 8002a38:	6802      	ldr	r2, [r0, #0]
+ 8002a3a:	4b15      	ldr	r3, [pc, #84]	@ (8002a90 <HAL_UART_MspInit+0x68>)
+ 8002a3c:	429a      	cmp	r2, r3
+ 8002a3e:	d002      	beq.n	8002a46 <HAL_UART_MspInit+0x1e>
 
   /* USER CODE BEGIN USART6_MspInit 1 */
 
   /* USER CODE END USART6_MspInit 1 */
   }
 }
- 8002958:	b009      	add	sp, #36	@ 0x24
- 800295a:	f85d fb04 	ldr.w	pc, [sp], #4
+ 8002a40:	b009      	add	sp, #36	@ 0x24
+ 8002a42:	f85d fb04 	ldr.w	pc, [sp], #4
     __HAL_RCC_USART6_CLK_ENABLE();
- 800295e:	2100      	movs	r1, #0
- 8002960:	9101      	str	r1, [sp, #4]
- 8002962:	f503 3392 	add.w	r3, r3, #74752	@ 0x12400
- 8002966:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
- 8002968:	f042 0220 	orr.w	r2, r2, #32
- 800296c:	645a      	str	r2, [r3, #68]	@ 0x44
- 800296e:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
- 8002970:	f002 0220 	and.w	r2, r2, #32
- 8002974:	9201      	str	r2, [sp, #4]
- 8002976:	9a01      	ldr	r2, [sp, #4]
+ 8002a46:	2100      	movs	r1, #0
+ 8002a48:	9101      	str	r1, [sp, #4]
+ 8002a4a:	f503 3392 	add.w	r3, r3, #74752	@ 0x12400
+ 8002a4e:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
+ 8002a50:	f042 0220 	orr.w	r2, r2, #32
+ 8002a54:	645a      	str	r2, [r3, #68]	@ 0x44
+ 8002a56:	6c5a      	ldr	r2, [r3, #68]	@ 0x44
+ 8002a58:	f002 0220 	and.w	r2, r2, #32
+ 8002a5c:	9201      	str	r2, [sp, #4]
+ 8002a5e:	9a01      	ldr	r2, [sp, #4]
     __HAL_RCC_GPIOC_CLK_ENABLE();
- 8002978:	9102      	str	r1, [sp, #8]
- 800297a:	6b1a      	ldr	r2, [r3, #48]	@ 0x30
- 800297c:	f042 0204 	orr.w	r2, r2, #4
- 8002980:	631a      	str	r2, [r3, #48]	@ 0x30
- 8002982:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
- 8002984:	f003 0304 	and.w	r3, r3, #4
- 8002988:	9302      	str	r3, [sp, #8]
- 800298a:	9b02      	ldr	r3, [sp, #8]
+ 8002a60:	9102      	str	r1, [sp, #8]
+ 8002a62:	6b1a      	ldr	r2, [r3, #48]	@ 0x30
+ 8002a64:	f042 0204 	orr.w	r2, r2, #4
+ 8002a68:	631a      	str	r2, [r3, #48]	@ 0x30
+ 8002a6a:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8002a6c:	f003 0304 	and.w	r3, r3, #4
+ 8002a70:	9302      	str	r3, [sp, #8]
+ 8002a72:	9b02      	ldr	r3, [sp, #8]
     GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7;
- 800298c:	23c0      	movs	r3, #192	@ 0xc0
- 800298e:	9303      	str	r3, [sp, #12]
+ 8002a74:	23c0      	movs	r3, #192	@ 0xc0
+ 8002a76:	9303      	str	r3, [sp, #12]
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
- 8002990:	2302      	movs	r3, #2
- 8002992:	9304      	str	r3, [sp, #16]
+ 8002a78:	2302      	movs	r3, #2
+ 8002a7a:	9304      	str	r3, [sp, #16]
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
- 8002994:	2303      	movs	r3, #3
- 8002996:	9306      	str	r3, [sp, #24]
+ 8002a7c:	2303      	movs	r3, #3
+ 8002a7e:	9306      	str	r3, [sp, #24]
     GPIO_InitStruct.Alternate = GPIO_AF8_USART6;
- 8002998:	2308      	movs	r3, #8
- 800299a:	9307      	str	r3, [sp, #28]
+ 8002a80:	2308      	movs	r3, #8
+ 8002a82:	9307      	str	r3, [sp, #28]
     HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
- 800299c:	a903      	add	r1, sp, #12
- 800299e:	4803      	ldr	r0, [pc, #12]	@ (80029ac <HAL_UART_MspInit+0x6c>)
- 80029a0:	f7fd fece 	bl	8000740 <HAL_GPIO_Init>
+ 8002a84:	a903      	add	r1, sp, #12
+ 8002a86:	4803      	ldr	r0, [pc, #12]	@ (8002a94 <HAL_UART_MspInit+0x6c>)
+ 8002a88:	f7fd fe5a 	bl	8000740 <HAL_GPIO_Init>
 }
- 80029a4:	e7d8      	b.n	8002958 <HAL_UART_MspInit+0x18>
- 80029a6:	bf00      	nop
- 80029a8:	40011400 	.word	0x40011400
- 80029ac:	40020800 	.word	0x40020800
+ 8002a8c:	e7d8      	b.n	8002a40 <HAL_UART_MspInit+0x18>
+ 8002a8e:	bf00      	nop
+ 8002a90:	40011400 	.word	0x40011400
+ 8002a94:	40020800 	.word	0x40020800
 
-080029b0 <Reset_Handler>:
+08002a98 <Reset_Handler>:
 
     .section  .text.Reset_Handler
   .weak  Reset_Handler
   .type  Reset_Handler, %function
 Reset_Handler:  
   ldr   sp, =_estack     /* set stack pointer */
- 80029b0:	f8df d034 	ldr.w	sp, [pc, #52]	@ 80029e8 <LoopFillZerobss+0x14>
+ 8002a98:	f8df d034 	ldr.w	sp, [pc, #52]	@ 8002ad0 <LoopFillZerobss+0x14>
 
 /* Copy the data segment initializers from flash to SRAM */  
   movs  r1, #0
- 80029b4:	2100      	movs	r1, #0
+ 8002a9c:	2100      	movs	r1, #0
   b  LoopCopyDataInit
- 80029b6:	e003      	b.n	80029c0 <LoopCopyDataInit>
+ 8002a9e:	e003      	b.n	8002aa8 <LoopCopyDataInit>
 
-080029b8 <CopyDataInit>:
+08002aa0 <CopyDataInit>:
 
 CopyDataInit:
   ldr  r3, =_sidata
- 80029b8:	4b0c      	ldr	r3, [pc, #48]	@ (80029ec <LoopFillZerobss+0x18>)
+ 8002aa0:	4b0c      	ldr	r3, [pc, #48]	@ (8002ad4 <LoopFillZerobss+0x18>)
   ldr  r3, [r3, r1]
- 80029ba:	585b      	ldr	r3, [r3, r1]
+ 8002aa2:	585b      	ldr	r3, [r3, r1]
   str  r3, [r0, r1]
- 80029bc:	5043      	str	r3, [r0, r1]
+ 8002aa4:	5043      	str	r3, [r0, r1]
   adds  r1, r1, #4
- 80029be:	3104      	adds	r1, #4
+ 8002aa6:	3104      	adds	r1, #4
 
-080029c0 <LoopCopyDataInit>:
+08002aa8 <LoopCopyDataInit>:
     
 LoopCopyDataInit:
   ldr  r0, =_sdata
- 80029c0:	480b      	ldr	r0, [pc, #44]	@ (80029f0 <LoopFillZerobss+0x1c>)
+ 8002aa8:	480b      	ldr	r0, [pc, #44]	@ (8002ad8 <LoopFillZerobss+0x1c>)
   ldr  r3, =_edata
- 80029c2:	4b0c      	ldr	r3, [pc, #48]	@ (80029f4 <LoopFillZerobss+0x20>)
+ 8002aaa:	4b0c      	ldr	r3, [pc, #48]	@ (8002adc <LoopFillZerobss+0x20>)
   adds  r2, r0, r1
- 80029c4:	1842      	adds	r2, r0, r1
+ 8002aac:	1842      	adds	r2, r0, r1
   cmp  r2, r3
- 80029c6:	429a      	cmp	r2, r3
+ 8002aae:	429a      	cmp	r2, r3
   bcc  CopyDataInit
- 80029c8:	d3f6      	bcc.n	80029b8 <CopyDataInit>
+ 8002ab0:	d3f6      	bcc.n	8002aa0 <CopyDataInit>
   ldr  r2, =_sbss
- 80029ca:	4a0b      	ldr	r2, [pc, #44]	@ (80029f8 <LoopFillZerobss+0x24>)
+ 8002ab2:	4a0b      	ldr	r2, [pc, #44]	@ (8002ae0 <LoopFillZerobss+0x24>)
   b  LoopFillZerobss
- 80029cc:	e002      	b.n	80029d4 <LoopFillZerobss>
+ 8002ab4:	e002      	b.n	8002abc <LoopFillZerobss>
 
-080029ce <FillZerobss>:
+08002ab6 <FillZerobss>:
 /* Zero fill the bss segment. */  
 FillZerobss:
   movs  r3, #0
- 80029ce:	2300      	movs	r3, #0
+ 8002ab6:	2300      	movs	r3, #0
   str  r3, [r2], #4
- 80029d0:	f842 3b04 	str.w	r3, [r2], #4
+ 8002ab8:	f842 3b04 	str.w	r3, [r2], #4
 
-080029d4 <LoopFillZerobss>:
+08002abc <LoopFillZerobss>:
     
 LoopFillZerobss:
   ldr  r3, = _ebss
- 80029d4:	4b09      	ldr	r3, [pc, #36]	@ (80029fc <LoopFillZerobss+0x28>)
+ 8002abc:	4b09      	ldr	r3, [pc, #36]	@ (8002ae4 <LoopFillZerobss+0x28>)
   cmp  r2, r3
- 80029d6:	429a      	cmp	r2, r3
+ 8002abe:	429a      	cmp	r2, r3
   bcc  FillZerobss
- 80029d8:	d3f9      	bcc.n	80029ce <FillZerobss>
+ 8002ac0:	d3f9      	bcc.n	8002ab6 <FillZerobss>
 
 /* Call the clock system intitialization function.*/
   bl  SystemInit   
- 80029da:	f7ff ff71 	bl	80028c0 <SystemInit>
+ 8002ac2:	f7ff ff71 	bl	80029a8 <SystemInit>
 /* Call static constructors */
     bl __libc_init_array
- 80029de:	f000 f819 	bl	8002a14 <__libc_init_array>
+ 8002ac6:	f000 f819 	bl	8002afc <__libc_init_array>
 /* Call the application's entry point.*/
   bl  main
- 80029e2:	f7ff fd8f 	bl	8002504 <main>
+ 8002aca:	f7ff fd8f 	bl	80025ec <main>
   bx  lr    
- 80029e6:	4770      	bx	lr
+ 8002ace:	4770      	bx	lr
   ldr   sp, =_estack     /* set stack pointer */
- 80029e8:	20020000 	.word	0x20020000
+ 8002ad0:	20020000 	.word	0x20020000
   ldr  r3, =_sidata
- 80029ec:	08005328 	.word	0x08005328
+ 8002ad4:	08005410 	.word	0x08005410
   ldr  r0, =_sdata
- 80029f0:	20000000 	.word	0x20000000
+ 8002ad8:	20000000 	.word	0x20000000
   ldr  r3, =_edata
- 80029f4:	20000024 	.word	0x20000024
+ 8002adc:	20000024 	.word	0x20000024
   ldr  r2, =_sbss
- 80029f8:	20000024 	.word	0x20000024
+ 8002ae0:	20000024 	.word	0x20000024
   ldr  r3, = _ebss
- 80029fc:	200004e0 	.word	0x200004e0
+ 8002ae4:	200004e0 	.word	0x200004e0
 
-08002a00 <ADC_IRQHandler>:
+08002ae8 <ADC_IRQHandler>:
  * @retval None       
 */
     .section  .text.Default_Handler,"ax",%progbits
 Default_Handler:
 Infinite_Loop:
   b  Infinite_Loop
- 8002a00:	e7fe      	b.n	8002a00 <ADC_IRQHandler>
+ 8002ae8:	e7fe      	b.n	8002ae8 <ADC_IRQHandler>
 
-08002a02 <memset>:
- 8002a02:	4402      	add	r2, r0
- 8002a04:	4603      	mov	r3, r0
- 8002a06:	4293      	cmp	r3, r2
- 8002a08:	d100      	bne.n	8002a0c <memset+0xa>
- 8002a0a:	4770      	bx	lr
- 8002a0c:	f803 1b01 	strb.w	r1, [r3], #1
- 8002a10:	e7f9      	b.n	8002a06 <memset+0x4>
+08002aea <memset>:
+ 8002aea:	4402      	add	r2, r0
+ 8002aec:	4603      	mov	r3, r0
+ 8002aee:	4293      	cmp	r3, r2
+ 8002af0:	d100      	bne.n	8002af4 <memset+0xa>
+ 8002af2:	4770      	bx	lr
+ 8002af4:	f803 1b01 	strb.w	r1, [r3], #1
+ 8002af8:	e7f9      	b.n	8002aee <memset+0x4>
 	...
 
-08002a14 <__libc_init_array>:
- 8002a14:	b570      	push	{r4, r5, r6, lr}
- 8002a16:	4d0d      	ldr	r5, [pc, #52]	@ (8002a4c <__libc_init_array+0x38>)
- 8002a18:	4c0d      	ldr	r4, [pc, #52]	@ (8002a50 <__libc_init_array+0x3c>)
- 8002a1a:	1b64      	subs	r4, r4, r5
- 8002a1c:	10a4      	asrs	r4, r4, #2
- 8002a1e:	2600      	movs	r6, #0
- 8002a20:	42a6      	cmp	r6, r4
- 8002a22:	d109      	bne.n	8002a38 <__libc_init_array+0x24>
- 8002a24:	4d0b      	ldr	r5, [pc, #44]	@ (8002a54 <__libc_init_array+0x40>)
- 8002a26:	4c0c      	ldr	r4, [pc, #48]	@ (8002a58 <__libc_init_array+0x44>)
- 8002a28:	f000 f818 	bl	8002a5c <_init>
- 8002a2c:	1b64      	subs	r4, r4, r5
- 8002a2e:	10a4      	asrs	r4, r4, #2
- 8002a30:	2600      	movs	r6, #0
- 8002a32:	42a6      	cmp	r6, r4
- 8002a34:	d105      	bne.n	8002a42 <__libc_init_array+0x2e>
- 8002a36:	bd70      	pop	{r4, r5, r6, pc}
- 8002a38:	f855 3b04 	ldr.w	r3, [r5], #4
- 8002a3c:	4798      	blx	r3
- 8002a3e:	3601      	adds	r6, #1
- 8002a40:	e7ee      	b.n	8002a20 <__libc_init_array+0xc>
- 8002a42:	f855 3b04 	ldr.w	r3, [r5], #4
- 8002a46:	4798      	blx	r3
- 8002a48:	3601      	adds	r6, #1
- 8002a4a:	e7f2      	b.n	8002a32 <__libc_init_array+0x1e>
- 8002a4c:	08005320 	.word	0x08005320
- 8002a50:	08005320 	.word	0x08005320
- 8002a54:	08005320 	.word	0x08005320
- 8002a58:	08005324 	.word	0x08005324
+08002afc <__libc_init_array>:
+ 8002afc:	b570      	push	{r4, r5, r6, lr}
+ 8002afe:	4d0d      	ldr	r5, [pc, #52]	@ (8002b34 <__libc_init_array+0x38>)
+ 8002b00:	4c0d      	ldr	r4, [pc, #52]	@ (8002b38 <__libc_init_array+0x3c>)
+ 8002b02:	1b64      	subs	r4, r4, r5
+ 8002b04:	10a4      	asrs	r4, r4, #2
+ 8002b06:	2600      	movs	r6, #0
+ 8002b08:	42a6      	cmp	r6, r4
+ 8002b0a:	d109      	bne.n	8002b20 <__libc_init_array+0x24>
+ 8002b0c:	4d0b      	ldr	r5, [pc, #44]	@ (8002b3c <__libc_init_array+0x40>)
+ 8002b0e:	4c0c      	ldr	r4, [pc, #48]	@ (8002b40 <__libc_init_array+0x44>)
+ 8002b10:	f000 f818 	bl	8002b44 <_init>
+ 8002b14:	1b64      	subs	r4, r4, r5
+ 8002b16:	10a4      	asrs	r4, r4, #2
+ 8002b18:	2600      	movs	r6, #0
+ 8002b1a:	42a6      	cmp	r6, r4
+ 8002b1c:	d105      	bne.n	8002b2a <__libc_init_array+0x2e>
+ 8002b1e:	bd70      	pop	{r4, r5, r6, pc}
+ 8002b20:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8002b24:	4798      	blx	r3
+ 8002b26:	3601      	adds	r6, #1
+ 8002b28:	e7ee      	b.n	8002b08 <__libc_init_array+0xc>
+ 8002b2a:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8002b2e:	4798      	blx	r3
+ 8002b30:	3601      	adds	r6, #1
+ 8002b32:	e7f2      	b.n	8002b1a <__libc_init_array+0x1e>
+ 8002b34:	08005408 	.word	0x08005408
+ 8002b38:	08005408 	.word	0x08005408
+ 8002b3c:	08005408 	.word	0x08005408
+ 8002b40:	0800540c 	.word	0x0800540c
 
-08002a5c <_init>:
- 8002a5c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
- 8002a5e:	bf00      	nop
- 8002a60:	bcf8      	pop	{r3, r4, r5, r6, r7}
- 8002a62:	bc08      	pop	{r3}
- 8002a64:	469e      	mov	lr, r3
- 8002a66:	4770      	bx	lr
+08002b44 <_init>:
+ 8002b44:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8002b46:	bf00      	nop
+ 8002b48:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8002b4a:	bc08      	pop	{r3}
+ 8002b4c:	469e      	mov	lr, r3
+ 8002b4e:	4770      	bx	lr
 
-08002a68 <_fini>:
- 8002a68:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
- 8002a6a:	bf00      	nop
- 8002a6c:	bcf8      	pop	{r3, r4, r5, r6, r7}
- 8002a6e:	bc08      	pop	{r3}
- 8002a70:	469e      	mov	lr, r3
- 8002a72:	4770      	bx	lr
+08002b50 <_fini>:
+ 8002b50:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8002b52:	bf00      	nop
+ 8002b54:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8002b56:	bc08      	pop	{r3}
+ 8002b58:	469e      	mov	lr, r3
+ 8002b5a:	4770      	bx	lr

@@ -1,3 +1,10 @@
-../Src/calculator.c:6:6:show_error	8	static
-../Src/calculator.c:14:6:write_number	40	static
-../Src/calculator.c:41:6:run	56	static
+../Src/calculator.c:5:6:show_error	8	static
+../Src/calculator.c:13:6:write_number	40	static
+../Src/calculator.c:45:5:get_pressed_key	16	static
+../Src/calculator.c:80:6:do_unary_op	0	static
+../Src/calculator.c:90:6:do_binary_op	8	static
+../Src/calculator.c:100:6:show_op	8	static
+../Src/calculator.c:111:6:handle_first	24	static
+../Src/calculator.c:134:6:handle_func	16	static
+../Src/calculator.c:159:6:handle_second	24	static
+../Src/calculator.c:184:6:run	48	static

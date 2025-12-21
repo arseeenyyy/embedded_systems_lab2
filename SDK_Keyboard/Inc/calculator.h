@@ -1,13 +1,15 @@
-#ifndef Calculator
-#define Calculator
+#ifndef CALCULATOR_H
+#define CALCULATOR_H
 
-enum Mode {
+#include <stdint.h>
+
+typedef enum {
     FIRST,
     FUNCTION,
     SECOND
-};
+} Mode;
 
-enum Key {
+typedef enum {
     ZERO = 0,
     ONE,
     TWO,
@@ -21,15 +23,15 @@ enum Key {
     EQ,
     FUN,
     NOT_PRESSED
-};
+} Key;
 
-enum Operation {
+typedef enum {
     PLUS = 0,
     MINUS,
     MUL,
     DIV,
     MOD
-};
+} Operation;
 
 void run(void);
 

@@ -1,28 +1,17 @@
-16:38:32 **** Incremental Build of configuration Debug for project SDK_Keyboard ****
+17:49:49 **** Incremental Build of configuration Debug for project SDK_Keyboard ****
 make all 
 arm-none-eabi-gcc "../Src/calculator.c" -mcpu=cortex-m4 -std=gnu11 -g3 '-D__weak=__attribute__((weak))' '-D__packed=__attribute__((__packed__))' -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -Og -ffunction-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/calculator.d" -MT"Src/calculator.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/calculator.o"
 ../Src/calculator.c: In function 'show_error':
-../Src/calculator.c:7:5: warning: implicit declaration of function 'oled_Reset' [-Wimplicit-function-declaration]
-    7 |     oled_Reset();
+../Src/calculator.c:6:5: warning: implicit declaration of function 'oled_Reset' [-Wimplicit-function-declaration]
+    6 |     oled_Reset();
       |     ^~~~~~~~~~
-../Src/calculator.c: In function 'run':
-../Src/calculator.c:52:10: warning: unused variable 'charsFromA' [-Wunused-variable]
-   52 |     char charsFromA[18];
-      |          ^~~~~~~~~~
-arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 '-D__weak=__attribute__((weak))' '-D__packed=__attribute__((__packed__))' -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -Og -ffunction-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
-../Src/main.c:200:23: warning: argument 1 of type 'uint8_t[12]' {aka 'unsigned char[12]'} with mismatched bound [-Warray-parameter=]
-  200 | void OLED_KB( uint8_t OLED_Keys[12]) {
-      |               ~~~~~~~~^~~~~~~~~~~~~
-../Src/main.c:62:23: note: previously declared as 'uint8_t[]' {aka 'unsigned char[]'}
-   62 | void OLED_KB( uint8_t OLED_Keys[]);
-      |               ~~~~~~~~^~~~~~~~~~~
 arm-none-eabi-gcc -o "SDK_Keyboard.elf" @"objects.list"   -mcpu=cortex-m4 -T"../STM32F407VGTx_FLASH.ld" --specs=nosys.specs -Wl,-Map="SDK_Keyboard.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 /home/cybersenya/st/stm32cubeide_1.19.0_2/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.linux64_1.0.0.202410170706/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/bin/ld: warning: SDK_Keyboard.elf has a LOAD segment with RWX permissions
 Finished building target: SDK_Keyboard.elf
  
 arm-none-eabi-size  SDK_Keyboard.elf 
    text	   data	    bss	    dec	    hex	filename
-  21280	     44	   2748	  24072	   5e08	SDK_Keyboard.elf
+  21512	     44	   2748	  24304	   5ef0	SDK_Keyboard.elf
 Finished building: default.size.stdout
  
 arm-none-eabi-objdump -h -S SDK_Keyboard.elf  > "SDK_Keyboard.list"
@@ -30,4 +19,11 @@ Finished building: SDK_Keyboard.list
  
 arm-none-eabi-objcopy  -O ihex SDK_Keyboard.elf  "SDK_Keyboard.hex"
 Finished building: SDK_Keyboard.hex
+ 
+17:49:51 **** Incremental Build of configuration Debug for project SDK_Keyboard ****
+make all 
+arm-none-eabi-size  SDK_Keyboard.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21512	     44	   2748	  24304	   5ef0	SDK_Keyboard.elf
+Finished building: default.size.stdout
  
